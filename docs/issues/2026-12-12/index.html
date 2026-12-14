@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-12 晚间日报 · 信息先知</title>
+  <link rel="alternate" type="application/rss+xml" title="信息先知 · 晚间日报" href="/info-oracle/feed.xml" />
+  <style>
+:root {
+  --bg: #FAF8F4;
+  --surface: #FFFFFF;
+  --surface-soft: #F3EFE7;
+  --border: #E7E1D6;
+  --text: #1C1917;
+  --text-muted: #57534E;
+  --text-faint: #78716C;
+  --accent: #B45309;
+  --accent-soft: rgba(180, 83, 9, 0.09);
+  --accent-border: rgba(180, 83, 9, 0.35);
+  --code-bg: #1E1B18;
+  --code-fg: #F5F2EB;
+  --shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px rgba(28, 25, 23, 0.05);
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #131110;
+  --surface: #1C1917;
+  --surface-soft: #24201D;
+  --border: #312C27;
+  --text: #ECE8E1;
+  --text-muted: #B6AFA6;
+  --text-faint: #8C857B;
+  --accent: #F59E0B;
+  --accent-soft: rgba(245, 158, 11, 0.12);
+  --accent-border: rgba(245, 158, 11, 0.4);
+  --code-bg: #0D0C0B;
+  --code-fg: #F3EFE7;
+  --shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.82;
+  font-size: 16.5px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration: underline; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.78rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.brand:hover { text-decoration: none; color: var(--accent); }
+.brand-mark { color: var(--accent); }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+}
+.nav a {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.nav a:hover, .nav a.active {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.theme-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.container {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 2.2rem 1.25rem 4rem;
+  flex: 1;
+}
+
+.container.wide { max-width: 960px; }
+
+.hero {
+  padding: 1.6rem 0 2rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.2rem;
+}
+
+.hero-eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4vw, 2.55rem);
+  line-height: 1.28;
+  margin: 0 0 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.hero p {
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 660px;
+  font-size: 1rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2.4rem 0 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.45rem;
+}
+
+.section-head h2 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.section-head .sub {
+  font-size: 0.86rem;
+  color: var(--text-faint);
+}
+
+.featured-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 1.6rem 1.75rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 2.2rem;
+}
+
+.featured-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  color: var(--text-faint);
+  margin-bottom: 0.6rem;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.15rem 0.58rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+.pill {
+  display: inline-block;
+  font-size: 0.82rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  margin: 0.2rem 0.3rem 0.2rem 0;
+}
+
+.featured-title {
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  margin: 0.2rem 0 0.75rem;
+  line-height: 1.38;
+}
+
+.featured-title a { color: var(--text); }
+.featured-title a:hover { color: var(--accent); text-decoration: none; }
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0 1.2rem;
+}
+
+.mini-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.9rem;
+}
+
+.mini-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.cta-row {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.48rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+.btn.primary:hover { opacity: 0.92; color: #FFFFFF; }
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.month-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+  color: var(--text);
+}
+.month-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.month-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.month-card-meta {
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+
+.month-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 1rem 0 1.6rem;
+}
+.month-tab {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.month-tab:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.month-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.issue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.issue-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.35rem;
+  transition: border-color 0.14s ease;
+}
+.issue-row:hover { border-color: var(--accent-border); }
+
+.issue-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.55rem;
+}
+
+.issue-date {
+  font-family: var(--font-serif);
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.issue-date:hover { color: var(--accent); text-decoration: none; }
+
+.issue-facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.34rem;
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+.issue-facts strong { color: var(--text); }
+
+/* Article Typography */
+.breadcrumb {
+  font-size: 0.86rem;
+  color: var(--text-faint);
+  margin-bottom: 1.2rem;
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.breadcrumb a { color: var(--text-muted); }
+.breadcrumb a:hover { color: var(--accent); }
+
+.article {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(1.4rem, 4vw, 2.8rem);
+  box-shadow: var(--shadow);
+}
+
+.article h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3.6vw, 2.15rem);
+  line-height: 1.32;
+  margin: 0 0 1rem;
+  letter-spacing: 0.02em;
+}
+
+.article h2 {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  line-height: 1.38;
+  margin: 2.2rem 0 1rem;
+  padding-bottom: 0.42rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.article h3 {
+  font-family: var(--font-serif);
+  font-size: 1.14rem;
+  line-height: 1.45;
+  margin: 1.6rem 0 0.7rem;
+  color: var(--text);
+}
+
+.article h4 {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  margin: 1.5rem 0 0.6rem;
+  color: var(--accent);
+}
+
+.article p { margin: 0 0 1rem; }
+
+.article img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.2rem auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.article hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+.article blockquote {
+  margin: 1.2rem 0;
+  padding: 0.9rem 1.15rem;
+  background: var(--surface-soft);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  color: var(--text);
+}
+.article blockquote p:last-child { margin-bottom: 0; }
+
+.article ul, .article ol {
+  padding-left: 1.35rem;
+  margin: 0.5rem 0 1.1rem;
+}
+.article li { margin-bottom: 0.45rem; }
+
+.article code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface-soft);
+  padding: 0.12rem 0.38rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+
+.code-wrap {
+  position: relative;
+  margin: 1.25rem 0;
+}
+
+.article pre {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 1.2rem 1.25rem;
+  border-radius: 12px;
+  overflow-x: auto;
+  line-height: 1.65;
+  font-size: 0.88rem;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.article pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #F5F2EB;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  padding: 0.25rem 0.62rem;
+  font-size: 0.76rem;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.copy-btn:hover { background: var(--accent); border-color: var(--accent); }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.2rem 0;
+}
+
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.article th, .article td {
+  text-align: left;
+  padding: 0.68rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.article th {
+  background: var(--surface-soft);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.8rem;
+  flex-wrap: wrap;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 1.6rem 1.25rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15.5px; }
+  .topbar-inner { padding: 0.65rem 1rem; }
+  .container { padding: 1.4rem 0.9rem 3rem; }
+  .featured-card { padding: 1.2rem; }
+}
+</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/info-oracle/"><span class="brand-mark">✦</span> 信息先知</a>
+      <nav class="nav">
+        <a href="/info-oracle/">首页</a>
+        <a href="/info-oracle/months/2026-12/">月度索引</a>
+        <a href="/info-oracle/fables/">寓言库</a>
+        <a href="/info-oracle/prompts/">提示词库</a>
+        <a href="/info-oracle/feed.xml">RSS</a>
+        <a href="https://github.com/xiaobaiworld/info-oracle" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="theme-btn" type="button">☾ 暗色</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+    <div class="breadcrumb">
+      <a href="/info-oracle/">首页</a>
+      <span>/</span>
+      <a href="/info-oracle/months/2026-12/">2026-12 月度索引</a>
+      <span>/</span>
+      <span>2026-12-12</span>
+      <span style="margin-left:auto;"><a href="https://github.com/xiaobaiworld/info-oracle/blob/main/issues/2026-12-12.md" target="_blank" rel="noopener">Markdown 原文</a></span>
+    </div>
+    <article class="article">
+      <h1>✦ 信息先知 · 晚间日报</h1>
+<blockquote><p><strong>2026-12-12 · 第 5 期</strong> ｜ 本期看点：<code>硅片吸杂Gettering</code> · <code>转基因害虫庇护所</code> · <code>《千瓷城的扶胎匠》</code> · <code>Simon Edwardsson</code> · <code>变异猎杀测试生成器</code></p></blockquote>
+<hr />
+<h2>01｜双模型深度未知知识</h2>
+<h3>◈ Codex 视角 · 芯片制造的反直觉工艺：故意制造缺陷，保护电路</h3>
+<p>半导体制造极力追求洁净，却有一种成熟工艺，会故意在硅片背面制造晶格损伤，或在内部培育氧沉淀及相关缺陷。它叫“吸杂”：为可能混入的金属杂质设置集中收容区。（<a href="https://www.nipponsteel.com/en/tech/report/nsc/pdf/5903.pdf" target="_blank" rel="noopener">技术来源</a>）</p>
+<p>铁、铜等微量污染进入器件区域，可能增加漏电、改变晶体管性能。高温加工时，这些杂质能够在硅中扩散；预先布置的缺陷提供捕获位置，使杂质远离制造电路的表层。由此，一片硅可以同时拥有洁净的工作区和专门容纳污染的区域。（<a href="https://patents.google.com/patent/US4980300A/en" target="_blank" rel="noopener">工艺专利</a>）</p>
+<p>诀窍在于控制缺陷的位置与稳定性：距离器件太近会造成伤害，后续加热若使捕获结构消失，杂质还可能重新释放。（<a href="https://patents.google.com/patent/US6632277B2/en" target="_blank" rel="noopener">技术说明</a>）</p>
+<p>这揭示了一种工程思路：<strong>系统可靠性可以通过安排“不完美”的去处来提高。对芯片而言，缺陷在哪里，有时与缺陷有多少同样关键。</strong></p>
+<h3>◈ Antigravity 视角 · 故意往转基因种子里混 5%“不抗虫的普通货”：靠给害虫留活路防进化反杀</h3>
+<p>1996 年美国商业化推广转基因抗虫玉米和抗虫棉（Bt 作物）时，美国环保署（EPA）定下了一条看似荒唐的硬规定：<strong>农民花高价买来抗虫种子，却必须在农田旁专门划出一块地（早期玉米通常高达 20%）种“完全不抗虫的普通作物”，当成“害虫庇护所（Refuge）”——故意养活一批害虫。</strong></p>
+<p>这背后的进化博弈极其精妙：如果把 100% 农田全种满抗虫作物，普通害虫死绝后，极少数携带纯合隐性抗药基因（RR）的“超级害虫”幸存下来，只能彼此交配，几代之内全农田就会彻底沦陷，数十亿美元研发的性状直接报废。相反，庇护所源源不断产出海量无抗药性（SS）的敏感害虫，让稀有的抗药幸存者（RR）几乎只能与敏感个体交配；生出的杂合后代（RS）在高剂量 Bt 毒素面前依然必死，抗药基因就这样被牢牢稀释锁死。</p>
+<p>更有商业智慧的是后续演进：由于不少农民嫌单独留地麻烦、偷偷违规，种子巨头在推出多毒素复合性状后，顺势发明了<strong>“袋中庇护所（Refuge-in-a-Bag, RIB）”</strong>——干脆在每袋高价抗虫种子里直接按 <strong>95:5</strong> 预先混好 5% 的普通不抗虫种子。农民一撒播就自动实现 100% 合规，靠产品封装彻底治好了人性偷懒。</p>
+<blockquote><p>💡 <strong>串联洞察</strong><br />硅片背面的“吸杂缺陷区”和转基因农田里的“害虫庇护所”，横跨无机半导体与生物进化两大世界，指向同一条反洁癖法则：<strong>在复杂系统中试图把“敌人”清零到 100%，往往会触发最致命的反噬（杂质侵入核心区、抗药基因迅速纯合）。</strong> 真正长命的系统设计，不是执着于消灭一切不完美，而是刻意设计一块可控的“收容缓冲区”，把破坏性力量引导并锁死在核心边界之外。</p></blockquote>
+<hr />
+<h2>02｜未知领域 · 概念寓言</h2>
+<h3>《千瓷城的扶胎匠》</h3>
+<p>群山深处有一座千瓷城，全城几百口龙窑，世世代代只烧一种样式极严的青瓷碗。</p>
+<p>按城里的老规矩，每家窑坊的《釉方》都不许刻印，每过一代，必须由年轻学徒对着祖辈的册子，用毛笔一字一句重抄一遍。人手抄书，哪有不走样的？三百年下来，有的学徒把松木灰的分量抄偏了半钱，有的把拌泥的顺序写颠倒了，还有的干脆漏掉半句控火的口诀，胡乱补了几个字进去。</p>
+<p>按常理，抄错几百代，全城烧出来的碗早就该歪瓜裂枣、各不相同了。可翻山而来的商旅却个个称奇：整整三百年，千瓷城几百口窑出炉的青瓷碗，竟永远薄厚均等、弧度一致、釉色分毫不差，仿佛全城共用着同一套秘不示人的官模。</p>
+<p>外乡人以为这里的学徒手稳如铁、从不抄错。其实恰恰相反。</p>
+<p>秘密藏在每口窑旁站着的一群「扶胎老匠」手里。这群老匠从不翻看各家的《釉方》，也不管学徒抄错了多少字——他们只在瓷坯入窑前、出窑后，凭一双极有分寸的巧手，默默把偏薄的胎壁补匀，把走形的碗口捏正，把跑偏的釉汁刮平再补刷一层。哪怕某张《釉方》早已错得离谱，只要经由扶胎老匠兜底，摆上长街货架时，照样是一只端端正正的标准青瓷碗。</p>
+<p>城里人渐渐习惯了这份安稳，只把扶胎老匠当成最守旧的“纠错机器”，觉得他们平生唯一的本事，就是把一切出格的念头统统抹平。</p>
+<p>也正因如此，三百年间，没有一个人察觉到：各家锁在木箱底下的几百本《釉方》，早已悄悄分叉成了几百套面目全非的怪方子。它们既没有毁掉生意，也没人把它们撕掉——它们只是安安静静地躺在暗处，攒了一代又一代，谁也没见过它们真正的模样。</p>
+<p>直到那一年，百年不遇的大旱降临，山谷酷热如蒸笼，河水滚烫、窑温失控，全城几乎所有龙窑同时面临炸窑与大面积开裂的灭顶之灾。扶胎老匠们拼尽全力四处抢险，去堵最致命的窑裂、救一碰就塌的泥坯，<strong>实在再也腾不出手去替那些歪方子逐一修边整形了</strong>。</p>
+<p>就在那个滚烫的夏天，几百口窑同时开炉的那一天，全城人都看呆了。</p>
+<p>整齐划一的青瓷碗一夜消失，满街窑口里竟在同一天涌出了上百种前所未见的怪器物：有的粗粝多孔、像蜂窝一样透气；有的厚重暗沉、形如石臼；有的壶嘴弯折如鸟喙；当然，更多的是毫无用处、一敲就碎的废渣。</p>
+<p>城里的长老们脸色煞白，纷纷惊呼“烈日降灾，一夜之间把全城学徒的脑子都烤疯了”。</p>
+<p>只有一位翻遍了各家箱底账册的年轻账房，看着满地奇形怪状的陶器，忽然脊背发凉，又豁然开朗：</p>
+<p>那场酷热，根本没有改写过任何一本《釉方》里的哪怕一个字。<strong>这些千奇百怪的器物，早在过去三百年间，就被一笔一划偷偷写进了书页里；平时它们并非不存在，只是像蓄进池子里的暗流，一直被扶胎老匠们稳稳压在水面之下。</strong> 老匠们被大灾牵制、再也兜不住底的那一刻，三百年攒下的“暗账”才在同一天轰然泄闸。</p>
+<p>那年之后，绝大多数一敲就碎的怪器物很快被砸毁淘汰；可偏偏有几种厚壁微孔、极耐骤冷骤热的怪陶，竟奇迹般熬过了大旱后的恶劣气候，成了千瓷城活下去的新生计。</p>
+<p>更奇异的事发生在几十代之后：当山谷重归凉爽、扶胎老匠们再次闲了下来，那几家活下来的作坊却发现——哪怕没有酷热逼迫、老匠们也站在一旁，他们照着改良汇聚后的新册子，竟无需任何外力兜底，也能稳稳烧出那种耐热的怪陶了。</p>
+<h4>✦ 概念揭晓</h4>
+<blockquote><p><strong>所属领域</strong>：演化发育生物学（Evo-Devo）<br /><strong>核心概念</strong>：<strong>演化电容（Evolutionary Capacitance，代表分子 Hsp90）</strong>、<strong>隐性遗传变异（Cryptic Genetic Variation）</strong>、<strong>发育渠道化（Canalization）</strong>与<strong>遗传同化（Genetic Assimilation）</strong></p></blockquote>
+<p>1998 年，苏珊·林德奎斯特与苏珊娜·卢瑟福在 <em>Nature</em> 揭示了热休克蛋白 <strong>Hsp90</strong> 的“演化电容”机制：平时它作为分子伴侣帮略微出错的变异蛋白“扶正”构象，使大量突变隐藏在表型之下、逃过自然选择清除而不断蓄积；当高温等极端胁迫来袭时，Hsp90 被紧急抽调去抢救大量变性蛋白而缓冲过载，沉睡数百代的隐性变异组合便在一代内集体爆发显形；若其中极少数新性状持续受正向选择，经多代重组富集后，哪怕酷热退去也会永久写入遗传稳态（遗传同化）。</p>
+<table><thead><tr><th>寓言意象</th><th>对应的生物学概念与机制</th></tr></thead><tbody><tr><td><strong>每代手抄《釉方》难免抄错</strong></td><td><strong>基因组（Genotype）的代际复制与随机基因突变</strong></td></tr><tr><td><strong>三百年烧出分毫不差的标准青瓷碗</strong></td><td><strong>渠道化（Canalization） / 表型稳健性</strong>：发育系统抵抗基因与环境扰动的能力</td></tr><tr><td><strong>默默修边补釉的「扶胎老匠」</strong></td><td><strong>演化电容器（Evolutionary Capacitor）</strong>，现实中最经典的代表是分子伴侣 <strong>Hsp90</strong></td></tr><tr><td><strong>箱底早已分叉却没人见过的怪方子</strong></td><td><strong>隐性遗传变异（Cryptic Genetic Variation）</strong>：平时被缓冲遮蔽的“基因库存”</td></tr><tr><td><strong>山谷酷热，老匠疲于救炸窑顾不上修边</strong></td><td><strong>环境胁迫引发分子伴侣过载（Stress Titration）</strong>：Hsp90 被变性蛋白耗尽</td></tr><tr><td><strong>开炉一夜冒出百种怪器物，多数报废、少数救城</strong></td><td><strong>隐性变异的爆发式释放</strong>：多代组合突变在危机中一次性暴露给自然选择</td></tr><tr><td><strong>山谷转凉后，活下来的作坊不再靠老匠也能烧出新怪陶</strong></td><td><strong>遗传同化（Genetic Assimilation）</strong>：新性状经多代选择富集后永久固化进遗传稳态</td></tr></tbody></table>
+<hr />
+<h2>03｜人物雷达 · 发现一个有趣的人</h2>
+<h3>Simon Edwardsson</h3>
+<blockquote><p>视觉 AI 公司 V7 的联合创始人（此前还创办过辅助盲人识物的 Aipoly），博客名叫 <a href="https://simedw.com/" target="_blank" rel="noopener">SimEdw&#x27;s Blog</a>（X 账号 <code>@SimEdw</code>）。他不像常见创业者那样只发宏观布道，反而保持着极强的“动手做怪东西”能量——一边带工程与产品，一边在业余时间疯狂训练超迷你的专用小模型、写浏览器小游戏，甚至为了给孩子戒掉 iPad 广告亲手搓硬件。</p></blockquote>
+<ol><li><strong>《I built a retro game console for my kids》（2026-12-10，冲上 Show HN 热门）</strong>：用树莓派 5 + 基于 <code>libretro</code> 的自研 Rust 程序 + 3D 打印造出一台实体复古游戏机 <strong>Skiva</strong>。每款游戏是一张内置 NFC 芯片的迷你黑胶唱片，每个孩子有专属角色小人 Token、每日游玩配额和独立存档。</li><li><strong>《Harness Corp: a game about making a 0.6B model useful》（2026-10-27）</strong>：把“给大模型搭外围工具脚手架”做成了一款在浏览器本地真跑 0.6B 小模型的放置经营游戏。</li><li><strong>《WorldTUI: I trained a 360M model to pretend to be a terminal》（2026-10-21）</strong>：专门训练了一个 360M 参数小模型去假装 Linux 终端并记住你的命令与文件状态（8 月还做过 125M 实时钢琴 MIDI 自动补全 App <code>RollTab</code>）。</li></ol>
+<p><img src="https://simedw.com/2026/12/10/skiva-retro-console/images/ttp-prototype-bench.jpg" alt="Simon Edwardsson 为孩子手搓的 NFC 复古游戏机 Skiva 硬件原型台" loading="lazy" /></p>
+<p><strong>来源传送门</strong>：<a href="https://simedw.com/" target="_blank" rel="noopener">SimEdw 博客</a> ｜ <a href="https://simedw.com/2026/12/10/skiva-retro-console/" target="_blank" rel="noopener">NFC 儿童游戏机 Skiva</a> ｜ <a href="https://simedw.com/2026/10/27/harness-corp/" target="_blank" rel="noopener">Harness Corp</a> ｜ <a href="https://simedw.com/2026/10/21/world-model-terminal/" target="_blank" rel="noopener">WorldTUI</a></p>
+<hr />
+<h2>04｜科技 / 编程 · 魔力提示词</h2>
+<h3>变异猎杀测试生成器（Mutation-Hunting Test Designer）</h3>
+<blockquote><p><strong>最佳适用场景</strong>：用 AI 为关键业务逻辑、状态机、计费/权限校验或边界复杂的工具函数补写单元测试时，专治 AI 写出一堆“狂打 Mock、行覆盖率 98%、但线上逻辑改错照样全绿”的无效自嗨测试。</p></blockquote>
+<pre><code class="language-text">请为下面这段 [语言 / 框架] 代码设计高信噪比的单元测试，但不要以“追求行覆盖率”为目标，而是严格执行「变异猎杀协议」：
+
+待测代码：
+[粘贴目标函数 / 模块代码]
+
+测试框架与约束：[如 pytest / Vitest / Go testing；哪些外部依赖可用内存替身]
+
+请严格按以下 3 步输出：
+
+1. 构造致命变异体清单（5-7 个）
+   扮演一个狡猾的代码破坏者：在不破坏编译的前提下，列出最可能在线上悄悄引入事故的微妙逻辑篡改（例如：把 `&gt;` 改成 `&gt;=`、去掉幂等去重判断、调换两步状态更新顺序、吞掉超时/空值边界、漏掉权限或时区转换）。给每个变异体编号 M1..Mn，说明具体改动哪一行逻辑。
+
+2. 一对一生成猎杀测试
+   写出最少数量、最高密度的测试用例。硬性规则：
+   - 每个测试用例必须在注释里明确标注「猎杀目标：M?」——确保一旦对应的那处代码被改坏，该测试必定变红失败；
+   - 优先断言可观测的返回值、最终状态变化或协议输出，严禁只写 `expect(mock).toHaveBeenCalled()` 这类验证实现细节的脆弱测试；
+   - 严禁为纯 Getter/Setter 或不可能出错的样板路径凑数量。
+
+3. 暴露不可测死角
+   如果某个高危变异体在当前代码结构下无法写出稳定、不依赖脆弱 Mock 的测试（例如直接读取全局时钟、随机数或硬编码网络调用），直接指出，并给出 1 条最小依赖注入改造建议。</code></pre>
+<blockquote><p>⚡ <strong>魔力原理 &amp; 实战贴士</strong><br />直接让大模型“补全单元测试”时，它只是把现有代码翻译成一遍同义反复的断言；强迫模型先构造具体的“致命代码变异体（Mutants）”再一对一写猎杀用例，相当于用零成本把变异测试（Mutation Testing）的思维装进提示词里。</p></blockquote>
+    </article>
+    <nav class="pager">
+      <a class="btn" href="/info-oracle/issues/2026-12-11/">← 上一期（2026-12-11）</a>
+      <a class="btn" href="/info-oracle/months/2026-12/">🗂 2026-12 月度索引</a>
+      <a class="btn" href="/info-oracle/issues/2026-12-13/">下一期（2026-12-13）→</a>
+    </nav>
+    
+  </main>
+  <footer class="footer">
+    ✦ 信息先知 · 晚间日报 ｜ 每日 20:00（北京时间）自动更新 · Antigravity × Codex ｜
+    <a href="https://github.com/xiaobaiworld/info-oracle" target="_blank" rel="noopener">查看 Markdown 源文件</a>
+  </footer>
+  <script>
+(function() {
+  const key = 'info-oracle-theme';
+  const root = document.documentElement;
+  const saved = localStorage.getItem(key);
+  const preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initial = saved || (preferDark ? 'dark' : 'light');
+  root.setAttribute('data-theme', initial);
+
+  function updateBtn() {
+    const btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = isDark ? '☀ 亮色' : '☾ 暗色';
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    updateBtn();
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.addEventListener('click', function() {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem(key, next);
+        updateBtn();
+      });
+    }
+
+    document.querySelectorAll('.article pre').forEach(function(pre) {
+      const wrap = document.createElement('div');
+      wrap.className = 'code-wrap';
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+      const copy = document.createElement('button');
+      copy.className = 'copy-btn';
+      copy.type = 'button';
+      copy.textContent = '复制模板';
+      copy.addEventListener('click', function() {
+        const text = pre.innerText;
+        navigator.clipboard.writeText(text).then(function() {
+          copy.textContent = '已复制 ✓';
+          setTimeout(function() { copy.textContent = '复制模板'; }, 1800);
+        });
+      });
+      wrap.appendChild(copy);
+    });
+
+    document.querySelectorAll('.article table').forEach(function(tbl) {
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
+  });
+})();
+</script>
+</body>
+</html>

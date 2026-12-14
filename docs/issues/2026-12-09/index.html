@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-09 晚间日报 · 信息先知</title>
+  <link rel="alternate" type="application/rss+xml" title="信息先知 · 晚间日报" href="/info-oracle/feed.xml" />
+  <style>
+:root {
+  --bg: #FAF8F4;
+  --surface: #FFFFFF;
+  --surface-soft: #F3EFE7;
+  --border: #E7E1D6;
+  --text: #1C1917;
+  --text-muted: #57534E;
+  --text-faint: #78716C;
+  --accent: #B45309;
+  --accent-soft: rgba(180, 83, 9, 0.09);
+  --accent-border: rgba(180, 83, 9, 0.35);
+  --code-bg: #1E1B18;
+  --code-fg: #F5F2EB;
+  --shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px rgba(28, 25, 23, 0.05);
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #131110;
+  --surface: #1C1917;
+  --surface-soft: #24201D;
+  --border: #312C27;
+  --text: #ECE8E1;
+  --text-muted: #B6AFA6;
+  --text-faint: #8C857B;
+  --accent: #F59E0B;
+  --accent-soft: rgba(245, 158, 11, 0.12);
+  --accent-border: rgba(245, 158, 11, 0.4);
+  --code-bg: #0D0C0B;
+  --code-fg: #F3EFE7;
+  --shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.82;
+  font-size: 16.5px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration: underline; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.78rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.brand:hover { text-decoration: none; color: var(--accent); }
+.brand-mark { color: var(--accent); }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+}
+.nav a {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.nav a:hover, .nav a.active {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.theme-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.container {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 2.2rem 1.25rem 4rem;
+  flex: 1;
+}
+
+.container.wide { max-width: 960px; }
+
+.hero {
+  padding: 1.6rem 0 2rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.2rem;
+}
+
+.hero-eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4vw, 2.55rem);
+  line-height: 1.28;
+  margin: 0 0 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.hero p {
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 660px;
+  font-size: 1rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2.4rem 0 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.45rem;
+}
+
+.section-head h2 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.section-head .sub {
+  font-size: 0.86rem;
+  color: var(--text-faint);
+}
+
+.featured-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 1.6rem 1.75rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 2.2rem;
+}
+
+.featured-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  color: var(--text-faint);
+  margin-bottom: 0.6rem;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.15rem 0.58rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+.pill {
+  display: inline-block;
+  font-size: 0.82rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  margin: 0.2rem 0.3rem 0.2rem 0;
+}
+
+.featured-title {
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  margin: 0.2rem 0 0.75rem;
+  line-height: 1.38;
+}
+
+.featured-title a { color: var(--text); }
+.featured-title a:hover { color: var(--accent); text-decoration: none; }
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0 1.2rem;
+}
+
+.mini-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.9rem;
+}
+
+.mini-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.cta-row {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.48rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+.btn.primary:hover { opacity: 0.92; color: #FFFFFF; }
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.month-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+  color: var(--text);
+}
+.month-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.month-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.month-card-meta {
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+
+.month-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 1rem 0 1.6rem;
+}
+.month-tab {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.month-tab:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.month-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.issue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.issue-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.35rem;
+  transition: border-color 0.14s ease;
+}
+.issue-row:hover { border-color: var(--accent-border); }
+
+.issue-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.55rem;
+}
+
+.issue-date {
+  font-family: var(--font-serif);
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.issue-date:hover { color: var(--accent); text-decoration: none; }
+
+.issue-facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.34rem;
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+.issue-facts strong { color: var(--text); }
+
+/* Article Typography */
+.breadcrumb {
+  font-size: 0.86rem;
+  color: var(--text-faint);
+  margin-bottom: 1.2rem;
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.breadcrumb a { color: var(--text-muted); }
+.breadcrumb a:hover { color: var(--accent); }
+
+.article {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(1.4rem, 4vw, 2.8rem);
+  box-shadow: var(--shadow);
+}
+
+.article h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3.6vw, 2.15rem);
+  line-height: 1.32;
+  margin: 0 0 1rem;
+  letter-spacing: 0.02em;
+}
+
+.article h2 {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  line-height: 1.38;
+  margin: 2.2rem 0 1rem;
+  padding-bottom: 0.42rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.article h3 {
+  font-family: var(--font-serif);
+  font-size: 1.14rem;
+  line-height: 1.45;
+  margin: 1.6rem 0 0.7rem;
+  color: var(--text);
+}
+
+.article h4 {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  margin: 1.5rem 0 0.6rem;
+  color: var(--accent);
+}
+
+.article p { margin: 0 0 1rem; }
+
+.article img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.2rem auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.article hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+.article blockquote {
+  margin: 1.2rem 0;
+  padding: 0.9rem 1.15rem;
+  background: var(--surface-soft);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  color: var(--text);
+}
+.article blockquote p:last-child { margin-bottom: 0; }
+
+.article ul, .article ol {
+  padding-left: 1.35rem;
+  margin: 0.5rem 0 1.1rem;
+}
+.article li { margin-bottom: 0.45rem; }
+
+.article code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface-soft);
+  padding: 0.12rem 0.38rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+
+.code-wrap {
+  position: relative;
+  margin: 1.25rem 0;
+}
+
+.article pre {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 1.2rem 1.25rem;
+  border-radius: 12px;
+  overflow-x: auto;
+  line-height: 1.65;
+  font-size: 0.88rem;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.article pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #F5F2EB;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  padding: 0.25rem 0.62rem;
+  font-size: 0.76rem;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.copy-btn:hover { background: var(--accent); border-color: var(--accent); }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.2rem 0;
+}
+
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.article th, .article td {
+  text-align: left;
+  padding: 0.68rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.article th {
+  background: var(--surface-soft);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.8rem;
+  flex-wrap: wrap;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 1.6rem 1.25rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15.5px; }
+  .topbar-inner { padding: 0.65rem 1rem; }
+  .container { padding: 1.4rem 0.9rem 3rem; }
+  .featured-card { padding: 1.2rem; }
+}
+</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/info-oracle/"><span class="brand-mark">✦</span> 信息先知</a>
+      <nav class="nav">
+        <a href="/info-oracle/">首页</a>
+        <a href="/info-oracle/months/2026-12/">月度索引</a>
+        <a href="/info-oracle/fables/">寓言库</a>
+        <a href="/info-oracle/prompts/">提示词库</a>
+        <a href="/info-oracle/feed.xml">RSS</a>
+        <a href="https://github.com/xiaobaiworld/info-oracle" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="theme-btn" type="button">☾ 暗色</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+    <div class="breadcrumb">
+      <a href="/info-oracle/">首页</a>
+      <span>/</span>
+      <a href="/info-oracle/months/2026-12/">2026-12 月度索引</a>
+      <span>/</span>
+      <span>2026-12-09</span>
+      <span style="margin-left:auto;"><a href="https://github.com/xiaobaiworld/info-oracle/blob/main/issues/2026-12-09.md" target="_blank" rel="noopener">Markdown 原文</a></span>
+    </div>
+    <article class="article">
+      <h1>✦ 信息先知 · 晚间日报</h1>
+<blockquote><p><strong>2026-12-09 · 第 2 期</strong> ｜ 本期看点：<code>1858跨大西洋电缆镜式检流计</code> · <code>马士基降速航行</code> · <code>Johannes Hofmann</code> · <code>不变量锁定设计门禁</code></p></blockquote>
+<hr />
+<h2>01｜双模型深度未知知识</h2>
+<h3>◈ Codex 视角 · 跨洋通信的突破，藏在“听清”而非“喊响”里</h3>
+<p>1858年，第一条跨大西洋电报电缆投入使用，却很快失效。工程师怀特豪斯坚持用高压感应线圈发送信号，结果进一步损伤了本就存在制造、铺设缺陷的电缆。一次试图增强通信的操作，加速了通信中断。（<a href="https://www.theiet.org/membership/library-and-archives/the-iet-archives/archives-highlights/the-first-transatlantic-telegraph-cable-1858" target="_blank" rel="noopener">The IET Archives</a>）</p>
+<p>另一条技术路线来自威廉·汤姆孙：让接收端足够灵敏。他设计的镜式检流计，用丝线悬挂带有小磁铁的轻巧镜子，微弱电流就能使其偏转。（<a href="https://atlantic-cable.co.uk/Article/1858-Thomson/index.htm" target="_blank" rel="noopener">Atlantic-Cable</a>）光束照向镜面，再反射到远处刻度上，把微小转动变成可读的光点位移，从而辨认跨洋传来的极弱信号。这种仪器后来成为海底电报的标准接收设备。（<a href="https://collection.sciencemuseumgroup.org.uk/objects/co32961/thomsons-mirror-galvanometer-1858-galvanometer" target="_blank" rel="noopener">Science Museum Group</a>）</p>
+<p>这个故事给出的工程启示是：<strong>接收能力本身，也是一种传输能力。</strong> 当系统表现不佳时，增加输入强度可能伤害通道；先判断信息是否已经抵达、只是未被有效识别，往往能找到另一种解法。</p>
+<h3>◈ Antigravity 视角 · 故意把船开慢 20%，为什么反而成了航运业最暴利的生意？</h3>
+<p>2007–2009 年，船用重油飙破每吨 700 美元，紧接着金融危机爆发、全球货量断崖式下跌，但危机前订造的新巨轮仍在源源不断下水。马士基做了一个听起来像自杀的决定：<strong>主动让旗下集装箱船全面降速（Slow Steaming）</strong>，把巡航速度从 25 节左右压到 18–20 节，回程甚至低至 14–16 节。</p>
+<p>这步棋同时撬动了物理、供需和调度三重杠杆：</p>
+<ol><li><strong>流体阻力三次方定律（$P \propto V^3$）</strong>：船舶克服水阻所需功率近似与航速的三次方成正比，航速仅降约 20%，主机每小时油耗就能砍掉 30%–50%，算上拉长的航程依然净省巨额燃油成本。</li><li><strong>供给侧“海绵效应”</strong>：为了在变慢后维持亚欧航线“每周一班”的频率，每条航线不得不额外多投 1–2 艘船——相当于把全球数百万标准箱的过剩闲置运力“藏”进了海里，硬生生托住了濒临崩盘的运价。</li><li><strong>准点率悖论</strong>：满速狂奔时，一旦遇上恶劣天气或港口拥堵就彻底无力追赶；降速后船队反而多出一截“速度缓冲带”，遇延误时临时提速即可把船期抢回来，准点率不降反升。此后马士基甚至直接按低速工况重造了小功率主机的 Triple-E 级巨轮。</li></ol>
+<blockquote><p>💡 <strong>串联洞察</strong><br />这两段相隔 150 年、横跨海底电报与全球航运的故事，戳破了同一个直觉陷阱：<strong>在存在非线性损耗（绝缘击穿、三次方水阻）的系统里，一味“加压提速”往往边际收益暴跌甚至引发系统自毁。</strong> 真正高杠杆的破局点，常常是主动把前端功率降下来——用更灵敏的接收端读出弱信号，或在调度中刻意留出余量去吸收不确定性。</p></blockquote>
+<hr />
+<h2>02｜人物雷达 · 发现一个有趣的人</h2>
+<h3>Johannes Hofmann</h3>
+<blockquote><p>德国自由职业计算机科学家（<a href="https://flpsed.org/" target="_blank" rel="noopener">Johannes Hofmann Systemberatung</a>，GitHub 账号 <code>jfhg</code>），一个极度硬核的老派 Unix/开源独行侠。他用极简静态网页维护着一个零冗余的个人网站（从早年写 PostScript/PDF 批注工具 <code>flpsed</code>、用 DragonFly BSD 驱动 3D 打印机一路玩到现在），平时在阿尔卑斯山拍风景，顺手就把登山摄影、形式化数学证明和本地大模型这些毫不相干的爱好做成小而精的开源工具。</p></blockquote>
+<ol><li><strong>把 C 语言塞进 Lean 证明器（2026-11-27）</strong>：发布实验性项目 <code>c2lean</code>，能把 C 代码翻译为 Lean 定理证明代码，让你直接把数学正确性命题写在 C 源码旁边，并作为一条普通的 <code>make</code> 编译目标自动校验——仓库里已经附带了一份带正确性证明的快速排序实现 <code>qsort.c</code>。</li><li><strong>把十几年老项目 <code>gipfel</code> 彻底重写并搬进浏览器与 3D 空间（2026-10-27 ~ 11-18）</strong>：他维护多年的山地摄影标峰软件 <code>gipfel</code> 迎来大爆发——先用 System76 COSMIC 框架重写桌面版（0.5.5 → 0.6.0），接着推出完全在浏览器本地运行、无需上传照片且支持全景图的 Web 版 <code>wipfel</code>，随后又放出实验性 3D 定向山景可视化 <code>blick</code>。</li><li><strong>折腾本地 AI 推理主机（2026-10-21）</strong>：在 AMD Strix Halo 迷你主机上用 Halogen 跑通了本地模型 Qwen3.8 Flash Next。</li></ol>
+<p><img src="https://flpsed.org/images/gipfel_screen.jpg" alt="Johannes Hofmann 重写后的山地摄影标峰软件 gipfel 界面" loading="lazy" /></p>
+<p><strong>来源传送门</strong>：<a href="https://flpsed.org/" target="_blank" rel="noopener">个人主页</a> ｜ <a href="https://github.com/jfhg/c2lean" target="_blank" rel="noopener">c2lean 仓库</a> ｜ <a href="https://github.com/jfhg/c2lean/blob/main/examples/qsort.c" target="_blank" rel="noopener">qsort.c 证明示例</a> ｜ <a href="https://flpsed.org/wipfel" target="_blank" rel="noopener">wipfel 本地标峰</a> ｜ <a href="https://flpsed.org/blick/index.html" target="_blank" rel="noopener">blick 3D 可视化</a></p>
+<hr />
+<h2>03｜科技 / 编程 · 魔力提示词</h2>
+<h3>不变量锁定与失效边界审讯（Invariant-First Design Gate）</h3>
+<blockquote><p><strong>最佳适用场景</strong>：在让 AI 动手改代码之前，用于把关复杂重构、状态机调整、数据库/协议迁移、并发逻辑或核心交易链路改动，专治“单测全绿、上线后在边界条件下静默炸裂”。</p></blockquote>
+<pre><code class="language-text">我准备对 [模块/服务名称] 做以下变更：
+- 变更目标：[用 1-3 句话描述要改什么、为什么改]
+- 当前关键实现/上下文：[粘贴核心代码片段、数据结构或调用链]
+- 约束条件：[兼容要求 / QPS / 延迟 / 不可停机等]
+
+在写任何实现代码之前，请先执行「不变量锁定与失效边界审讯」，严格按以下 4 部分输出：
+
+1. 隐式不变量清单（3-5 条）
+   提炼现有系统必须永远成立、但最容易在这次改动中被静默破坏的隐式不变量（如幂等性、状态单调性、权限边界、读写一致性、旧版本向后兼容）。
+
+2. 失效路径构造（Pre-Mortem）
+   假设该方案上线第 7 天发生严重线上故障。请从「并发竞态」「中途崩溃/部分失败」「旧数据/旧客户端兼容」「极端异常输入」中挑选最危险的 3 个场景，给出具体的执行时序，说明哪一条不变量会如何被击穿。
+
+3. 最小可回滚切片
+   把改动拆成 2-3 个可独立发布、可无损回滚的阶段（如先扩后缩、双写校验、Feature Flag 灰度），为每个阶段明确「放量观察指标」和「回滚触发红线」。
+
+4. 阻塞性澄清问题（最多 3 个）
+   列出我当前描述中尚未明确、且不同答案会直接改变架构选择的关键问题。
+
+门禁规则：本轮严禁生成实现代码；如果信息不足，宁可指出假设风险，也不要替我补全业务前提。</code></pre>
+<blockquote><p>⚡ <strong>魔力原理 &amp; 实战贴士</strong><br />大模型默认处于“顺从补全模式”，直接要代码时会优先顺着你的设想粉饰可行性；加入“禁止写代码 + 先提取不变量再构造第 7 天故障时序”的门禁后，能把模型的推理预算从“凑出能跑的 diff”强制切换到“对抗式寻找反例”。实战中建议直接把第 2 部分挑出的 Top 2 失效时序转成回归测试用例，再让 AI 写实现代码。</p></blockquote>
+    </article>
+    <nav class="pager">
+      <a class="btn" href="/info-oracle/months/2026-12/">← 返回 2026-12 月度索引</a>
+      <a class="btn" href="/info-oracle/months/2026-12/">🗂 2026-12 月度索引</a>
+      <a class="btn" href="/info-oracle/issues/2026-12-10/">下一期（2026-12-10）→</a>
+    </nav>
+    
+  </main>
+  <footer class="footer">
+    ✦ 信息先知 · 晚间日报 ｜ 每日 20:00（北京时间）自动更新 · Antigravity × Codex ｜
+    <a href="https://github.com/xiaobaiworld/info-oracle" target="_blank" rel="noopener">查看 Markdown 源文件</a>
+  </footer>
+  <script>
+(function() {
+  const key = 'info-oracle-theme';
+  const root = document.documentElement;
+  const saved = localStorage.getItem(key);
+  const preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initial = saved || (preferDark ? 'dark' : 'light');
+  root.setAttribute('data-theme', initial);
+
+  function updateBtn() {
+    const btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = isDark ? '☀ 亮色' : '☾ 暗色';
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    updateBtn();
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.addEventListener('click', function() {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem(key, next);
+        updateBtn();
+      });
+    }
+
+    document.querySelectorAll('.article pre').forEach(function(pre) {
+      const wrap = document.createElement('div');
+      wrap.className = 'code-wrap';
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+      const copy = document.createElement('button');
+      copy.className = 'copy-btn';
+      copy.type = 'button';
+      copy.textContent = '复制模板';
+      copy.addEventListener('click', function() {
+        const text = pre.innerText;
+        navigator.clipboard.writeText(text).then(function() {
+          copy.textContent = '已复制 ✓';
+          setTimeout(function() { copy.textContent = '复制模板'; }, 1800);
+        });
+      });
+      wrap.appendChild(copy);
+    });
+
+    document.querySelectorAll('.article table').forEach(function(tbl) {
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-11 晚间日报 · 信息先知</title>
+  <link rel="alternate" type="application/rss+xml" title="信息先知 · 晚间日报" href="/info-oracle/feed.xml" />
+  <style>
+:root {
+  --bg: #FAF8F4;
+  --surface: #FFFFFF;
+  --surface-soft: #F3EFE7;
+  --border: #E7E1D6;
+  --text: #1C1917;
+  --text-muted: #57534E;
+  --text-faint: #78716C;
+  --accent: #B45309;
+  --accent-soft: rgba(180, 83, 9, 0.09);
+  --accent-border: rgba(180, 83, 9, 0.35);
+  --code-bg: #1E1B18;
+  --code-fg: #F5F2EB;
+  --shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px rgba(28, 25, 23, 0.05);
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #131110;
+  --surface: #1C1917;
+  --surface-soft: #24201D;
+  --border: #312C27;
+  --text: #ECE8E1;
+  --text-muted: #B6AFA6;
+  --text-faint: #8C857B;
+  --accent: #F59E0B;
+  --accent-soft: rgba(245, 158, 11, 0.12);
+  --accent-border: rgba(245, 158, 11, 0.4);
+  --code-bg: #0D0C0B;
+  --code-fg: #F3EFE7;
+  --shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.82;
+  font-size: 16.5px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration: underline; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.78rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.brand:hover { text-decoration: none; color: var(--accent); }
+.brand-mark { color: var(--accent); }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+}
+.nav a {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.nav a:hover, .nav a.active {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.theme-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.container {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 2.2rem 1.25rem 4rem;
+  flex: 1;
+}
+
+.container.wide { max-width: 960px; }
+
+.hero {
+  padding: 1.6rem 0 2rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.2rem;
+}
+
+.hero-eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4vw, 2.55rem);
+  line-height: 1.28;
+  margin: 0 0 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.hero p {
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 660px;
+  font-size: 1rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2.4rem 0 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.45rem;
+}
+
+.section-head h2 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.section-head .sub {
+  font-size: 0.86rem;
+  color: var(--text-faint);
+}
+
+.featured-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 1.6rem 1.75rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 2.2rem;
+}
+
+.featured-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  color: var(--text-faint);
+  margin-bottom: 0.6rem;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.15rem 0.58rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+.pill {
+  display: inline-block;
+  font-size: 0.82rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  margin: 0.2rem 0.3rem 0.2rem 0;
+}
+
+.featured-title {
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  margin: 0.2rem 0 0.75rem;
+  line-height: 1.38;
+}
+
+.featured-title a { color: var(--text); }
+.featured-title a:hover { color: var(--accent); text-decoration: none; }
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0 1.2rem;
+}
+
+.mini-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.9rem;
+}
+
+.mini-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.cta-row {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.48rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+.btn.primary:hover { opacity: 0.92; color: #FFFFFF; }
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.month-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+  color: var(--text);
+}
+.month-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.month-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.month-card-meta {
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+
+.month-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 1rem 0 1.6rem;
+}
+.month-tab {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.month-tab:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.month-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.issue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.issue-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.35rem;
+  transition: border-color 0.14s ease;
+}
+.issue-row:hover { border-color: var(--accent-border); }
+
+.issue-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.55rem;
+}
+
+.issue-date {
+  font-family: var(--font-serif);
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.issue-date:hover { color: var(--accent); text-decoration: none; }
+
+.issue-facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.34rem;
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+.issue-facts strong { color: var(--text); }
+
+/* Article Typography */
+.breadcrumb {
+  font-size: 0.86rem;
+  color: var(--text-faint);
+  margin-bottom: 1.2rem;
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.breadcrumb a { color: var(--text-muted); }
+.breadcrumb a:hover { color: var(--accent); }
+
+.article {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(1.4rem, 4vw, 2.8rem);
+  box-shadow: var(--shadow);
+}
+
+.article h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3.6vw, 2.15rem);
+  line-height: 1.32;
+  margin: 0 0 1rem;
+  letter-spacing: 0.02em;
+}
+
+.article h2 {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  line-height: 1.38;
+  margin: 2.2rem 0 1rem;
+  padding-bottom: 0.42rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.article h3 {
+  font-family: var(--font-serif);
+  font-size: 1.14rem;
+  line-height: 1.45;
+  margin: 1.6rem 0 0.7rem;
+  color: var(--text);
+}
+
+.article h4 {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  margin: 1.5rem 0 0.6rem;
+  color: var(--accent);
+}
+
+.article p { margin: 0 0 1rem; }
+
+.article img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1.2rem auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.article hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+.article blockquote {
+  margin: 1.2rem 0;
+  padding: 0.9rem 1.15rem;
+  background: var(--surface-soft);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  color: var(--text);
+}
+.article blockquote p:last-child { margin-bottom: 0; }
+
+.article ul, .article ol {
+  padding-left: 1.35rem;
+  margin: 0.5rem 0 1.1rem;
+}
+.article li { margin-bottom: 0.45rem; }
+
+.article code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface-soft);
+  padding: 0.12rem 0.38rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+
+.code-wrap {
+  position: relative;
+  margin: 1.25rem 0;
+}
+
+.article pre {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 1.2rem 1.25rem;
+  border-radius: 12px;
+  overflow-x: auto;
+  line-height: 1.65;
+  font-size: 0.88rem;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.article pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #F5F2EB;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  padding: 0.25rem 0.62rem;
+  font-size: 0.76rem;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.copy-btn:hover { background: var(--accent); border-color: var(--accent); }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.2rem 0;
+}
+
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.article th, .article td {
+  text-align: left;
+  padding: 0.68rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.article th {
+  background: var(--surface-soft);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.8rem;
+  flex-wrap: wrap;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 1.6rem 1.25rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15.5px; }
+  .topbar-inner { padding: 0.65rem 1rem; }
+  .container { padding: 1.4rem 0.9rem 3rem; }
+  .featured-card { padding: 1.2rem; }
+}
+</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/info-oracle/"><span class="brand-mark">✦</span> 信息先知</a>
+      <nav class="nav">
+        <a href="/info-oracle/">首页</a>
+        <a href="/info-oracle/months/2026-12/">月度索引</a>
+        <a href="/info-oracle/fables/">寓言库</a>
+        <a href="/info-oracle/prompts/">提示词库</a>
+        <a href="/info-oracle/feed.xml">RSS</a>
+        <a href="https://github.com/xiaobaiworld/info-oracle" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="theme-btn" type="button">☾ 暗色</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+    <div class="breadcrumb">
+      <a href="/info-oracle/">首页</a>
+      <span>/</span>
+      <a href="/info-oracle/months/2026-12/">2026-12 月度索引</a>
+      <span>/</span>
+      <span>2026-12-11</span>
+      <span style="margin-left:auto;"><a href="https://github.com/xiaobaiworld/info-oracle/blob/main/issues/2026-12-11.md" target="_blank" rel="noopener">Markdown 原文</a></span>
+    </div>
+    <article class="article">
+      <h1>✦ 信息先知 · 晚间日报</h1>
+<blockquote><p><strong>2026-12-11 · 第 4 期</strong> ｜ 本期看点：<code>海底光缆借海水作电线</code> · <code>1833压舱物套利运冰</code> · <code>Niklas Roy</code> · <code>减法优先代码评审</code></p></blockquote>
+<hr />
+<h2>01｜双模型深度未知知识</h2>
+<h3>◈ Codex 视角 · 跨洋互联网，把大海当作一根电线</h3>
+<p>跨洋光缆传的是光，沿途放大光信号的中继器却需要电。鲜为人知的是：它们的供电回路可以借海水闭合。岸上的电源通过缆内金属导体送电，再经海水回流；国际电信联盟的设计指南明确规定了这种结构。（<a href="https://www.itu.int/rec/dologin_pub.asp?id=T-REC-G.Sup41-201006-S%21%21PDF-E&amp;lang=e&amp;type=items#page=39" target="_blank" rel="noopener">ITU-T G.Sup41</a>）</p>
+<p>这套系统的关键是“恒流”：岸站调节输出电压，让流经中继器的直流电保持稳定。线路越长、中继器越多，所需电压越高。NEC在2010年介绍的一套设备，供电电压可达一万五千伏，电流却只有零点六至一点六安培。高电压主要用来跨越漫长线路及设备上的电压降。（<a href="https://www.nec.com/en/global/techrep/journal/g10/n01/pdf/100107.pdf#page=1" target="_blank" rel="noopener">NEC Technical Journal</a>）</p>
+<p>更巧妙的是，具备相应冗余能力的系统可以由两端岸站分担供电；一端电源故障，另一端便承担全部所需电压，维持电流。因此，一端供电设备停机，未必意味着跨洋通信中断。</p>
+<p>这个设计的妙处在于：<strong>工程师把通常被视作设备外部环境的海洋，直接纳入了电路。</strong>（<a href="https://www.itu.int/rec/dologin_pub.asp?id=T-REC-G.977-200612-S%21%21PDF-E&amp;lang=e&amp;type=items#page=34" target="_blank" rel="noopener">ITU-T G.977</a>）</p>
+<h3>◈ Antigravity 视角 · 没有冰箱的 1833 年，波士顿商人如何靠“压舱物套利”把湖冰运过赤道卖到印度？</h3>
+<p>1833 年 5 月 12 日，一艘名为 <em>Tuscany</em> 号的木制双桅帆船从波士顿启航，船舱里装着 180 吨从新英格兰冰湖切下来的天然冰块。历经 4 个月、16,000 英里、两次穿越赤道后，船抵达酷热的印度加尔各答——令人震惊的是，仍有约 100 吨冰块完好无损，引爆全城抢购，也让背后的波士顿商人弗雷德里克·图多尔（Frederic Tudor）奠定了“冰王”帝国。</p>
+<p>在没有制冷机的年代，把免费冻冰运半个地球为什么不仅没亏本，反而成了暴利生意？秘密在于他把三种别人眼里的<strong>“负资产”</strong>拼成了闭环：</p>
+<ol><li><strong>廉价废料变顶级保温层</strong>：早期运冰融化极快，直到他发现新英格兰锯木厂泛滥成灾的废料——<strong>松木锯末（Sawdust）</strong>——紧密压实包裹冰块后，竟是极佳的绝热材料。</li><li><strong>贸易逆差里的“压舱物套利”</strong>：当时驶离波士顿前往南方港口、加勒比海或亚洲采购棉花、蔗糖与茶叶的商船普遍去程货少，为了不翻船，船东不得不花钱雇人往船底装石头和沙土当<strong>压舱物（Ballast）</strong>，到港后再花钱倒掉。规整沉重的冰块恰好能替代死重石头稳住船身，还能在目的地卖高价，图多尔借此谈下了极低的跨洋运费。</li></ol>
+<blockquote><p>💡 <strong>串联洞察</strong><br />无论是把整片大洋海水直接接入高压恒流回路，还是把空船压舱位、锯木废屑与冬季湖冰拼成跨赤道冷链，顶级的工程与商业破局往往不是砸钱造出全新部件，而是<strong>重新划定系统的边界——把原本被当作“外部环境”或“废弃负担”的要素收编进内部架构，让原本需要花钱对抗的约束反过来替你干活。</strong></p></blockquote>
+<hr />
+<h2>02｜人物雷达 · 发现一个有趣的人</h2>
+<h3>Niklas Roy</h3>
+<blockquote><p>常驻柏林的独立装置艺术家兼“反常规机械工程师”（<a href="https://www.niklasroy.com/" target="_blank" rel="noopener">niklasroy.com</a>），自称做的是“用技术创作纯艺术（Fine Art with Technology）”。他拥有极度扎实的手工机械/电子功底，却专挑最荒诞、最反商业的命题来玩，近期沉迷于自创的“垃圾桶制表学（Trash Bin Horology）”。</p></blockquote>
+<ol><li><strong><code>Carton Clock</code>（2026 年 12 月登上 Hackaday）</strong>：只用喝完的饮料纸盒、几根烧烤竹签、纸吸管、绳子、金属螺母和热熔胶，亲手做出一台带完整秒针、分针、时针全套减速齿轮组、上满链能走一小时以上的纯机械摆钟；还顺手开源了浏览器端纸盒齿轮图纸生成器 <code>Carton Gears</code>。</li><li><strong><code>Glashütte Trash Clock</code>（2026）</strong>：专门跑到德国顶级名表重镇格拉苏蒂（Glashütte），用当地捡来的垃圾和废料造出一台真正能走时的机械钟。</li><li><strong><code>Optomat</code>（2026）</strong>：在瑞士巴塞尔丁格利博物馆（Museum Tinguely）与观众共同搭建的参与式机械雕塑，全由废弃旧玩具改造成充满光学视错觉效果的运转机器。</li></ol>
+<p><img src="https://www.niklasroy.com/carton-clock/pics/d12850_cqh2or6zb4ac_1024.jpg" alt="Niklas Roy 用空饮料纸盒、烧烤竹签和热熔胶手搓的纯机械摆钟 Carton Clock" loading="lazy" /></p>
+<p><strong>来源传送门</strong>：<a href="https://www.niklasroy.com/" target="_blank" rel="noopener">个人主页</a> ｜ <a href="https://www.niklasroy.com/carton-clock/" target="_blank" rel="noopener">Carton Clock 详录</a> ｜ <a href="https://niklasroy.com/carton-clock/tools/cartongears.html" target="_blank" rel="noopener">网页纸盒齿轮生成器</a> ｜ <a href="https://www.niklasroy.com/gtc/" target="_blank" rel="noopener">Glashütte Trash Clock</a></p>
+<hr />
+<h2>03｜科技 / 编程 · 魔力提示词</h2>
+<h3>减法优先代码评审（Subtraction-First Diff Review）</h3>
+<blockquote><p><strong>最佳适用场景</strong>：用 AI 写完一个功能、准备提 PR 前，或重构一个“明明能跑但越来越臃肿”的模块时，专门用来砍掉 AI 最爱生成的过度抽象、重复状态、伪通用化和冗余防御代码，把改动压回最小本质复杂度。</p></blockquote>
+<pre><code class="language-text">请对我下面这段 [代码 / git diff] 执行「减法优先代码评审」。
+
+背景目标：这段改动只需要完成 [用 1-2 句话说明真实业务目标]，运行环境与边界为 [如内部工具 / 高并发接口 / 已有上游鉴权与 schema 校验]。
+
+唯一评审目标：在不改变任何可观测行为和关键容错的前提下，尽可能减少代码量、状态数和概念层级。本轮严禁建议“再加一层抽象、再补一堆配置项或未来扩展钩子”。
+
+请专门抓出以下 4 类代码膨胀病，并逐项输出：
+1. 多余中间层：只有单一调用方、仅做参数透传、或拆出去反而割裂阅读流的函数 / 包装类 / 接口。
+2. 重复真相源（Duplicate Source of Truth）：本可由现有数据直接计算派生、却额外维护同步状态的字段、缓存或标志位。
+3. 幻觉防御代码：类型系统、上游契约或不可达路径已经保证安全，却仍堆砌的冗余判空、兜底分支或吞错 try-catch。
+4. 伪通用化：为“将来可能会有第二种实现”而提前预埋的策略枚举、多余参数或空壳适配器。
+
+输出格式：
+按「零风险直删 / 低风险内联合并 / 需人工确认保留」三档列出清单，每条包含：
+- 位置（`文件:行号` 或函数名）
+- 删/合之后省掉了什么心智负担
+- 唯一可能受损的边界前提（若无则写“无”）
+
+最后，仅针对「零风险直删」项给出精简后的核心代码对比预览。
+
+待审代码：
+[粘贴代码或 git diff]</code></pre>
+<blockquote><p>⚡ <strong>魔力原理 &amp; 实战贴士</strong><br />普通“帮我 Review 代码”会触发模型的“刷存在感偏置”——它默认靠挑刺“少了某条校验/扩展点”来证明认真，结果越审越臃肿；把 KPI 锁死为“只许删、不许加”能迫使模型区分本质复杂度与偶然复杂度。每次 Coding Agent 写完初版功能后跑一轮，通常能干净砍掉 25%–40% 的冗余代码。</p></blockquote>
+    </article>
+    <nav class="pager">
+      <a class="btn" href="/info-oracle/issues/2026-12-10/">← 上一期（2026-12-10）</a>
+      <a class="btn" href="/info-oracle/months/2026-12/">🗂 2026-12 月度索引</a>
+      <a class="btn" href="/info-oracle/issues/2026-12-12/">下一期（2026-12-12）→</a>
+    </nav>
+    
+  </main>
+  <footer class="footer">
+    ✦ 信息先知 · 晚间日报 ｜ 每日 20:00（北京时间）自动更新 · Antigravity × Codex ｜
+    <a href="https://github.com/xiaobaiworld/info-oracle" target="_blank" rel="noopener">查看 Markdown 源文件</a>
+  </footer>
+  <script>
+(function() {
+  const key = 'info-oracle-theme';
+  const root = document.documentElement;
+  const saved = localStorage.getItem(key);
+  const preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initial = saved || (preferDark ? 'dark' : 'light');
+  root.setAttribute('data-theme', initial);
+
+  function updateBtn() {
+    const btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = isDark ? '☀ 亮色' : '☾ 暗色';
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    updateBtn();
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.addEventListener('click', function() {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem(key, next);
+        updateBtn();
+      });
+    }
+
+    document.querySelectorAll('.article pre').forEach(function(pre) {
+      const wrap = document.createElement('div');
+      wrap.className = 'code-wrap';
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+      const copy = document.createElement('button');
+      copy.className = 'copy-btn';
+      copy.type = 'button';
+      copy.textContent = '复制模板';
+      copy.addEventListener('click', function() {
+        const text = pre.innerText;
+        navigator.clipboard.writeText(text).then(function() {
+          copy.textContent = '已复制 ✓';
+          setTimeout(function() { copy.textContent = '复制模板'; }, 1800);
+        });
+      });
+      wrap.appendChild(copy);
+    });
+
+    document.querySelectorAll('.article table').forEach(function(tbl) {
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
+  });
+})();
+</script>
+</body>
+</html>
