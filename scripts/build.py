@@ -703,7 +703,7 @@ def render_inline(text: str) -> str:
 def md_to_html(md_text: str) -> str:
     """Zero-dependency Markdown-to-HTML converter supporting headings, quotes, tables, lists, and code blocks."""
     cleaned = re.sub(
-        r"\n---\s*\n🗂️\s*\*\*往期档案\*\*：.*$",
+        r"\n---\s*\n(?:🗂️\s*\*\*往期档案\*\*|🌐\s*\*\*公开阅读与索引\*\*)：.*$",
         "",
         md_text.strip(),
         flags=re.S,
