@@ -1,6 +1,6 @@
 # ✦ 信息先知 · 晚间日报
 
-> 每天 **20:00（北京时间）** 自动发布：双模型深度冷知识（Antigravity × Codex）· 未知领域研究生级概念寓言 · 全球有趣人物雷达 · 科技/编程魔力提示词。
+> 每天 **20:00（北京时间）** 自动发布：三模型深度冷知识（Google Antigravity × OpenAI Codex × Anthropic Claude Opus）· 未知领域研究生级概念寓言 · 全球有趣人物雷达 · 科技/编程魔力提示词。
 
 🌐 **在线杂志网页版**：**[https://xiaobaiworld.github.io/info-oracle/](https://xiaobaiworld.github.io/info-oracle/)** ｜ 📡 **RSS 订阅**：[https://xiaobaiworld.github.io/info-oracle/feed.xml](https://xiaobaiworld.github.io/info-oracle/feed.xml)
 

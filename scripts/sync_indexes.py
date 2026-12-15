@@ -56,6 +56,7 @@ def load_issues() -> list[dict[str, str]]:
                 "highlights": meta.get("highlights", ""),
                 "codex_title": meta.get("codex_title", "—"),
                 "antigravity_title": meta.get("antigravity_title", "—"),
+                "claude_title": meta.get("claude_title", ""),
                 "fable_title": meta.get("fable_title", ""),
                 "fable_field": meta.get("fable_field", ""),
                 "fable_concept": meta.get("fable_concept", ""),
@@ -93,12 +94,15 @@ def write_monthly_index(ym: str, items: list[dict[str, str]]) -> None:
         "",
         "## 本月目录",
         "",
-        "| 日期 | 双模型深度知识（Antigravity / Codex） | 未知领域 · 概念寓言 | 有趣人物 | 魔力提示词 | 阅读 |",
+        "| 日期 | 三模型深度知识（Google / OpenAI / Anthropic） | 未知领域 · 概念寓言 | 有趣人物 | 魔力提示词 | 阅读 |",
         "| :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
     for it in items:
         d = it["date"]
-        know = f"**A**：{esc(it['antigravity_title'])}<br>**C**：{esc(it['codex_title'])}"
+        know_parts = [f"**Google**：{esc(it['antigravity_title'])}", f"**OpenAI**：{esc(it['codex_title'])}"]
+        if it["claude_title"]:
+            know_parts.append(f"**Anthropic**：{esc(it['claude_title'])}")
+        know = "<br>".join(know_parts)
         if it["fable_title"]:
             fable = f"**{esc(it['fable_title'])}**<br>*{esc(it['fable_field'])}*：{esc(it['fable_concept'])}"
         else:
@@ -142,7 +146,7 @@ def write_readme(issues: list[dict[str, str]], by_month: dict[str, list[dict[str
     lines: list[str] = [
         "# ✦ 信息先知 · 晚间日报",
         "",
-        "> 每天 **20:00（北京时间）** 自动发布：双模型深度冷知识（Antigravity × Codex）· 未知领域研究生级概念寓言 · 全球有趣人物雷达 · 科技/编程魔力提示词。",
+        "> 每天 **20:00（北京时间）** 自动发布：三模型深度冷知识（Google Antigravity × OpenAI Codex × Anthropic Claude Opus）· 未知领域研究生级概念寓言 · 全球有趣人物雷达 · 科技/编程魔力提示词。",
         "",
         f"🌐 **在线杂志网页版**：**[{SITE_URL}/]({SITE_URL}/)** ｜ 📡 **RSS 订阅**：[{SITE_URL}/feed.xml]({SITE_URL}/feed.xml)",
         "",

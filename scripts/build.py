@@ -899,7 +899,7 @@ def render_shell(
     {body_html}
   </main>
   <footer class="footer">
-    ✦ 信息先知 · 晚间日报 ｜ 每日 20:00（北京时间）自动更新 · Antigravity × Codex ｜
+    ✦ 信息先知 · 晚间日报 ｜ 每日 20:00（北京时间）自动更新 · Google × OpenAI × Anthropic ｜
     <a href="{REPO_URL}" target="_blank" rel="noopener">查看 Markdown 源文件</a>
   </footer>
   <script>{JS}</script>
@@ -912,7 +912,7 @@ def issue_row_html(it: dict[str, str]) -> str:
     d = it["date"]
     issue_tag = f"第 {it['issue_no']} 期" if it["issue_no"] else ""
     facts = [
-        f"<li><strong>双模型知识</strong>：{html.escape(it['antigravity_title'])} ／ {html.escape(it['codex_title'])}</li>",
+        f"<li><strong>深度知识</strong>：{html.escape(it['antigravity_title'])} ／ {html.escape(it['codex_title'])}" + (f" ／ {html.escape(it['claude_title'])}" if it.get("claude_title") else "") + "</li>",
     ]
     if it["fable_title"]:
         facts.append(
@@ -972,7 +972,7 @@ def build_home(issues: list[dict[str, str]], by_month: dict[str, list[dict[str, 
           <div style="margin-bottom:0.8rem;">{pills}</div>
           <div class="featured-grid">
             <div class="mini-box">
-              <div class="mini-label">01 · 双模型深度知识</div>
+              <div class="mini-label">01 · 三模型深度知识</div>
               <div>{html.escape(latest['antigravity_title'])}</div>
             </div>
             {fable_box}
@@ -1011,7 +1011,7 @@ def build_home(issues: list[dict[str, str]], by_month: dict[str, list[dict[str, 
     <section class="hero">
       <div class="hero-eyebrow">DAILY INTELLIGENCE BRIEFING · 每日 20:00 自动发布</div>
       <h1>✦ 信息先知 · 晚间日报</h1>
-      <p>联合 Antigravity 与 Codex 打造的每日高密度知识杂志：双模型深度冷知识、未知领域研究生级概念寓言、全球有趣人物雷达，以及可直接复制的科技/编程魔力提示词。</p>
+      <p>联合 Google（Antigravity）、OpenAI（Codex）与 Anthropic（Claude Opus）打造的每日高密度知识杂志：三模型深度冷知识、未知领域研究生级概念寓言、全球有趣人物雷达，以及可直接复制的科技/编程魔力提示词。</p>
     </section>
     {featured_html}
     <div class="section-head">
@@ -1166,7 +1166,7 @@ def build_rss(issues: list[dict[str, str]]) -> str:
   <channel>
     <title>信息先知 · 晚间日报</title>
     <link>{SITE_URL}/</link>
-    <description>每日 20:00 自动发布：双模型深度冷知识、未知领域概念寓言、人物雷达与魔力提示词</description>
+    <description>每日 20:00 自动发布：三模型深度冷知识（Google × OpenAI × Anthropic）、未知领域概念寓言、人物雷达与魔力提示词</description>
     <language>zh-CN</language>
     <lastBuildDate>{now_rfc}</lastBuildDate>
 {chr(10).join(items_xml)}
