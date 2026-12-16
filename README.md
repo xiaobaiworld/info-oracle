@@ -8,9 +8,9 @@
 
 ## 最新一期
 
-- **日期**：**2026-12-15**（第 8 期）
-- **本期看点**：1880巴黎气动管道送时间 · 华尔街周三休市与Cede&Co · 《丰年荒岛》 · Aubry Cholleton · 第一张多米诺故障日志压缩
-- **直达链接**：[在线阅读全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-15/) ｜ [Markdown 原文](issues/2026-12-15.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
+- **日期**：**2026-12-16**（第 9 期）
+- **本期看点**：转动整颗卫星救太阳能板 · 核反应堆氙中毒越急越难重启 · 浮法玻璃炉20年不敢停火 · 《茶亭四誓》 · Jay Wamsted · 数量级性能排雷
+- **直达链接**：[在线阅读全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-16/) ｜ [Markdown 原文](issues/2026-12-16.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
 
 ---
 
@@ -18,7 +18,7 @@
 
 | 月份 | 收录期数 | 网页版月度索引 | Markdown 月度索引文件 |
 | :--- | :---: | :--- | :--- |
-| **2026 年 12 月（2026-12）** | 7 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
+| **2026 年 12 月（2026-12）** | 8 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
 
 ---
 
