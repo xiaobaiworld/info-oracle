@@ -1,80 +1,143 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>信息先知 · 晚间日报</title>
+    <title>信息先知 · 双刊日报（每日白报 × 晚间日报）</title>
     <link>https://xiaobaiworld.github.io/info-oracle/</link>
-    <description>每日 20:00 自动发布：三模型深度冷知识（Google × OpenAI × Anthropic）、未知领域概念寓言、人物雷达与魔力提示词</description>
+    <description>每日 11:30 发布每日白报（午报），每日 20:00 发布晚间日报：科技/AI 快讯、跨学科冷门新知、推特活跃博主、研究生级概念寓言与高杠杆提示词</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 18 Dec 2026 12:07:39 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 16:21:15 +0000</lastBuildDate>
     <item>
-      <title>信息先知 · 2026-12-18 晚间日报</title>
+      <title>☀ 信息先知 · 2026-12-19 每日白报（午报）</title>
+      <link>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-19/</link>
+      <guid>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-19/</guid>
+      <pubDate>Sat, 19 Dec 2026 03:30:00 +0000</pubDate>
+      <description>FTC封堵AI反向挖人收购 · Anthropic一亿美元悬赏AI生物猜想 · Mistral 5开源权重 · 佩尔茨曼效应 · @GergelyOrosz · 反客为主澄清协议</description>
+    </item>
+    <item>
+      <title>☾ 信息先知 · 2026-12-18 晚间日报</title>
       <link>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-18/</link>
       <guid>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-18/</guid>
       <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
       <description>拉远6万公里轨道绕过太空固件Bug · 中世纪禁息令催生跨境汇票与外汇市场 · 《三坊偏心尺》 · Thibault Mathian深圳15天AI造硬件 · 红队逻辑渗透审讯</description>
     </item>
     <item>
-      <title>信息先知 · 2026-12-17 晚间日报</title>
+      <title>☾ 信息先知 · 2026-12-17 晚间日报</title>
       <link>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-17/</link>
       <guid>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-17/</guid>
       <pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
       <description>贝尔实验室TASI卖掉电话沉默 · 19世纪商业电报语义压缩与汉明距离 · 《乱风渡海秤》 · Julien Bayle核衰变真随机艺术 · 防跑偏Agent任务书</description>
     </item>
     <item>
-      <title>信息先知 · 2026-12-16 晚间日报</title>
+      <title>☾ 信息先知 · 2026-12-16 晚间日报</title>
       <link>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-16/</link>
       <guid>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-16/</guid>
       <pubDate>Wed, 16 Dec 2026 12:00:00 +0000</pubDate>
       <description>转动整颗卫星救太阳能板 · 核反应堆氙中毒越急越难重启 · 浮法玻璃炉20年不敢停火 · 《茶亭四誓》 · Jay Wamsted · 数量级性能排雷</description>
     </item>
     <item>
-      <title>信息先知 · 2026-12-15 晚间日报</title>
+      <title>☀ 信息先知 · 2026-12-16 每日白报（午报）</title>
+      <link>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-16/</link>
+      <guid>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-16/</guid>
+      <pubDate>Wed, 16 Dec 2026 03:30:00 +0000</pubDate>
+      <description>盖尔曼失忆效应 · @mitchellh（Ghostty 与 HashiCorp 联创） · XY 问题诊断</description>
+    </item>
+    <item>
+      <title>☾ 信息先知 · 2026-12-15 晚间日报</title>
       <link>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-15/</link>
       <guid>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-15/</guid>
       <pubDate>Tue, 15 Dec 2026 12:00:00 +0000</pubDate>
       <description>1880巴黎气动管道送时间 · 华尔街周三休市与Cede&amp;Co · 《丰年荒岛》 · Aubry Cholleton · 第一张多米诺故障日志压缩</description>
     </item>
     <item>
-      <title>信息先知 · 2026-12-14 晚间日报</title>
+      <title>☾ 信息先知 · 2026-12-14 晚间日报</title>
       <link>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-14/</link>
       <guid>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-14/</guid>
       <pubDate>Mon, 14 Dec 2026 12:00:00 +0000</pubDate>
       <description>自废增益的负反馈 · 威尼斯10轮抽签迷宫 · 《锁声之林》 · Solène Rapenne · Schema演进酷刑测试</description>
     </item>
     <item>
-      <title>信息先知 · 2026-12-13 晚间日报</title>
+      <title>☾ 信息先知 · 2026-12-13 晚间日报</title>
       <link>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-13/</link>
       <guid>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-13/</guid>
       <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
       <description>氦气卡死手机时钟 · 税表蒸发700万儿童 · 《环湖七驿的账簿》 · Dan Elton · 后悔清单技术选型</description>
     </item>
     <item>
-      <title>信息先知 · 2026-12-12 晚间日报</title>
+      <title>☀ 信息先知 · 2026-12-13 每日白报（午报）</title>
+      <link>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-13/</link>
+      <guid>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-13/</guid>
+      <pubDate>Sun, 13 Dec 2026 03:30:00 +0000</pubDate>
+      <description>鲍莫尔成本病 · @emollick 沃顿 AI 实证教授 · 爆炸半径与静默故障审计</description>
+    </item>
+    <item>
+      <title>☾ 信息先知 · 2026-12-12 晚间日报</title>
       <link>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-12/</link>
       <guid>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-12/</guid>
       <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
       <description>硅片吸杂Gettering · 转基因种子预混5%普通种 · 《千瓷城的扶胎匠》 · Simon Edwardsson · 变异猎杀测试生成器</description>
     </item>
     <item>
-      <title>信息先知 · 2026-12-11 晚间日报</title>
+      <title>☀ 信息先知 · 2026-12-12 每日白报（午报）</title>
+      <link>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-12/</link>
+      <guid>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-12/</guid>
+      <pubDate>Sat, 12 Dec 2026 03:30:00 +0000</pubDate>
+      <description>柏林-凯颜色词演进规律 · @Noahpinion 宏观与产业政策 · 界面全状态栈体检</description>
+    </item>
+    <item>
+      <title>☾ 信息先知 · 2026-12-11 晚间日报</title>
       <link>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-11/</link>
       <guid>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-11/</guid>
       <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
       <description>海底光缆借海水作电线 · 1833波士顿冰王压舱物套利 · Niklas Roy · 减法优先代码评审</description>
     </item>
     <item>
-      <title>信息先知 · 2026-12-10 晚间日报</title>
+      <title>☀ 信息先知 · 2026-12-11 每日白报（午报）</title>
+      <link>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-11/</link>
+      <guid>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-11/</guid>
+      <pubDate>Fri, 11 Dec 2026 03:30:00 +0000</pubDate>
+      <description>背压 Backpressure · @culturaltutor 人文艺术长串 · 偶然复杂度与承重假设</description>
+    </item>
+    <item>
+      <title>☾ 信息先知 · 2026-12-10 晚间日报</title>
       <link>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-10/</link>
       <guid>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-10/</guid>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
       <description>1907纽约清算所贷款凭证 · 洲际电网下垂控制与转子惯性 · Irrational Analysis · 代码库因果切片考古</description>
     </item>
     <item>
-      <title>信息先知 · 2026-12-09 晚间日报</title>
+      <title>☀ 信息先知 · 2026-12-10 每日白报（午报）</title>
+      <link>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-10/</link>
+      <guid>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-10/</guid>
+      <pubDate>Thu, 10 Dec 2026 03:30:00 +0000</pubDate>
+      <description>纸上城镇与陷阱街道 · @steipete（OpenClaw 创始人） · 基于属性的测试与不变量</description>
+    </item>
+    <item>
+      <title>☾ 信息先知 · 2026-12-09 晚间日报</title>
       <link>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-09/</link>
       <guid>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-09/</guid>
       <pubDate>Wed, 09 Dec 2026 12:00:00 +0000</pubDate>
       <description>1858跨大西洋电缆镜式检流计 · 马士基降速航行三次方水阻 · Johannes Hofmann · 不变量锁定设计门禁</description>
+    </item>
+    <item>
+      <title>☀ 信息先知 · 2026-12-09 每日白报（午报）</title>
+      <link>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-09/</link>
+      <guid>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-09/</guid>
+      <pubDate>Wed, 09 Dec 2026 03:30:00 +0000</pubDate>
+      <description>阿比林悖论 · @dieworkwear 推特男装哥 · 切斯特顿的栅栏</description>
+    </item>
+    <item>
+      <title>☀ 信息先知 · 2026-12-08 每日白报（午报）</title>
+      <link>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-08/</link>
+      <guid>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-08/</guid>
+      <pubDate>Tue, 08 Dec 2026 03:30:00 +0000</pubDate>
+      <description>本福特定律 · 海勒姆定律 · @jasoncrawford · @fermatslibrary · 解析而非校验 · 钢人论证</description>
+    </item>
+    <item>
+      <title>☀ 信息先知 · 2026-12-07 每日白报（午报）</title>
+      <link>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-07/</link>
+      <guid>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-07/</guid>
+      <pubDate>Mon, 07 Dec 2026 03:30:00 +0000</pubDate>
+      <description>布雷斯悖论 · 环世界 Umwelt · @visakanv · @patio11 · 隐式状态机排查 · 事前验尸法</description>
     </item>
   </channel>
 </rss>

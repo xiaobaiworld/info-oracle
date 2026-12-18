@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>魔力提示词库 · 信息先知</title>
-  <link rel="alternate" type="application/rss+xml" title="信息先知 · 晚间日报" href="/info-oracle/feed.xml" />
+  <title>高杠杆提示词库 · 信息先知</title>
+  <link rel="alternate" type="application/rss+xml" title="信息先知 · 双刊总订阅" href="/info-oracle/feed.xml" />
+  <link rel="alternate" type="application/rss+xml" title="信息先知 · 每日白报（午报）" href="/info-oracle/noon/feed.xml" />
   <style>
 :root {
   --bg: #FAF8F4;
@@ -17,6 +18,9 @@
   --accent: #B45309;
   --accent-soft: rgba(180, 83, 9, 0.09);
   --accent-border: rgba(180, 83, 9, 0.35);
+  --noon-accent: #0F766E;
+  --noon-soft: rgba(15, 118, 110, 0.09);
+  --noon-border: rgba(15, 118, 110, 0.35);
   --code-bg: #1E1B18;
   --code-fg: #F5F2EB;
   --shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px rgba(28, 25, 23, 0.05);
@@ -36,9 +40,18 @@
   --accent: #F59E0B;
   --accent-soft: rgba(245, 158, 11, 0.12);
   --accent-border: rgba(245, 158, 11, 0.4);
+  --noon-accent: #2DD4BF;
+  --noon-soft: rgba(45, 212, 191, 0.12);
+  --noon-border: rgba(45, 212, 191, 0.38);
   --code-bg: #0D0C0B;
   --code-fg: #F3EFE7;
   --shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+.edition-noon {
+  --accent: var(--noon-accent);
+  --accent-soft: var(--noon-soft);
+  --accent-border: var(--noon-border);
 }
 
 * { box-sizing: border-box; }
@@ -80,7 +93,7 @@ a:hover { text-decoration: underline; }
 }
 
 .topbar-inner {
-  max-width: 960px;
+  max-width: 980px;
   margin: 0 auto;
   padding: 0.78rem 1.25rem;
   display: flex;
@@ -106,9 +119,9 @@ a:hover { text-decoration: underline; }
 .nav {
   display: flex;
   align-items: center;
-  gap: 1.15rem;
+  gap: 1rem;
   flex-wrap: wrap;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 .nav a {
   color: var(--text-muted);
@@ -117,6 +130,10 @@ a:hover { text-decoration: underline; }
 .nav a:hover, .nav a.active {
   color: var(--accent);
   text-decoration: none;
+}
+.nav a.nav-noon {
+  color: var(--noon-accent);
+  font-weight: 600;
 }
 
 .theme-btn {
@@ -142,7 +159,7 @@ a:hover { text-decoration: underline; }
   flex: 1;
 }
 
-.container.wide { max-width: 960px; }
+.container.wide { max-width: 980px; }
 
 .hero {
   padding: 1.6rem 0 2rem;
@@ -170,8 +187,47 @@ a:hover { text-decoration: underline; }
 .hero p {
   color: var(--text-muted);
   margin: 0;
-  max-width: 660px;
+  max-width: 720px;
   font-size: 1rem;
+}
+
+/* Classic Newspaper Masthead for Noon Whitepaper */
+.paper-masthead {
+  border-top: 3px double var(--text);
+  border-bottom: 2px solid var(--text);
+  padding: 1.35rem 0 1.25rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.paper-dateline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.9rem;
+}
+
+.paper-masthead h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.4vw, 2.85rem);
+  letter-spacing: 0.08em;
+  margin: 0 0 0.55rem;
+  line-height: 1.2;
+}
+
+.paper-deck {
+  margin: 0 auto;
+  max-width: 680px;
+  color: var(--text-muted);
+  font-size: 0.96rem;
 }
 
 .section-head {
@@ -203,7 +259,27 @@ a:hover { text-decoration: underline; }
   border-radius: 14px;
   padding: 1.6rem 1.75rem;
   box-shadow: var(--shadow);
-  margin-bottom: 2.2rem;
+  margin-bottom: 1.75rem;
+}
+
+.featured-card.noon-card {
+  border-left-color: var(--noon-accent);
+}
+.featured-card.noon-card .badge {
+  background: var(--noon-soft);
+  color: var(--noon-accent);
+  border-color: var(--noon-border);
+}
+.featured-card.noon-card .mini-label {
+  color: var(--noon-accent);
+}
+.featured-card.noon-card .btn.primary {
+  background: var(--noon-accent);
+  border-color: var(--noon-accent);
+}
+.featured-card.noon-card .featured-title a:hover,
+.featured-card.noon-card a:hover {
+  color: var(--noon-accent);
 }
 
 .featured-meta {
@@ -225,6 +301,12 @@ a:hover { text-decoration: underline; }
   background: var(--accent-soft);
   color: var(--accent);
   border: 1px solid var(--accent-border);
+}
+
+.badge.noon {
+  background: var(--noon-soft);
+  color: var(--noon-accent);
+  border-color: var(--noon-border);
 }
 
 .pill {
@@ -250,7 +332,7 @@ a:hover { text-decoration: underline; }
 
 .featured-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 0.85rem;
   margin: 1rem 0 1.2rem;
 }
@@ -300,7 +382,7 @@ a:hover { text-decoration: underline; }
 
 .month-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 1rem;
 }
 
@@ -366,6 +448,7 @@ a:hover { text-decoration: underline; }
   transition: border-color 0.14s ease;
 }
 .issue-row:hover { border-color: var(--accent-border); }
+.issue-row.noon-row:hover { border-color: var(--noon-border); }
 
 .issue-row-top {
   display: flex;
@@ -395,6 +478,62 @@ a:hover { text-decoration: underline; }
 }
 .issue-facts strong { color: var(--text); }
 
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1rem;
+}
+
+.account-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--noon-accent);
+  border-radius: 12px;
+  padding: 1.15rem 1.3rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.account-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.account-name {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.account-handle {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--noon-accent);
+}
+
+.account-tag {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+  flex: 1;
+}
+
+.account-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
 /* Article Typography */
 .breadcrumb {
   font-size: 0.86rem;
@@ -414,6 +553,11 @@ a:hover { text-decoration: underline; }
   border-radius: 16px;
   padding: clamp(1.4rem, 4vw, 2.8rem);
   box-shadow: var(--shadow);
+}
+
+.edition-noon .article {
+  border-top: 4px solid var(--noon-accent);
+  border-radius: 12px;
 }
 
 .article h1 {
@@ -578,6 +722,7 @@ a:hover { text-decoration: underline; }
   .topbar-inner { padding: 0.65rem 1rem; }
   .container { padding: 1.4rem 0.9rem 3rem; }
   .featured-card { padding: 1.2rem; }
+  .paper-dateline { justify-content: center; }
 }
 </style>
   
@@ -588,8 +733,10 @@ a:hover { text-decoration: underline; }
       <a class="brand" href="/info-oracle/"><span class="brand-mark">✦</span> 信息先知</a>
       <nav class="nav">
         <a href="/info-oracle/">首页</a>
+        <a href="/info-oracle/noon/" class="nav-noon">☀ 每日白报</a>
         <a href="/info-oracle/months/2026-12/">月度索引</a>
         <a href="/info-oracle/fables/">寓言库</a>
+        <a href="/info-oracle/twitter/">𝕏 推特雷达</a>
         <a href="/info-oracle/prompts/" class="active">提示词库</a>
         <a href="/info-oracle/feed.xml">RSS</a>
         <a href="https://github.com/xiaobaiworld/info-oracle" target="_blank" rel="noopener">GitHub</a>
@@ -600,17 +747,36 @@ a:hover { text-decoration: underline; }
   <main class="container wide">
     
     <section class="hero" style="padding-top:0.5rem;">
-      <div class="hero-eyebrow">HIGH-LEVERAGE PROMPTS</div>
-      <h1>⚡ 科技 / 编程 · 魔力提示词库</h1>
-      <p>聚焦调试、架构评审、代码库考古、单测生成与契约设计的高杠杆工程提示词，全部支持一键复制。</p>
+      <div class="hero-eyebrow">HIGH-LEVERAGE PROMPTS · 白报 + 晚报全收录</div>
+      <h1>⚡ 科技 / 编程 · 高杠杆提示词库</h1>
+      <p>汇聚每日白报「手术刀提示词」与晚间日报「魔力提示词」共 <strong>19</strong> 条——聚焦调试、架构评审、代码库考古、单测防坑与深度决策，全部支持一键复制。</p>
     </section>
     <section class="issue-list">
+            <article class="issue-row noon-row">
+              <div class="issue-row-top">
+                <a class="issue-date" href="/info-oracle/noon/2026-12-19/">反客为主高杠杆澄清协议（High-Leverage Discovery Gate）</a>
+                <div>
+                  <span class="badge noon">☀ 白报</span>
+                  <span class="pill" style="margin-left:0.35rem;">2026-12-19</span>
+                </div>
+              </div>
+              <ul class="issue-facts">
+                <li><strong>场景标签</strong>：需求对齐 / 架构前哨 / 消除隐藏歧义</li>
+                <li><strong>最佳场景</strong>：把一个复杂新功能、架构改造或写作策划交给 AI 动手之前，先让它反问出能彻底改变方案的 5 个关键问题</li>
+                <li><a href="/info-oracle/noon/2026-12-19/">前往本期一键复制提示词模板 →</a></li>
+              </ul>
+            </article>
+            
             <article class="issue-row">
               <div class="issue-row-top">
                 <a class="issue-date" href="/info-oracle/issues/2026-12-18/">红队视角业务逻辑渗透审讯（Attacker-Eye Logic Exploit Audit）</a>
-                <span class="pill">2026-12-18</span>
+                <div>
+                  <span class="badge">☾ 晚报</span>
+                  <span class="pill" style="margin-left:0.35rem;">2026-12-18</span>
+                </div>
               </div>
               <ul class="issue-facts">
+                
                 <li><strong>最佳场景</strong>：上线核心接口、鉴权、支付或 Webhook 前，专抓越权、竞态双花、重放与参数篡改等真实业务漏洞</li>
                 <li><a href="/info-oracle/issues/2026-12-18/">前往本期一键复制提示词模板 →</a></li>
               </ul>
@@ -619,9 +785,13 @@ a:hover { text-decoration: underline; }
             <article class="issue-row">
               <div class="issue-row-top">
                 <a class="issue-date" href="/info-oracle/issues/2026-12-17/">防跑偏 Agent 任务书编译器（Zero-Drift Coding Agent Brief）</a>
-                <span class="pill">2026-12-17</span>
+                <div>
+                  <span class="badge">☾ 晚报</span>
+                  <span class="pill" style="margin-left:0.35rem;">2026-12-17</span>
+                </div>
               </div>
               <ul class="issue-facts">
+                
                 <li><strong>最佳场景</strong>：把模糊想法交给 Coding Agent 动手写代码前，先编译成带禁区边界与黑盒验收标准的无歧义执行规格</li>
                 <li><a href="/info-oracle/issues/2026-12-17/">前往本期一键复制提示词模板 →</a></li>
               </ul>
@@ -630,20 +800,43 @@ a:hover { text-decoration: underline; }
             <article class="issue-row">
               <div class="issue-row-top">
                 <a class="issue-date" href="/info-oracle/issues/2026-12-16/">数量级性能排雷与瓶颈预算协议（Order-of-Magnitude Bottleneck Audit）</a>
-                <span class="pill">2026-12-16</span>
+                <div>
+                  <span class="badge">☾ 晚报</span>
+                  <span class="pill" style="margin-left:0.35rem;">2026-12-16</span>
+                </div>
               </div>
               <ul class="issue-facts">
+                
                 <li><strong>最佳场景</strong>：做接口/系统性能优化前，专治 AI 沉迷“蚊子腿微优化”而忽略 80% 真瓶颈</li>
                 <li><a href="/info-oracle/issues/2026-12-16/">前往本期一键复制提示词模板 →</a></li>
+              </ul>
+            </article>
+            
+            <article class="issue-row noon-row">
+              <div class="issue-row-top">
+                <a class="issue-date" href="/info-oracle/noon/2026-12-16/">XY 问题诊断（The XY Problem Check）</a>
+                <div>
+                  <span class="badge noon">☀ 白报</span>
+                  <span class="pill" style="margin-left:0.35rem;">2026-12-16</span>
+                </div>
+              </div>
+              <ul class="issue-facts">
+                <li><strong>场景标签</strong>：需求拆解 / 防走弯路 / 问题重构</li>
+                <li><strong>最佳场景</strong>：在某个正则、脚本 hack 或局部技术细节上卡了半小时越改越丑，怀疑自己在解假问题时</li>
+                <li><a href="/info-oracle/noon/2026-12-16/">前往本期一键复制提示词模板 →</a></li>
               </ul>
             </article>
             
             <article class="issue-row">
               <div class="issue-row-top">
                 <a class="issue-date" href="/info-oracle/issues/2026-12-15/">第一张多米诺骨牌：故障日志时间线压缩器（First-Domino Incident Timeline）</a>
-                <span class="pill">2026-12-15</span>
+                <div>
+                  <span class="badge">☾ 晚报</span>
+                  <span class="pill" style="margin-left:0.35rem;">2026-12-15</span>
+                </div>
               </div>
               <ul class="issue-facts">
+                
                 <li><strong>最佳场景</strong>：线上故障或级联雪崩时，从几百行混乱日志和报错堆栈中剔除回声噪音、精准锁定首发异常</li>
                 <li><a href="/info-oracle/issues/2026-12-15/">前往本期一键复制提示词模板 →</a></li>
               </ul>
@@ -652,9 +845,13 @@ a:hover { text-decoration: underline; }
             <article class="issue-row">
               <div class="issue-row-top">
                 <a class="issue-date" href="/info-oracle/issues/2026-12-14/">接口与表结构演进酷刑测试（API &amp; Schema Evolution Torture Test）</a>
-                <span class="pill">2026-12-14</span>
+                <div>
+                  <span class="badge">☾ 晚报</span>
+                  <span class="pill" style="margin-left:0.35rem;">2026-12-14</span>
+                </div>
               </div>
               <ul class="issue-facts">
+                
                 <li><strong>最佳场景</strong>：冻结数据库 DDL、对外 API 或事件 Schema 前，提前揪出最难改的“水泥字段”</li>
                 <li><a href="/info-oracle/issues/2026-12-14/">前往本期一键复制提示词模板 →</a></li>
               </ul>
@@ -663,62 +860,188 @@ a:hover { text-decoration: underline; }
             <article class="issue-row">
               <div class="issue-row-top">
                 <a class="issue-date" href="/info-oracle/issues/2026-12-13/">后悔清单与退出成本对赌协议（Regret &amp; Exit-Cost Decision Matrix）</a>
-                <span class="pill">2026-12-13</span>
+                <div>
+                  <span class="badge">☾ 晚报</span>
+                  <span class="pill" style="margin-left:0.35rem;">2026-12-13</span>
+                </div>
               </div>
               <ul class="issue-facts">
+                
                 <li><strong>最佳场景</strong>：技术选型与架构方案二选一，专治大模型骑墙式优缺点废话</li>
                 <li><a href="/info-oracle/issues/2026-12-13/">前往本期一键复制提示词模板 →</a></li>
+              </ul>
+            </article>
+            
+            <article class="issue-row noon-row">
+              <div class="issue-row-top">
+                <a class="issue-date" href="/info-oracle/noon/2026-12-13/">爆炸半径与静默故障审计（Blast Radius &amp; Silent Failure Audit）</a>
+                <div>
+                  <span class="badge noon">☀ 白报</span>
+                  <span class="pill" style="margin-left:0.35rem;">2026-12-13</span>
+                </div>
+              </div>
+              <ul class="issue-facts">
+                <li><strong>场景标签</strong>：系统稳定性 / 可观测性 / 自动化防静默失效</li>
+                <li><strong>最佳场景</strong>：上线定时任务、数据同步管道、AI Agent 工作流或支付回调链路前，排查无报错的静默失效</li>
+                <li><a href="/info-oracle/noon/2026-12-13/">前往本期一键复制提示词模板 →</a></li>
               </ul>
             </article>
             
             <article class="issue-row">
               <div class="issue-row-top">
                 <a class="issue-date" href="/info-oracle/issues/2026-12-12/">变异猎杀测试生成器（Mutation-Hunting Test Designer）</a>
-                <span class="pill">2026-12-12</span>
+                <div>
+                  <span class="badge">☾ 晚报</span>
+                  <span class="pill" style="margin-left:0.35rem;">2026-12-12</span>
+                </div>
               </div>
               <ul class="issue-facts">
+                
                 <li><strong>最佳场景</strong>：为关键业务逻辑补单测，专治狂打 Mock、行覆盖率虚高却抓不住真 Bug</li>
                 <li><a href="/info-oracle/issues/2026-12-12/">前往本期一键复制提示词模板 →</a></li>
+              </ul>
+            </article>
+            
+            <article class="issue-row noon-row">
+              <div class="issue-row-top">
+                <a class="issue-date" href="/info-oracle/noon/2026-12-12/">界面全状态栈体检（The UI Stack Audit）</a>
+                <div>
+                  <span class="badge noon">☀ 白报</span>
+                  <span class="pill" style="margin-left:0.35rem;">2026-12-12</span>
+                </div>
+              </div>
+              <ul class="issue-facts">
+                <li><strong>场景标签</strong>：前端与UX体验 / 产品设计审查 / 防体验断崖</li>
+                <li><strong>最佳场景</strong>：用 AI 生成完前端页面、Dashboard 或 App 核心交互，准备验收或写 PRD 补全异常状态前</li>
+                <li><a href="/info-oracle/noon/2026-12-12/">前往本期一键复制提示词模板 →</a></li>
               </ul>
             </article>
             
             <article class="issue-row">
               <div class="issue-row-top">
                 <a class="issue-date" href="/info-oracle/issues/2026-12-11/">减法优先代码评审（Subtraction-First Diff Review）</a>
-                <span class="pill">2026-12-11</span>
+                <div>
+                  <span class="badge">☾ 晚报</span>
+                  <span class="pill" style="margin-left:0.35rem;">2026-12-11</span>
+                </div>
               </div>
               <ul class="issue-facts">
+                
                 <li><strong>最佳场景</strong>：AI 写完功能或提 PR 前，专砍过度抽象、重复状态与防御性噪音</li>
                 <li><a href="/info-oracle/issues/2026-12-11/">前往本期一键复制提示词模板 →</a></li>
+              </ul>
+            </article>
+            
+            <article class="issue-row noon-row">
+              <div class="issue-row-top">
+                <a class="issue-date" href="/info-oracle/noon/2026-12-11/">剥离偶然复杂度与识别承重假设（Accidental Complexity &amp; Load-Bearing Assumptions）</a>
+                <div>
+                  <span class="badge noon">☀ 白报</span>
+                  <span class="pill" style="margin-left:0.35rem;">2026-12-11</span>
+                </div>
+              </div>
+              <ul class="issue-facts">
+                <li><strong>场景标签</strong>：方案瘦身 / 反过度设计 / 架构与文档审查</li>
+                <li><strong>最佳场景</strong>：觉得代码、系统架构、PRD 或商业计划越写越厚重，想做 MVP 砍需求与风险排雷时</li>
+                <li><a href="/info-oracle/noon/2026-12-11/">前往本期一键复制提示词模板 →</a></li>
               </ul>
             </article>
             
             <article class="issue-row">
               <div class="issue-row-top">
                 <a class="issue-date" href="/info-oracle/issues/2026-12-10/">代码库因果切片与承重墙测绘（Load-Bearing Codebase Archaeology）</a>
-                <span class="pill">2026-12-10</span>
+                <div>
+                  <span class="badge">☾ 晚报</span>
+                  <span class="pill" style="margin-left:0.35rem;">2026-12-10</span>
+                </div>
               </div>
               <ul class="issue-facts">
+                
                 <li><strong>最佳场景</strong>：快速吃透陌生遗留项目或大型开源仓库的真实执行主干与隐式契约</li>
                 <li><a href="/info-oracle/issues/2026-12-10/">前往本期一键复制提示词模板 →</a></li>
+              </ul>
+            </article>
+            
+            <article class="issue-row noon-row">
+              <div class="issue-row-top">
+                <a class="issue-date" href="/info-oracle/noon/2026-12-10/">基于属性的测试与核心不变量（Property-Based Testing &amp; Invariants）</a>
+                <div>
+                  <span class="badge noon">☀ 白报</span>
+                  <span class="pill" style="margin-left:0.35rem;">2026-12-10</span>
+                </div>
+              </div>
+              <ul class="issue-facts">
+                <li><strong>场景标签</strong>：测试防坑 / 边界压测 / 核心不变量</li>
+                <li><strong>最佳场景</strong>：写完编解码、解析器、计费账务、权限或合并算法，准备做真正防线上事故的压测时</li>
+                <li><a href="/info-oracle/noon/2026-12-10/">前往本期一键复制提示词模板 →</a></li>
               </ul>
             </article>
             
             <article class="issue-row">
               <div class="issue-row-top">
                 <a class="issue-date" href="/info-oracle/issues/2026-12-09/">不变量锁定与失效边界审讯（Invariant-First Design Gate）</a>
-                <span class="pill">2026-12-09</span>
+                <div>
+                  <span class="badge">☾ 晚报</span>
+                  <span class="pill" style="margin-left:0.35rem;">2026-12-09</span>
+                </div>
               </div>
               <ul class="issue-facts">
+                
                 <li><strong>最佳场景</strong>：复杂重构、状态机调整、数据库/协议迁移与核心链路改动前把关</li>
                 <li><a href="/info-oracle/issues/2026-12-09/">前往本期一键复制提示词模板 →</a></li>
+              </ul>
+            </article>
+            
+            <article class="issue-row noon-row">
+              <div class="issue-row-top">
+                <a class="issue-date" href="/info-oracle/noon/2026-12-09/">切斯特顿的栅栏（Chesterton&#x27;s Fence）</a>
+                <div>
+                  <span class="badge noon">☀ 白报</span>
+                  <span class="pill" style="margin-left:0.35rem;">2026-12-09</span>
+                </div>
+              </div>
+              <ul class="issue-facts">
+                <li><strong>场景标签</strong>：遗留代码重构 / 流程改革 / 防破坏性修改</li>
+                <li><strong>最佳场景</strong>：准备删掉一段“看起来毫无道理”的祖传代码、兼容分支或旧业务审批流程之前</li>
+                <li><a href="/info-oracle/noon/2026-12-09/">前往本期一键复制提示词模板 →</a></li>
+              </ul>
+            </article>
+            
+            <article class="issue-row noon-row">
+              <div class="issue-row-top">
+                <a class="issue-date" href="/info-oracle/noon/2026-12-08/">解析而非校验（Parse, Don&#x27;t Validate）</a>
+                <div>
+                  <span class="badge noon">☀ 白报</span>
+                  <span class="pill" style="margin-left:0.35rem;">2026-12-08</span>
+                </div>
+              </div>
+              <ul class="issue-facts">
+                <li><strong>场景标签</strong>：代码重构 / 类型设计 / 边界防坑</li>
+                <li><strong>最佳场景</strong>：代码里充斥重复的判空与防御性分支、或对接外部 Webhook / 表单 / LLM 结构化输出时</li>
+                <li><a href="/info-oracle/noon/2026-12-08/">前往本期一键复制提示词模板 →</a></li>
+              </ul>
+            </article>
+            
+            <article class="issue-row noon-row">
+              <div class="issue-row-top">
+                <a class="issue-date" href="/info-oracle/noon/2026-12-07/">隐式状态机全景排查（Find All Implicit State Machines）</a>
+                <div>
+                  <span class="badge noon">☀ 白报</span>
+                  <span class="pill" style="margin-left:0.35rem;">2026-12-07</span>
+                </div>
+              </div>
+              <ul class="issue-facts">
+                <li><strong>场景标签</strong>：架构体检 / 代码审查 / 状态管理</li>
+                <li><strong>最佳场景</strong>：模块 Bug 频发、出现“一边转圈一边报错”或按钮卡死等诡异状态、准备重构复杂流程前</li>
+                <li><a href="/info-oracle/noon/2026-12-07/">前往本期一键复制提示词模板 →</a></li>
               </ul>
             </article>
             </section>
     
   </main>
   <footer class="footer">
-    ✦ 信息先知 · 晚间日报 ｜ 每日 20:00（北京时间）自动更新 · Google × OpenAI × Anthropic ｜
+    ✦ 信息先知 · 双刊日报 ｜ ☀ 每日白报（午报 11:30）× ☾ 晚间日报（20:00）北京时间自动更新 ｜
+    <a href="/info-oracle/noon/feed.xml">白报 RSS</a> ·
     <a href="https://github.com/xiaobaiworld/info-oracle" target="_blank" rel="noopener">查看 Markdown 源文件</a>
   </footer>
   <script>
@@ -726,8 +1049,9 @@ a:hover { text-decoration: underline; }
   const key = 'info-oracle-theme';
   const root = document.documentElement;
   const saved = localStorage.getItem(key);
+  const pageDefault = root.getAttribute('data-default-theme');
   const preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const initial = saved || (preferDark ? 'dark' : 'light');
+  const initial = saved || pageDefault || (preferDark ? 'dark' : 'light');
   root.setAttribute('data-theme', initial);
 
   function updateBtn() {

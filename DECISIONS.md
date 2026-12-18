@@ -1,0 +1,24 @@
+# 架构与产品决策记录（DECISIONS）
+
+> 注：本仓库的 `docs/` 目录被 `scripts/build.py` 用作 GitHub Pages 静态构建输出目录（每次构建会清空重建），因此本决策记录固定放在仓库根目录，避免被构建脚本误删。
+
+## ADR-001：在 `info-oracle` 内以“双刊共站”形式新增「每日白报（午报）」
+
+- **日期**：2026-12-19
+- **状态**：已接受（实施中）
+- **决策背景与目标**：
+  - 仓库原有内容为每日 20:00 发布的「信息先知 · 晚间日报」（源文件位于 `issues/YYYY-MM-DD.md`）。
+  - 用户要求将原在聊天侧定时运行的“每日新知 + 推特活跃博主 + 高杠杆提示词”日报升级为「每日白报 / 午报」，并入 `xiaobaiworld/info-oracle` 仓库实现双刊共站，每天上午 **11:30（北京时间）** 自动发布，并在原有三件套基础上增加 **“今日科技/AI 简讯速览（3–5 条）”**，使其具备更完整的报刊形态。
+- **已确认约束**：
+  1. 现有晚报发布流程依赖 `issues/*.md`、`python3 scripts/sync_indexes.py` 与 `python3 scripts/build.py`（纯 Python 标准库、零第三方依赖），必须 100% 向前兼容，绝不破坏晚报既有 URL 与自动化脚本。
+  2. GitHub Pages 源目录固定为 `docs/`。
+- **考虑过的方案**：
+  - 方案 A（已放弃）：新建独立 GitHub 仓库（如 `daily-noon`）单独部署 Pages。优点是完全隔离；缺点是用户需在两个站点之间切换，提示词库与月度归档分散。
+  - 方案 B（已采用）：合并进 `xiaobaiworld/info-oracle`，新增独立源文件目录 `noon/YYYY-MM-DD.md` 与站点频道 `/noon/`、`/twitter/`、`/noon/feed.xml`，与晚报 `issues/` 物理分目录、统一由 `sync_indexes.py` 和 `build.py` 构建双刊共站。
+- **选择理由与收益**：
+  - 源文件按目录物理隔离（`issues/` vs `noon/`），上午 11:30 与晚上 20:00 两个定时发布流程互不覆盖、极低 Git 冲突概率（发布前 `git pull --rebase`）。
+  - 首页同屏呈现「午报（白报）× 晚报」双刊头版；提示词库（`/prompts/`）与总 RSS（`/feed.xml`）自动汇聚合一；白报频道默认暖白纸媒亮色风格 + 墨青报刊强调色，与晚报暗色琥珀金形成“一白一黑、一午一晚”辨识度。
+- **重开条件**：
+  - 若未来午报与晚报需要完全不同的域名、构建框架或权限边界，可将 `noon/` 独立拆仓迁移。
+- **影响范围**：
+  - `scripts/sync_indexes.py`、`scripts/build.py`、`README.md`、`months/YYYY-MM.md`、`noon/*.md`、`docs/`、`tests/test_site_build.py`。

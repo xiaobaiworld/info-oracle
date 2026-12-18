@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2026-12-14 晚间日报 · 信息先知</title>
-  <link rel="alternate" type="application/rss+xml" title="信息先知 · 晚间日报" href="/info-oracle/feed.xml" />
+  <link rel="alternate" type="application/rss+xml" title="信息先知 · 双刊总订阅" href="/info-oracle/feed.xml" />
+  <link rel="alternate" type="application/rss+xml" title="信息先知 · 每日白报（午报）" href="/info-oracle/noon/feed.xml" />
   <style>
 :root {
   --bg: #FAF8F4;
@@ -17,6 +18,9 @@
   --accent: #B45309;
   --accent-soft: rgba(180, 83, 9, 0.09);
   --accent-border: rgba(180, 83, 9, 0.35);
+  --noon-accent: #0F766E;
+  --noon-soft: rgba(15, 118, 110, 0.09);
+  --noon-border: rgba(15, 118, 110, 0.35);
   --code-bg: #1E1B18;
   --code-fg: #F5F2EB;
   --shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px rgba(28, 25, 23, 0.05);
@@ -36,9 +40,18 @@
   --accent: #F59E0B;
   --accent-soft: rgba(245, 158, 11, 0.12);
   --accent-border: rgba(245, 158, 11, 0.4);
+  --noon-accent: #2DD4BF;
+  --noon-soft: rgba(45, 212, 191, 0.12);
+  --noon-border: rgba(45, 212, 191, 0.38);
   --code-bg: #0D0C0B;
   --code-fg: #F3EFE7;
   --shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+.edition-noon {
+  --accent: var(--noon-accent);
+  --accent-soft: var(--noon-soft);
+  --accent-border: var(--noon-border);
 }
 
 * { box-sizing: border-box; }
@@ -80,7 +93,7 @@ a:hover { text-decoration: underline; }
 }
 
 .topbar-inner {
-  max-width: 960px;
+  max-width: 980px;
   margin: 0 auto;
   padding: 0.78rem 1.25rem;
   display: flex;
@@ -106,9 +119,9 @@ a:hover { text-decoration: underline; }
 .nav {
   display: flex;
   align-items: center;
-  gap: 1.15rem;
+  gap: 1rem;
   flex-wrap: wrap;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 .nav a {
   color: var(--text-muted);
@@ -117,6 +130,10 @@ a:hover { text-decoration: underline; }
 .nav a:hover, .nav a.active {
   color: var(--accent);
   text-decoration: none;
+}
+.nav a.nav-noon {
+  color: var(--noon-accent);
+  font-weight: 600;
 }
 
 .theme-btn {
@@ -142,7 +159,7 @@ a:hover { text-decoration: underline; }
   flex: 1;
 }
 
-.container.wide { max-width: 960px; }
+.container.wide { max-width: 980px; }
 
 .hero {
   padding: 1.6rem 0 2rem;
@@ -170,8 +187,47 @@ a:hover { text-decoration: underline; }
 .hero p {
   color: var(--text-muted);
   margin: 0;
-  max-width: 660px;
+  max-width: 720px;
   font-size: 1rem;
+}
+
+/* Classic Newspaper Masthead for Noon Whitepaper */
+.paper-masthead {
+  border-top: 3px double var(--text);
+  border-bottom: 2px solid var(--text);
+  padding: 1.35rem 0 1.25rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.paper-dateline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.9rem;
+}
+
+.paper-masthead h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.4vw, 2.85rem);
+  letter-spacing: 0.08em;
+  margin: 0 0 0.55rem;
+  line-height: 1.2;
+}
+
+.paper-deck {
+  margin: 0 auto;
+  max-width: 680px;
+  color: var(--text-muted);
+  font-size: 0.96rem;
 }
 
 .section-head {
@@ -203,7 +259,27 @@ a:hover { text-decoration: underline; }
   border-radius: 14px;
   padding: 1.6rem 1.75rem;
   box-shadow: var(--shadow);
-  margin-bottom: 2.2rem;
+  margin-bottom: 1.75rem;
+}
+
+.featured-card.noon-card {
+  border-left-color: var(--noon-accent);
+}
+.featured-card.noon-card .badge {
+  background: var(--noon-soft);
+  color: var(--noon-accent);
+  border-color: var(--noon-border);
+}
+.featured-card.noon-card .mini-label {
+  color: var(--noon-accent);
+}
+.featured-card.noon-card .btn.primary {
+  background: var(--noon-accent);
+  border-color: var(--noon-accent);
+}
+.featured-card.noon-card .featured-title a:hover,
+.featured-card.noon-card a:hover {
+  color: var(--noon-accent);
 }
 
 .featured-meta {
@@ -225,6 +301,12 @@ a:hover { text-decoration: underline; }
   background: var(--accent-soft);
   color: var(--accent);
   border: 1px solid var(--accent-border);
+}
+
+.badge.noon {
+  background: var(--noon-soft);
+  color: var(--noon-accent);
+  border-color: var(--noon-border);
 }
 
 .pill {
@@ -250,7 +332,7 @@ a:hover { text-decoration: underline; }
 
 .featured-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 0.85rem;
   margin: 1rem 0 1.2rem;
 }
@@ -300,7 +382,7 @@ a:hover { text-decoration: underline; }
 
 .month-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 1rem;
 }
 
@@ -366,6 +448,7 @@ a:hover { text-decoration: underline; }
   transition: border-color 0.14s ease;
 }
 .issue-row:hover { border-color: var(--accent-border); }
+.issue-row.noon-row:hover { border-color: var(--noon-border); }
 
 .issue-row-top {
   display: flex;
@@ -395,6 +478,62 @@ a:hover { text-decoration: underline; }
 }
 .issue-facts strong { color: var(--text); }
 
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1rem;
+}
+
+.account-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--noon-accent);
+  border-radius: 12px;
+  padding: 1.15rem 1.3rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.account-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.account-name {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.account-handle {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--noon-accent);
+}
+
+.account-tag {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+  flex: 1;
+}
+
+.account-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
 /* Article Typography */
 .breadcrumb {
   font-size: 0.86rem;
@@ -414,6 +553,11 @@ a:hover { text-decoration: underline; }
   border-radius: 16px;
   padding: clamp(1.4rem, 4vw, 2.8rem);
   box-shadow: var(--shadow);
+}
+
+.edition-noon .article {
+  border-top: 4px solid var(--noon-accent);
+  border-radius: 12px;
 }
 
 .article h1 {
@@ -578,6 +722,7 @@ a:hover { text-decoration: underline; }
   .topbar-inner { padding: 0.65rem 1rem; }
   .container { padding: 1.4rem 0.9rem 3rem; }
   .featured-card { padding: 1.2rem; }
+  .paper-dateline { justify-content: center; }
 }
 </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -590,8 +735,10 @@ a:hover { text-decoration: underline; }
       <a class="brand" href="/info-oracle/"><span class="brand-mark">✦</span> 信息先知</a>
       <nav class="nav">
         <a href="/info-oracle/">首页</a>
+        <a href="/info-oracle/noon/" class="nav-noon">☀ 每日白报</a>
         <a href="/info-oracle/months/2026-12/">月度索引</a>
         <a href="/info-oracle/fables/">寓言库</a>
+        <a href="/info-oracle/twitter/">𝕏 推特雷达</a>
         <a href="/info-oracle/prompts/">提示词库</a>
         <a href="/info-oracle/feed.xml">RSS</a>
         <a href="https://github.com/xiaobaiworld/info-oracle" target="_blank" rel="noopener">GitHub</a>
@@ -688,7 +835,8 @@ a:hover { text-decoration: underline; }
     
   </main>
   <footer class="footer">
-    ✦ 信息先知 · 晚间日报 ｜ 每日 20:00（北京时间）自动更新 · Google × OpenAI × Anthropic ｜
+    ✦ 信息先知 · 双刊日报 ｜ ☀ 每日白报（午报 11:30）× ☾ 晚间日报（20:00）北京时间自动更新 ｜
+    <a href="/info-oracle/noon/feed.xml">白报 RSS</a> ·
     <a href="https://github.com/xiaobaiworld/info-oracle" target="_blank" rel="noopener">查看 Markdown 源文件</a>
   </footer>
   <script>
@@ -696,8 +844,9 @@ a:hover { text-decoration: underline; }
   const key = 'info-oracle-theme';
   const root = document.documentElement;
   const saved = localStorage.getItem(key);
+  const pageDefault = root.getAttribute('data-default-theme');
   const preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const initial = saved || (preferDark ? 'dark' : 'light');
+  const initial = saved || pageDefault || (preferDark ? 'dark' : 'light');
   root.setAttribute('data-theme', initial);
 
   function updateBtn() {

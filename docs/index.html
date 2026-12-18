@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>✦ 信息先知 · 晚间日报</title>
-  <link rel="alternate" type="application/rss+xml" title="信息先知 · 晚间日报" href="/info-oracle/feed.xml" />
+  <title>✦ 信息先知 · 双刊日报（每日白报 × 晚间日报）</title>
+  <link rel="alternate" type="application/rss+xml" title="信息先知 · 双刊总订阅" href="/info-oracle/feed.xml" />
+  <link rel="alternate" type="application/rss+xml" title="信息先知 · 每日白报（午报）" href="/info-oracle/noon/feed.xml" />
   <style>
 :root {
   --bg: #FAF8F4;
@@ -17,6 +18,9 @@
   --accent: #B45309;
   --accent-soft: rgba(180, 83, 9, 0.09);
   --accent-border: rgba(180, 83, 9, 0.35);
+  --noon-accent: #0F766E;
+  --noon-soft: rgba(15, 118, 110, 0.09);
+  --noon-border: rgba(15, 118, 110, 0.35);
   --code-bg: #1E1B18;
   --code-fg: #F5F2EB;
   --shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px rgba(28, 25, 23, 0.05);
@@ -36,9 +40,18 @@
   --accent: #F59E0B;
   --accent-soft: rgba(245, 158, 11, 0.12);
   --accent-border: rgba(245, 158, 11, 0.4);
+  --noon-accent: #2DD4BF;
+  --noon-soft: rgba(45, 212, 191, 0.12);
+  --noon-border: rgba(45, 212, 191, 0.38);
   --code-bg: #0D0C0B;
   --code-fg: #F3EFE7;
   --shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+.edition-noon {
+  --accent: var(--noon-accent);
+  --accent-soft: var(--noon-soft);
+  --accent-border: var(--noon-border);
 }
 
 * { box-sizing: border-box; }
@@ -80,7 +93,7 @@ a:hover { text-decoration: underline; }
 }
 
 .topbar-inner {
-  max-width: 960px;
+  max-width: 980px;
   margin: 0 auto;
   padding: 0.78rem 1.25rem;
   display: flex;
@@ -106,9 +119,9 @@ a:hover { text-decoration: underline; }
 .nav {
   display: flex;
   align-items: center;
-  gap: 1.15rem;
+  gap: 1rem;
   flex-wrap: wrap;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 .nav a {
   color: var(--text-muted);
@@ -117,6 +130,10 @@ a:hover { text-decoration: underline; }
 .nav a:hover, .nav a.active {
   color: var(--accent);
   text-decoration: none;
+}
+.nav a.nav-noon {
+  color: var(--noon-accent);
+  font-weight: 600;
 }
 
 .theme-btn {
@@ -142,7 +159,7 @@ a:hover { text-decoration: underline; }
   flex: 1;
 }
 
-.container.wide { max-width: 960px; }
+.container.wide { max-width: 980px; }
 
 .hero {
   padding: 1.6rem 0 2rem;
@@ -170,8 +187,47 @@ a:hover { text-decoration: underline; }
 .hero p {
   color: var(--text-muted);
   margin: 0;
-  max-width: 660px;
+  max-width: 720px;
   font-size: 1rem;
+}
+
+/* Classic Newspaper Masthead for Noon Whitepaper */
+.paper-masthead {
+  border-top: 3px double var(--text);
+  border-bottom: 2px solid var(--text);
+  padding: 1.35rem 0 1.25rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.paper-dateline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.9rem;
+}
+
+.paper-masthead h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.4vw, 2.85rem);
+  letter-spacing: 0.08em;
+  margin: 0 0 0.55rem;
+  line-height: 1.2;
+}
+
+.paper-deck {
+  margin: 0 auto;
+  max-width: 680px;
+  color: var(--text-muted);
+  font-size: 0.96rem;
 }
 
 .section-head {
@@ -203,7 +259,27 @@ a:hover { text-decoration: underline; }
   border-radius: 14px;
   padding: 1.6rem 1.75rem;
   box-shadow: var(--shadow);
-  margin-bottom: 2.2rem;
+  margin-bottom: 1.75rem;
+}
+
+.featured-card.noon-card {
+  border-left-color: var(--noon-accent);
+}
+.featured-card.noon-card .badge {
+  background: var(--noon-soft);
+  color: var(--noon-accent);
+  border-color: var(--noon-border);
+}
+.featured-card.noon-card .mini-label {
+  color: var(--noon-accent);
+}
+.featured-card.noon-card .btn.primary {
+  background: var(--noon-accent);
+  border-color: var(--noon-accent);
+}
+.featured-card.noon-card .featured-title a:hover,
+.featured-card.noon-card a:hover {
+  color: var(--noon-accent);
 }
 
 .featured-meta {
@@ -225,6 +301,12 @@ a:hover { text-decoration: underline; }
   background: var(--accent-soft);
   color: var(--accent);
   border: 1px solid var(--accent-border);
+}
+
+.badge.noon {
+  background: var(--noon-soft);
+  color: var(--noon-accent);
+  border-color: var(--noon-border);
 }
 
 .pill {
@@ -250,7 +332,7 @@ a:hover { text-decoration: underline; }
 
 .featured-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 0.85rem;
   margin: 1rem 0 1.2rem;
 }
@@ -300,7 +382,7 @@ a:hover { text-decoration: underline; }
 
 .month-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 1rem;
 }
 
@@ -366,6 +448,7 @@ a:hover { text-decoration: underline; }
   transition: border-color 0.14s ease;
 }
 .issue-row:hover { border-color: var(--accent-border); }
+.issue-row.noon-row:hover { border-color: var(--noon-border); }
 
 .issue-row-top {
   display: flex;
@@ -395,6 +478,62 @@ a:hover { text-decoration: underline; }
 }
 .issue-facts strong { color: var(--text); }
 
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1rem;
+}
+
+.account-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--noon-accent);
+  border-radius: 12px;
+  padding: 1.15rem 1.3rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.account-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.account-name {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.account-handle {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--noon-accent);
+}
+
+.account-tag {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+  flex: 1;
+}
+
+.account-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
 /* Article Typography */
 .breadcrumb {
   font-size: 0.86rem;
@@ -414,6 +553,11 @@ a:hover { text-decoration: underline; }
   border-radius: 16px;
   padding: clamp(1.4rem, 4vw, 2.8rem);
   box-shadow: var(--shadow);
+}
+
+.edition-noon .article {
+  border-top: 4px solid var(--noon-accent);
+  border-radius: 12px;
 }
 
 .article h1 {
@@ -578,6 +722,7 @@ a:hover { text-decoration: underline; }
   .topbar-inner { padding: 0.65rem 1rem; }
   .container { padding: 1.4rem 0.9rem 3rem; }
   .featured-card { padding: 1.2rem; }
+  .paper-dateline { justify-content: center; }
 }
 </style>
   
@@ -588,8 +733,10 @@ a:hover { text-decoration: underline; }
       <a class="brand" href="/info-oracle/"><span class="brand-mark">✦</span> 信息先知</a>
       <nav class="nav">
         <a href="/info-oracle/" class="active">首页</a>
+        <a href="/info-oracle/noon/" class="nav-noon">☀ 每日白报</a>
         <a href="/info-oracle/months/2026-12/">月度索引</a>
         <a href="/info-oracle/fables/">寓言库</a>
+        <a href="/info-oracle/twitter/">𝕏 推特雷达</a>
         <a href="/info-oracle/prompts/">提示词库</a>
         <a href="/info-oracle/feed.xml">RSS</a>
         <a href="https://github.com/xiaobaiworld/info-oracle" target="_blank" rel="noopener">GitHub</a>
@@ -600,14 +747,47 @@ a:hover { text-decoration: underline; }
   <main class="container wide">
     
     <section class="hero">
-      <div class="hero-eyebrow">DAILY INTELLIGENCE BRIEFING · 每日 20:00 自动发布</div>
-      <h1>✦ 信息先知 · 晚间日报</h1>
-      <p>联合 Google（Antigravity）、OpenAI（Codex）与 Anthropic（Claude Opus）打造的每日高密度知识杂志：三模型深度冷知识、未知领域研究生级概念寓言、全球有趣人物雷达，以及可直接复制的科技/编程魔力提示词。</p>
+      <div class="hero-eyebrow">DAILY INTELLIGENCE BRIEFING · ☀ 午报 11:30 × ☾ 晚报 20:00 双刊发布</div>
+      <h1>✦ 信息先知 · 双刊日报</h1>
+      <p><strong>一午一晚，双刊共站</strong>：上午 11:30 推出轻快高密度的<strong>「每日白报（午报）」</strong>（科技/AI 快讯、冷门新知、推特活跃博主中文速览、手术刀提示词）；晚间 20:00 推出由 Google × OpenAI × Anthropic 联合打造的<strong>「晚间日报」</strong>（三模型深度知识、研究生级概念寓言、人物雷达与魔力提示词）。</p>
     </section>
+    
+    <section class="featured-card noon-card">
+      <div class="featured-meta">
+        <span class="badge noon">☀ 最新每日白报 · 午报 11:30</span>
+        <span>2026-12-19</span>
+        <span>· 第 9 期</span>
+      </div>
+      <h2 class="featured-title"><a href="/info-oracle/noon/2026-12-19/">信息先知 · 2026-12-19 每日白报（午报）</a></h2>
+      <div style="margin-bottom:0.8rem;"><span class="pill">FTC封堵AI反向挖人收购</span><span class="pill">Anthropic一亿美元悬赏AI生物猜想</span><span class="pill">Mistral 5开源权重</span><span class="pill">佩尔茨曼效应</span><span class="pill">@GergelyOrosz</span><span class="pill">反客为主澄清协议</span></div>
+      <div class="featured-grid">
+        <div class="mini-box">
+          <div class="mini-label">01 · 午间科技/AI 快讯</div>
+          <div>FTC/DOJ 封堵 AI“授权+挖人”绕过反垄断；Anthropic 掷 1 亿美元悬赏验证 AI 生物猜想；Mistral 5 Flash/Nano 开源权重发布；OpenAI 推 Mac 桌面操控 Skydive 与 LiteLLM 爆 CVSS 9.9 凭证漏洞</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-label">02 · 每日一知</div>
+          <div><strong>佩尔茨曼效应（Peltzman Effect / 风险补偿机制）</strong><br><span style="color:var(--text-faint);font-size:0.84rem;">科技、系统安全与行为经济学</span></div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-label">03 · 推特活跃博主</div>
+          <div><strong>Gergely Orosz</strong><br><span style="color:var(--text-faint);font-size:0.84rem;">@GergelyOrosz</span></div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-label">04 · 手术刀提示词</div>
+          <div>反客为主高杠杆澄清协议（High-Leverage Discovery Gate）</div>
+        </div>
+      </div>
+      <div class="cta-row">
+        <a class="btn primary" href="/info-oracle/noon/2026-12-19/">立即阅读本期白报 →</a>
+        <a class="btn" href="/info-oracle/noon/">进入每日白报频道</a>
+      </div>
+    </section>
+    
     
         <section class="featured-card">
           <div class="featured-meta">
-            <span class="badge">最新一期</span>
+            <span class="badge">☾ 最新晚间日报 · 20:00</span>
             <span>2026-12-18</span>
             <span>· 第 11 期</span>
           </div>
@@ -633,23 +813,85 @@ a:hover { text-decoration: underline; }
             </div>
           </div>
           <div class="cta-row">
-            <a class="btn primary" href="/info-oracle/issues/2026-12-18/">立即阅读本期全文 →</a>
+            <a class="btn primary" href="/info-oracle/issues/2026-12-18/">立即阅读本期晚报 →</a>
             <a class="btn" href="/info-oracle/months/2026-12/">浏览 2026-12 月度索引</a>
           </div>
         </section>
         
     <div class="section-head">
       <h2>按月归档索引</h2>
-      <span class="sub">每月独立索引文件，点击进入该月目录</span>
+      <span class="sub">每月独立索引文件，同时收录白报与晚报</span>
     </div>
     <section class="month-grid">
             <a class="month-card" href="/info-oracle/months/2026-12/">
               <div class="month-card-title">2026 年 12 月</div>
-              <div class="month-card-meta">2026-12 月度总索引 · 10 期日报 · 7 篇寓言</div>
+              <div class="month-card-meta">2026-12 月度总索引 · 9 期白报 · 10 期晚报 · 7 篇寓言</div>
             </a>
             </section>
+    
+        <div class="section-head">
+          <h2>☀ 最近每日白报（午报）</h2>
+          <span class="sub">共收录 9 期 · <a href="/info-oracle/noon/">查看全部白报 →</a></span>
+        </div>
+        <section class="issue-list">
+    <article class="issue-row noon-row">
+      <div class="issue-row-top">
+        <a class="issue-date" href="/info-oracle/noon/2026-12-19/">2026-12-19</a>
+        <div>
+          <span class="badge noon">☀ 白报 · 第 9 期</span>
+          <a class="btn" style="padding:0.22rem 0.65rem;font-size:0.82rem;margin-left:0.4rem;" href="/info-oracle/noon/2026-12-19/">阅读白报 →</a>
+        </div>
+      </div>
+      <ul class="issue-facts"><li><strong>午间快讯</strong>：FTC/DOJ 封堵 AI“授权+挖人”绕过反垄断；Anthropic 掷 1 亿美元悬赏验证 AI 生物猜想；Mistral 5 Flash/Nano 开源权重发布；OpenAI 推 Mac 桌面操控 Skydive 与 LiteLLM 爆 CVSS 9.9 凭证漏洞</li><li><strong>每日一知</strong>：佩尔茨曼效应（Peltzman Effect / 风险补偿机制）（科技、系统安全与行为经济学）</li><li><strong>推特雷达</strong>：Gergely Orosz @GergelyOrosz — 《The Pragmatic Engineer》主理人 / 全球软件工程界最核心的一线爆料与 AI 转型观察者</li><li><strong>手术刀提示词</strong>：反客为主高杠杆澄清协议（High-Leverage Discovery Gate） — 把一个复杂新功能、架构改造或写作策划交给 AI 动手之前，先让它反问出能彻底改变方案的 5 个关键问题</li></ul>
+    </article>
+    
+    <article class="issue-row noon-row">
+      <div class="issue-row-top">
+        <a class="issue-date" href="/info-oracle/noon/2026-12-16/">2026-12-16</a>
+        <div>
+          <span class="badge noon">☀ 白报 · 第 8 期</span>
+          <a class="btn" style="padding:0.22rem 0.65rem;font-size:0.82rem;margin-left:0.4rem;" href="/info-oracle/noon/2026-12-16/">阅读白报 →</a>
+        </div>
+      </div>
+      <ul class="issue-facts"><li><strong>午间快讯</strong>：历史归档期（信源认知失忆、极致软件手艺人与问题重构专题）</li><li><strong>每日一知</strong>：盖尔曼失忆效应（Gell-Mann Amnesia Effect）（反直觉心理学与信息认知）</li><li><strong>推特雷达</strong>：Mitchell Hashimoto @mitchellh — HashiCorp 联合创始人 / GPU 加速终端 Ghostty 作者 / 极致软件手艺人</li><li><strong>手术刀提示词</strong>：XY 问题诊断（The XY Problem Check） — 在某个正则、脚本 hack 或局部技术细节上卡了半小时越改越丑，怀疑自己在解假问题时</li></ul>
+    </article>
+    
+    <article class="issue-row noon-row">
+      <div class="issue-row-top">
+        <a class="issue-date" href="/info-oracle/noon/2026-12-13/">2026-12-13</a>
+        <div>
+          <span class="badge noon">☀ 白报 · 第 7 期</span>
+          <a class="btn" style="padding:0.22rem 0.65rem;font-size:0.82rem;margin-left:0.4rem;" href="/info-oracle/noon/2026-12-13/">阅读白报 →</a>
+        </div>
+      </div>
+      <ul class="issue-facts"><li><strong>午间快讯</strong>：历史归档期（服务业涨价底层经济学、AI 职场实验与 SRE 静默故障审计）</li><li><strong>每日一知</strong>：鲍莫尔成本病（Baumol&#x27;s Cost Disease）（商业、经济与系统底层规律）</li><li><strong>推特雷达</strong>：Ethan Mollick @emollick — 沃顿商学院教授 / One Useful Thing 主理人，《Co-Intelligence》与《Co-Existence》作者</li><li><strong>手术刀提示词</strong>：爆炸半径与静默故障审计（Blast Radius &amp; Silent Failure Audit） — 上线定时任务、数据同步管道、AI Agent 工作流或支付回调链路前，排查无报错的静默失效</li></ul>
+    </article>
+    
+    <article class="issue-row noon-row">
+      <div class="issue-row-top">
+        <a class="issue-date" href="/info-oracle/noon/2026-12-12/">2026-12-12</a>
+        <div>
+          <span class="badge noon">☀ 白报 · 第 6 期</span>
+          <a class="btn" style="padding:0.22rem 0.65rem;font-size:0.82rem;margin-left:0.4rem;" href="/info-oracle/noon/2026-12-12/">阅读白报 →</a>
+        </div>
+      </div>
+      <ul class="issue-facts"><li><strong>午间快讯</strong>：历史归档期（语言认知分辨率、宏观经济视角与前端 UX 边界专题）</li><li><strong>每日一知</strong>：柏林-凯颜色词演进规律（Berlin-Kay Color Hierarchy）（跨学科惊喜（语言学 / 人类学 / 认知科学））</li><li><strong>推特雷达</strong>：Noah Smith @Noahpinion — 原大学经济学教授 / 超高频财经、AI 经济账与全球产业政策评论家</li><li><strong>手术刀提示词</strong>：界面全状态栈体检（The UI Stack Audit） — 用 AI 生成完前端页面、Dashboard 或 App 核心交互，准备验收或写 PRD 补全异常状态前</li></ul>
+    </article>
+    
+    <article class="issue-row noon-row">
+      <div class="issue-row-top">
+        <a class="issue-date" href="/info-oracle/noon/2026-12-11/">2026-12-11</a>
+        <div>
+          <span class="badge noon">☀ 白报 · 第 5 期</span>
+          <a class="btn" style="padding:0.22rem 0.65rem;font-size:0.82rem;margin-left:0.4rem;" href="/info-oracle/noon/2026-12-11/">阅读白报 →</a>
+        </div>
+      </div>
+      <ul class="issue-facts"><li><strong>午间快讯</strong>：历史归档期（系统流量控制、人文艺术清流与方案瘦身专题）</li><li><strong>每日一知</strong>：背压（Backpressure）（科技与系统工程思维）</li><li><strong>推特雷达</strong>：The Cultural Tutor @culturaltutor — 百万粉丝人文艺术、建筑史与古典思想图文长线程创作者</li><li><strong>手术刀提示词</strong>：剥离偶然复杂度与识别承重假设（Accidental Complexity &amp; Load-Bearing Assumptions） — 觉得代码、系统架构、PRD 或商业计划越写越厚重，想做 MVP 砍需求与风险排雷时</li></ul>
+    </article>
+    </section>
+        
     <div class="section-head">
-      <h2>最近更新</h2>
+      <h2>☾ 最近晚间日报</h2>
       <span class="sub">共收录 10 期</span>
     </div>
     <section class="issue-list">
@@ -657,7 +899,7 @@ a:hover { text-decoration: underline; }
       <div class="issue-row-top">
         <a class="issue-date" href="/info-oracle/issues/2026-12-18/">2026-12-18</a>
         <div>
-          <span class="badge">第 11 期</span>
+          <span class="badge">☾ 晚报 · 第 11 期</span>
           <a class="btn" style="padding:0.22rem 0.65rem;font-size:0.82rem;margin-left:0.4rem;" href="/info-oracle/issues/2026-12-18/">阅读全文 →</a>
         </div>
       </div>
@@ -668,7 +910,7 @@ a:hover { text-decoration: underline; }
       <div class="issue-row-top">
         <a class="issue-date" href="/info-oracle/issues/2026-12-17/">2026-12-17</a>
         <div>
-          <span class="badge">第 10 期</span>
+          <span class="badge">☾ 晚报 · 第 10 期</span>
           <a class="btn" style="padding:0.22rem 0.65rem;font-size:0.82rem;margin-left:0.4rem;" href="/info-oracle/issues/2026-12-17/">阅读全文 →</a>
         </div>
       </div>
@@ -679,7 +921,7 @@ a:hover { text-decoration: underline; }
       <div class="issue-row-top">
         <a class="issue-date" href="/info-oracle/issues/2026-12-16/">2026-12-16</a>
         <div>
-          <span class="badge">第 9 期</span>
+          <span class="badge">☾ 晚报 · 第 9 期</span>
           <a class="btn" style="padding:0.22rem 0.65rem;font-size:0.82rem;margin-left:0.4rem;" href="/info-oracle/issues/2026-12-16/">阅读全文 →</a>
         </div>
       </div>
@@ -690,7 +932,7 @@ a:hover { text-decoration: underline; }
       <div class="issue-row-top">
         <a class="issue-date" href="/info-oracle/issues/2026-12-15/">2026-12-15</a>
         <div>
-          <span class="badge">第 8 期</span>
+          <span class="badge">☾ 晚报 · 第 8 期</span>
           <a class="btn" style="padding:0.22rem 0.65rem;font-size:0.82rem;margin-left:0.4rem;" href="/info-oracle/issues/2026-12-15/">阅读全文 →</a>
         </div>
       </div>
@@ -701,7 +943,7 @@ a:hover { text-decoration: underline; }
       <div class="issue-row-top">
         <a class="issue-date" href="/info-oracle/issues/2026-12-14/">2026-12-14</a>
         <div>
-          <span class="badge">第 7 期</span>
+          <span class="badge">☾ 晚报 · 第 7 期</span>
           <a class="btn" style="padding:0.22rem 0.65rem;font-size:0.82rem;margin-left:0.4rem;" href="/info-oracle/issues/2026-12-14/">阅读全文 →</a>
         </div>
       </div>
@@ -712,39 +954,18 @@ a:hover { text-decoration: underline; }
       <div class="issue-row-top">
         <a class="issue-date" href="/info-oracle/issues/2026-12-13/">2026-12-13</a>
         <div>
-          <span class="badge">第 6 期</span>
+          <span class="badge">☾ 晚报 · 第 6 期</span>
           <a class="btn" style="padding:0.22rem 0.65rem;font-size:0.82rem;margin-left:0.4rem;" href="/info-oracle/issues/2026-12-13/">阅读全文 →</a>
         </div>
       </div>
       <ul class="issue-facts"><li><strong>深度知识</strong>：一栏 9 位数字，如何在一夜之间让 700 万名“美国儿童”凭空消失？（1987 税表 SSN 校验） ／ 一口氦气，为什么能让手机“停摆”？（2018 医院氦气渗入 MEMS 振荡器）</li><li><strong>概念寓言</strong>：《环湖七驿的账簿》 — 层上同调（Sheaf Cohomology）与第一上同调障碍（Čech H¹ Obstruction）（代数拓扑学 / 代数几何）</li><li><strong>人物雷达</strong>：Dan Elton（物理 PhD / 开源 rngdetect 抓论文随机数造假）</li><li><strong>魔力提示词</strong>：后悔清单与退出成本对赌协议（Regret &amp; Exit-Cost Decision Matrix） — 技术选型与架构方案二选一，专治大模型骑墙式优缺点废话</li></ul>
     </article>
-    
-    <article class="issue-row">
-      <div class="issue-row-top">
-        <a class="issue-date" href="/info-oracle/issues/2026-12-12/">2026-12-12</a>
-        <div>
-          <span class="badge">第 5 期</span>
-          <a class="btn" style="padding:0.22rem 0.65rem;font-size:0.82rem;margin-left:0.4rem;" href="/info-oracle/issues/2026-12-12/">阅读全文 →</a>
-        </div>
-      </div>
-      <ul class="issue-facts"><li><strong>深度知识</strong>：故意往转基因种子里混 5%“不抗虫的普通货”：靠给害虫留活路防进化反杀 ／ 芯片制造的反直觉工艺：故意制造缺陷，保护电路（硅片吸杂 Gettering）</li><li><strong>概念寓言</strong>：《千瓷城的扶胎匠》 — 演化电容（Hsp90）、隐性遗传变异（CGV）、渠道化与遗传同化（演化发育生物学（Evo-Devo））</li><li><strong>人物雷达</strong>：Simon Edwardsson（V7 联创 / NFC 儿童游戏机 &amp; 迷你世界模型）</li><li><strong>魔力提示词</strong>：变异猎杀测试生成器（Mutation-Hunting Test Designer） — 为关键业务逻辑补单测，专治狂打 Mock、行覆盖率虚高却抓不住真 Bug</li></ul>
-    </article>
-    
-    <article class="issue-row">
-      <div class="issue-row-top">
-        <a class="issue-date" href="/info-oracle/issues/2026-12-11/">2026-12-11</a>
-        <div>
-          <span class="badge">第 4 期</span>
-          <a class="btn" style="padding:0.22rem 0.65rem;font-size:0.82rem;margin-left:0.4rem;" href="/info-oracle/issues/2026-12-11/">阅读全文 →</a>
-        </div>
-      </div>
-      <ul class="issue-facts"><li><strong>深度知识</strong>：没有冰箱的 1833 年，波士顿商人如何靠“压舱物套利”把湖冰运过赤道卖到印度？ ／ 跨洋互联网，把大海当作一根电线（海底光缆恒流海水回流供电）</li><li><strong>人物雷达</strong>：Niklas Roy（柏林机械装置艺术家 / 饮料纸盒摆钟）</li><li><strong>魔力提示词</strong>：减法优先代码评审（Subtraction-First Diff Review） — AI 写完功能或提 PR 前，专砍过度抽象、重复状态与防御性噪音</li></ul>
-    </article>
     </section>
     
   </main>
   <footer class="footer">
-    ✦ 信息先知 · 晚间日报 ｜ 每日 20:00（北京时间）自动更新 · Google × OpenAI × Anthropic ｜
+    ✦ 信息先知 · 双刊日报 ｜ ☀ 每日白报（午报 11:30）× ☾ 晚间日报（20:00）北京时间自动更新 ｜
+    <a href="/info-oracle/noon/feed.xml">白报 RSS</a> ·
     <a href="https://github.com/xiaobaiworld/info-oracle" target="_blank" rel="noopener">查看 Markdown 源文件</a>
   </footer>
   <script>
@@ -752,8 +973,9 @@ a:hover { text-decoration: underline; }
   const key = 'info-oracle-theme';
   const root = document.documentElement;
   const saved = localStorage.getItem(key);
+  const pageDefault = root.getAttribute('data-default-theme');
   const preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const initial = saved || (preferDark ? 'dark' : 'light');
+  const initial = saved || pageDefault || (preferDark ? 'dark' : 'light');
   root.setAttribute('data-theme', initial);
 
   function updateBtn() {

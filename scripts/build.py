@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Build the static magazine website (_site/) for 信息先知 · 晚间日报."""
+"""Build the static dual-edition magazine & newspaper website (docs/) for:
+  - 信息先知 · 每日白报（午报 11:30） -> noon/*.md  -> /noon/
+  - 信息先知 · 晚间日报（20:00）      -> issues/*.md -> /issues/
+
+Uses Python standard library only so it runs anywhere with zero dependencies.
+"""
 from __future__ import annotations
 
 import html
@@ -9,7 +14,7 @@ import shutil
 from collections import defaultdict
 from datetime import datetime, timezone
 
-from sync_indexes import REPO_URL, SITE_URL, format_month_cn, load_issues
+from sync_indexes import REPO_URL, SITE_URL, format_month_cn, load_issues, load_noon_issues
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs"
@@ -28,6 +33,9 @@ CSS = r"""
   --accent: #B45309;
   --accent-soft: rgba(180, 83, 9, 0.09);
   --accent-border: rgba(180, 83, 9, 0.35);
+  --noon-accent: #0F766E;
+  --noon-soft: rgba(15, 118, 110, 0.09);
+  --noon-border: rgba(15, 118, 110, 0.35);
   --code-bg: #1E1B18;
   --code-fg: #F5F2EB;
   --shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px rgba(28, 25, 23, 0.05);
@@ -47,9 +55,18 @@ CSS = r"""
   --accent: #F59E0B;
   --accent-soft: rgba(245, 158, 11, 0.12);
   --accent-border: rgba(245, 158, 11, 0.4);
+  --noon-accent: #2DD4BF;
+  --noon-soft: rgba(45, 212, 191, 0.12);
+  --noon-border: rgba(45, 212, 191, 0.38);
   --code-bg: #0D0C0B;
   --code-fg: #F3EFE7;
   --shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+.edition-noon {
+  --accent: var(--noon-accent);
+  --accent-soft: var(--noon-soft);
+  --accent-border: var(--noon-border);
 }
 
 * { box-sizing: border-box; }
@@ -91,7 +108,7 @@ a:hover { text-decoration: underline; }
 }
 
 .topbar-inner {
-  max-width: 960px;
+  max-width: 980px;
   margin: 0 auto;
   padding: 0.78rem 1.25rem;
   display: flex;
@@ -117,9 +134,9 @@ a:hover { text-decoration: underline; }
 .nav {
   display: flex;
   align-items: center;
-  gap: 1.15rem;
+  gap: 1rem;
   flex-wrap: wrap;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 .nav a {
   color: var(--text-muted);
@@ -128,6 +145,10 @@ a:hover { text-decoration: underline; }
 .nav a:hover, .nav a.active {
   color: var(--accent);
   text-decoration: none;
+}
+.nav a.nav-noon {
+  color: var(--noon-accent);
+  font-weight: 600;
 }
 
 .theme-btn {
@@ -153,7 +174,7 @@ a:hover { text-decoration: underline; }
   flex: 1;
 }
 
-.container.wide { max-width: 960px; }
+.container.wide { max-width: 980px; }
 
 .hero {
   padding: 1.6rem 0 2rem;
@@ -181,8 +202,47 @@ a:hover { text-decoration: underline; }
 .hero p {
   color: var(--text-muted);
   margin: 0;
-  max-width: 660px;
+  max-width: 720px;
   font-size: 1rem;
+}
+
+/* Classic Newspaper Masthead for Noon Whitepaper */
+.paper-masthead {
+  border-top: 3px double var(--text);
+  border-bottom: 2px solid var(--text);
+  padding: 1.35rem 0 1.25rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.paper-dateline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.9rem;
+}
+
+.paper-masthead h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.4vw, 2.85rem);
+  letter-spacing: 0.08em;
+  margin: 0 0 0.55rem;
+  line-height: 1.2;
+}
+
+.paper-deck {
+  margin: 0 auto;
+  max-width: 680px;
+  color: var(--text-muted);
+  font-size: 0.96rem;
 }
 
 .section-head {
@@ -214,7 +274,27 @@ a:hover { text-decoration: underline; }
   border-radius: 14px;
   padding: 1.6rem 1.75rem;
   box-shadow: var(--shadow);
-  margin-bottom: 2.2rem;
+  margin-bottom: 1.75rem;
+}
+
+.featured-card.noon-card {
+  border-left-color: var(--noon-accent);
+}
+.featured-card.noon-card .badge {
+  background: var(--noon-soft);
+  color: var(--noon-accent);
+  border-color: var(--noon-border);
+}
+.featured-card.noon-card .mini-label {
+  color: var(--noon-accent);
+}
+.featured-card.noon-card .btn.primary {
+  background: var(--noon-accent);
+  border-color: var(--noon-accent);
+}
+.featured-card.noon-card .featured-title a:hover,
+.featured-card.noon-card a:hover {
+  color: var(--noon-accent);
 }
 
 .featured-meta {
@@ -236,6 +316,12 @@ a:hover { text-decoration: underline; }
   background: var(--accent-soft);
   color: var(--accent);
   border: 1px solid var(--accent-border);
+}
+
+.badge.noon {
+  background: var(--noon-soft);
+  color: var(--noon-accent);
+  border-color: var(--noon-border);
 }
 
 .pill {
@@ -261,7 +347,7 @@ a:hover { text-decoration: underline; }
 
 .featured-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 0.85rem;
   margin: 1rem 0 1.2rem;
 }
@@ -311,7 +397,7 @@ a:hover { text-decoration: underline; }
 
 .month-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 1rem;
 }
 
@@ -377,6 +463,7 @@ a:hover { text-decoration: underline; }
   transition: border-color 0.14s ease;
 }
 .issue-row:hover { border-color: var(--accent-border); }
+.issue-row.noon-row:hover { border-color: var(--noon-border); }
 
 .issue-row-top {
   display: flex;
@@ -406,6 +493,62 @@ a:hover { text-decoration: underline; }
 }
 .issue-facts strong { color: var(--text); }
 
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1rem;
+}
+
+.account-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--noon-accent);
+  border-radius: 12px;
+  padding: 1.15rem 1.3rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.account-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.account-name {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.account-handle {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--noon-accent);
+}
+
+.account-tag {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+  flex: 1;
+}
+
+.account-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
 /* Article Typography */
 .breadcrumb {
   font-size: 0.86rem;
@@ -425,6 +568,11 @@ a:hover { text-decoration: underline; }
   border-radius: 16px;
   padding: clamp(1.4rem, 4vw, 2.8rem);
   box-shadow: var(--shadow);
+}
+
+.edition-noon .article {
+  border-top: 4px solid var(--noon-accent);
+  border-radius: 12px;
 }
 
 .article h1 {
@@ -589,6 +737,7 @@ a:hover { text-decoration: underline; }
   .topbar-inner { padding: 0.65rem 1rem; }
   .container { padding: 1.4rem 0.9rem 3rem; }
   .featured-card { padding: 1.2rem; }
+  .paper-dateline { justify-content: center; }
 }
 """
 
@@ -597,8 +746,9 @@ JS = r"""
   const key = 'info-oracle-theme';
   const root = document.documentElement;
   const saved = localStorage.getItem(key);
+  const pageDefault = root.getAttribute('data-default-theme');
   const preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const initial = saved || (preferDark ? 'dark' : 'light');
+  const initial = saved || pageDefault || (preferDark ? 'dark' : 'light');
   root.setAttribute('data-theme', initial);
 
   function updateBtn() {
@@ -755,7 +905,6 @@ def md_to_html(md_text: str) -> str:
             while i < n and lines[i].strip().startswith(">"):
                 q_lines.append(re.sub(r"^>\s?", "", lines[i].strip()))
                 i += 1
-            # Group quote lines into paragraphs separated by blank lines
             paras: list[list[str]] = [[]]
             for ql in q_lines:
                 if not ql.strip():
@@ -855,6 +1004,7 @@ def render_shell(
     active_nav: str = "",
     wide: bool = False,
     katex: bool = False,
+    noon_edition: bool = False,
 ) -> str:
     katex_head = ""
     if katex:
@@ -865,29 +1015,40 @@ def render_shell(
             'onload="renderMathInElement(document.body,{delimiters:[{left:\'$$\',right:\'$$\',display:true},{left:\'$\',right:\'$\',display:false}]});"></script>'
         )
 
-    def cls(name: str) -> str:
-        return ' class="active"' if active_nav == name else ""
+    def cls(name: str, extra: str = "") -> str:
+        parts = []
+        if extra:
+            parts.append(extra)
+        if active_nav == name:
+            parts.append("active")
+        return f' class="{" ".join(parts)}"' if parts else ""
 
     month_href = f"{BASE_PATH}/months/{latest_month}/" if latest_month else f"{BASE_PATH}/"
     container_cls = "container wide" if wide else "container"
+    html_attrs = 'lang="zh-CN" data-default-theme="light"' if noon_edition else 'lang="zh-CN"'
+    body_cls = ' class="edition-noon"' if noon_edition else ""
+
     return f"""<!DOCTYPE html>
-<html lang="zh-CN">
+<html {html_attrs}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{html.escape(title)}</title>
-  <link rel="alternate" type="application/rss+xml" title="信息先知 · 晚间日报" href="{BASE_PATH}/feed.xml" />
+  <link rel="alternate" type="application/rss+xml" title="信息先知 · 双刊总订阅" href="{BASE_PATH}/feed.xml" />
+  <link rel="alternate" type="application/rss+xml" title="信息先知 · 每日白报（午报）" href="{BASE_PATH}/noon/feed.xml" />
   <style>{CSS}</style>
   {katex_head}
 </head>
-<body>
+<body{body_cls}>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="{BASE_PATH}/"><span class="brand-mark">✦</span> 信息先知</a>
       <nav class="nav">
         <a href="{BASE_PATH}/"{cls("home")}>首页</a>
+        <a href="{BASE_PATH}/noon/"{cls("noon", "nav-noon")}>☀ 每日白报</a>
         <a href="{month_href}"{cls("months")}>月度索引</a>
         <a href="{BASE_PATH}/fables/"{cls("fables")}>寓言库</a>
+        <a href="{BASE_PATH}/twitter/"{cls("twitter")}>𝕏 推特雷达</a>
         <a href="{BASE_PATH}/prompts/"{cls("prompts")}>提示词库</a>
         <a href="{BASE_PATH}/feed.xml">RSS</a>
         <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub</a>
@@ -899,7 +1060,8 @@ def render_shell(
     {body_html}
   </main>
   <footer class="footer">
-    ✦ 信息先知 · 晚间日报 ｜ 每日 20:00（北京时间）自动更新 · Google × OpenAI × Anthropic ｜
+    ✦ 信息先知 · 双刊日报 ｜ ☀ 每日白报（午报 11:30）× ☾ 晚间日报（20:00）北京时间自动更新 ｜
+    <a href="{BASE_PATH}/noon/feed.xml">白报 RSS</a> ·
     <a href="{REPO_URL}" target="_blank" rel="noopener">查看 Markdown 源文件</a>
   </footer>
   <script>{JS}</script>
@@ -912,7 +1074,9 @@ def issue_row_html(it: dict[str, str]) -> str:
     d = it["date"]
     issue_tag = f"第 {it['issue_no']} 期" if it["issue_no"] else ""
     facts = [
-        f"<li><strong>深度知识</strong>：{html.escape(it['antigravity_title'])} ／ {html.escape(it['codex_title'])}" + (f" ／ {html.escape(it['claude_title'])}" if it.get("claude_title") else "") + "</li>",
+        f"<li><strong>深度知识</strong>：{html.escape(it['antigravity_title'])} ／ {html.escape(it['codex_title'])}"
+        + (f" ／ {html.escape(it['claude_title'])}" if it.get("claude_title") else "")
+        + "</li>",
     ]
     if it["fable_title"]:
         facts.append(
@@ -933,7 +1097,7 @@ def issue_row_html(it: dict[str, str]) -> str:
       <div class="issue-row-top">
         <a class="issue-date" href="{BASE_PATH}/issues/{d}/">{d}</a>
         <div>
-          {f'<span class="badge">{html.escape(issue_tag)}</span>' if issue_tag else ''}
+          <span class="badge">☾ 晚报{f' · {html.escape(issue_tag)}' if issue_tag else ''}</span>
           <a class="btn" style="padding:0.22rem 0.65rem;font-size:0.82rem;margin-left:0.4rem;" href="{BASE_PATH}/issues/{d}/">阅读全文 →</a>
         </div>
       </div>
@@ -942,10 +1106,103 @@ def issue_row_html(it: dict[str, str]) -> str:
     """
 
 
-def build_home(issues: list[dict[str, str]], by_month: dict[str, list[dict[str, str]]]) -> str:
-    months_sorted = sorted(by_month.keys(), reverse=True)
+def noon_row_html(it: dict[str, str]) -> str:
+    d = it["date"]
+    issue_tag = f"第 {it['issue_no']} 期" if it["issue_no"] else ""
+    facts = []
+    if it["brief_summary"]:
+        facts.append(f"<li><strong>午间快讯</strong>：{html.escape(it['brief_summary'])}</li>")
+    facts.append(
+        f"<li><strong>每日一知</strong>：{html.escape(it['knowledge_title'])}"
+        + (f"（{html.escape(it['knowledge_field'])}）" if it["knowledge_field"] else "")
+        + "</li>"
+    )
+    tw_handle = f" {html.escape(it['twitter_handle'])}" if it["twitter_handle"] else ""
+    facts.append(
+        f"<li><strong>推特雷达</strong>：{html.escape(it['twitter_name'])}{tw_handle}"
+        + (f" — {html.escape(it['twitter_tag'])}" if it["twitter_tag"] else "")
+        + "</li>"
+    )
+    facts.append(
+        f"<li><strong>手术刀提示词</strong>：{html.escape(it['prompt_name'])}"
+        + (f" — {html.escape(it['prompt_scene'])}" if it["prompt_scene"] else "")
+        + "</li>"
+    )
+    return f"""
+    <article class="issue-row noon-row">
+      <div class="issue-row-top">
+        <a class="issue-date" href="{BASE_PATH}/noon/{d}/">{d}</a>
+        <div>
+          <span class="badge noon">☀ 白报{f' · {html.escape(issue_tag)}' if issue_tag else ''}</span>
+          <a class="btn" style="padding:0.22rem 0.65rem;font-size:0.82rem;margin-left:0.4rem;" href="{BASE_PATH}/noon/{d}/">阅读白报 →</a>
+        </div>
+      </div>
+      <ul class="issue-facts">{"".join(facts)}</ul>
+    </article>
+    """
+
+
+def render_noon_featured_card(latest_noon: dict[str, str], show_channel_btn: bool = True) -> str:
+    d = latest_noon["date"]
+    pills = "".join(
+        f'<span class="pill">{html.escape(p.strip().strip("`"))}</span>'
+        for p in re.split(r"[·|]", latest_noon["highlights"])
+        if p.strip()
+    )
+    brief_text = latest_noon["brief_summary"] or "历史归档期（创刊正式版起每日配 3–5 条科技/AI 快讯）"
+    channel_cta = (
+        f'<a class="btn" href="{BASE_PATH}/noon/">进入每日白报频道</a>'
+        if show_channel_btn
+        else f'<a class="btn" href="{BASE_PATH}/twitter/">浏览全部推特博主库</a>'
+    )
+    return f"""
+    <section class="featured-card noon-card">
+      <div class="featured-meta">
+        <span class="badge noon">☀ 最新每日白报 · 午报 11:30</span>
+        <span>{d}</span>
+        {f'<span>· 第 {html.escape(latest_noon["issue_no"])} 期</span>' if latest_noon["issue_no"] else ''}
+      </div>
+      <h2 class="featured-title"><a href="{BASE_PATH}/noon/{d}/">信息先知 · {d} 每日白报（午报）</a></h2>
+      <div style="margin-bottom:0.8rem;">{pills}</div>
+      <div class="featured-grid">
+        <div class="mini-box">
+          <div class="mini-label">01 · 午间科技/AI 快讯</div>
+          <div>{html.escape(brief_text)}</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-label">02 · 每日一知</div>
+          <div><strong>{html.escape(latest_noon['knowledge_title'])}</strong><br><span style="color:var(--text-faint);font-size:0.84rem;">{html.escape(latest_noon['knowledge_field'])}</span></div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-label">03 · 推特活跃博主</div>
+          <div><strong>{html.escape(latest_noon['twitter_name'])}</strong><br><span style="color:var(--text-faint);font-size:0.84rem;">{html.escape(latest_noon['twitter_handle'])}</span></div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-label">04 · 手术刀提示词</div>
+          <div>{html.escape(latest_noon['prompt_name'])}</div>
+        </div>
+      </div>
+      <div class="cta-row">
+        <a class="btn primary" href="{BASE_PATH}/noon/{d}/">立即阅读本期白报 →</a>
+        {channel_cta}
+      </div>
+    </section>
+    """
+
+
+def build_home(
+    issues: list[dict[str, str]],
+    by_month: dict[str, list[dict[str, str]]],
+    noon_issues: list[dict[str, str]],
+    noon_by_month: dict[str, list[dict[str, str]]],
+) -> str:
+    months_sorted = sorted(set(by_month.keys()) | set(noon_by_month.keys()), reverse=True)
+    latest_noon = noon_issues[0] if noon_issues else None
     latest = issues[0] if issues else None
-    featured_html = ""
+
+    noon_featured_html = render_noon_featured_card(latest_noon, show_channel_btn=True) if latest_noon else ""
+
+    evening_featured_html = ""
     if latest:
         d = latest["date"]
         ym = latest["month"]
@@ -961,10 +1218,10 @@ def build_home(issues: list[dict[str, str]], by_month: dict[str, list[dict[str, 
               <div class="mini-label">02 · 概念寓言</div>
               <div><strong>{html.escape(latest['fable_title'])}</strong><br><span style="color:var(--text-faint);font-size:0.84rem;">{html.escape(latest['fable_field'])}</span></div>
             </div>"""
-        featured_html = f"""
+        evening_featured_html = f"""
         <section class="featured-card">
           <div class="featured-meta">
-            <span class="badge">最新一期</span>
+            <span class="badge">☾ 最新晚间日报 · 20:00</span>
             <span>{d}</span>
             {f'<span>· 第 {html.escape(latest["issue_no"])} 期</span>' if latest["issue_no"] else ''}
           </div>
@@ -986,7 +1243,7 @@ def build_home(issues: list[dict[str, str]], by_month: dict[str, list[dict[str, 
             </div>
           </div>
           <div class="cta-row">
-            <a class="btn primary" href="{BASE_PATH}/issues/{d}/">立即阅读本期全文 →</a>
+            <a class="btn primary" href="{BASE_PATH}/issues/{d}/">立即阅读本期晚报 →</a>
             <a class="btn" href="{BASE_PATH}/months/{ym}/">浏览 {ym} 月度索引</a>
           </div>
         </section>
@@ -994,46 +1251,193 @@ def build_home(issues: list[dict[str, str]], by_month: dict[str, list[dict[str, 
 
     month_cards = []
     for ym in months_sorted:
-        items = by_month[ym]
-        fable_cnt = sum(1 for x in items if x["fable_title"])
+        e_items = by_month.get(ym, [])
+        n_items = noon_by_month.get(ym, [])
+        fable_cnt = sum(1 for x in e_items if x["fable_title"])
+        meta_parts = []
+        if n_items:
+            meta_parts.append(f"{len(n_items)} 期白报")
+        if e_items:
+            meta_parts.append(f"{len(e_items)} 期晚报")
+        if fable_cnt:
+            meta_parts.append(f"{fable_cnt} 篇寓言")
         month_cards.append(
             f"""
             <a class="month-card" href="{BASE_PATH}/months/{ym}/">
               <div class="month-card-title">{format_month_cn(ym)}</div>
-              <div class="month-card-meta">{ym} 月度总索引 · {len(items)} 期日报{f' · {fable_cnt} 篇寓言' if fable_cnt else ''}</div>
+              <div class="month-card-meta">{ym} 月度总索引 · {" · ".join(meta_parts)}</div>
             </a>
             """
         )
 
-    recent_rows = "".join(issue_row_html(it) for it in issues[:8])
+    recent_noon_rows = "".join(noon_row_html(it) for it in noon_issues[:5])
+    recent_evening_rows = "".join(issue_row_html(it) for it in issues[:6])
+
+    noon_recent_block = ""
+    if noon_issues:
+        noon_recent_block = f"""
+        <div class="section-head">
+          <h2>☀ 最近每日白报（午报）</h2>
+          <span class="sub">共收录 {len(noon_issues)} 期 · <a href="{BASE_PATH}/noon/">查看全部白报 →</a></span>
+        </div>
+        <section class="issue-list">{recent_noon_rows}</section>
+        """
 
     return f"""
     <section class="hero">
-      <div class="hero-eyebrow">DAILY INTELLIGENCE BRIEFING · 每日 20:00 自动发布</div>
-      <h1>✦ 信息先知 · 晚间日报</h1>
-      <p>联合 Google（Antigravity）、OpenAI（Codex）与 Anthropic（Claude Opus）打造的每日高密度知识杂志：三模型深度冷知识、未知领域研究生级概念寓言、全球有趣人物雷达，以及可直接复制的科技/编程魔力提示词。</p>
+      <div class="hero-eyebrow">DAILY INTELLIGENCE BRIEFING · ☀ 午报 11:30 × ☾ 晚报 20:00 双刊发布</div>
+      <h1>✦ 信息先知 · 双刊日报</h1>
+      <p><strong>一午一晚，双刊共站</strong>：上午 11:30 推出轻快高密度的<strong>「每日白报（午报）」</strong>（科技/AI 快讯、冷门新知、推特活跃博主中文速览、手术刀提示词）；晚间 20:00 推出由 Google × OpenAI × Anthropic 联合打造的<strong>「晚间日报」</strong>（三模型深度知识、研究生级概念寓言、人物雷达与魔力提示词）。</p>
     </section>
-    {featured_html}
+    {noon_featured_html}
+    {evening_featured_html}
     <div class="section-head">
       <h2>按月归档索引</h2>
-      <span class="sub">每月独立索引文件，点击进入该月目录</span>
+      <span class="sub">每月独立索引文件，同时收录白报与晚报</span>
     </div>
     <section class="month-grid">{"".join(month_cards)}</section>
+    {noon_recent_block}
     <div class="section-head">
-      <h2>最近更新</h2>
+      <h2>☾ 最近晚间日报</h2>
       <span class="sub">共收录 {len(issues)} 期</span>
     </div>
-    <section class="issue-list">{recent_rows}</section>
+    <section class="issue-list">{recent_evening_rows}</section>
     """
 
 
-def build_month_page(ym: str, items: list[dict[str, str]], all_months: list[str]) -> str:
+def build_noon_home(noon_issues: list[dict[str, str]]) -> str:
+    latest = noon_issues[0] if noon_issues else None
+    featured = render_noon_featured_card(latest, show_channel_btn=False) if latest else ""
+    rows = "".join(noon_row_html(it) for it in noon_issues)
+    latest_date = latest["date"] if latest else "—"
+    latest_no = f"第 {latest['issue_no']} 期" if (latest and latest["issue_no"]) else f"共 {len(noon_issues)} 期"
+    return f"""
+    <section class="paper-masthead">
+      <div class="paper-dateline">
+        <span>INFO ORACLE · MIDDAY WHITEPAPER</span>
+        <span>每日 11:30（北京时间）自动发布</span>
+        <span>最新：{latest_date} · {html.escape(latest_no)}</span>
+      </div>
+      <h1>☀ 信息先知 · 每日白报</h1>
+      <p class="paper-deck">你的午间高密度知识报刊：<strong>3–5 条今日科技/AI 简讯</strong> · <strong>一条你不知道的跨学科冷门新知</strong> · <strong>一位高产活跃推特（X）博主中文速览</strong> · <strong>一条可一键复制的手术刀级神级提示词</strong>。</p>
+    </section>
+    {featured}
+    <div class="section-head">
+      <h2>全部白报归档</h2>
+      <span class="sub">共收录 {len(noon_issues)} 期 · <a href="{BASE_PATH}/noon/feed.xml">订阅白报专属 RSS</a></span>
+    </div>
+    <section class="issue-list">{rows}</section>
+    """
+
+
+def build_noon_issue_page(
+    it: dict[str, str],
+    prev_it: dict[str, str] | None,
+    next_it: dict[str, str] | None,
+) -> str:
+    d = it["date"]
+    ym = it["month"]
+    issue_no = f"第 {it['issue_no']} 期" if it["issue_no"] else ""
+    article_html = md_to_html(it["body"])
+    left_link = (
+        f'<a class="btn" href="{BASE_PATH}/noon/{prev_it["date"]}/">← 上一期白报（{prev_it["date"]}）</a>'
+        if prev_it
+        else f'<a class="btn" href="{BASE_PATH}/noon/">← 返回白报频道</a>'
+    )
+    right_link = (
+        f'<a class="btn" href="{BASE_PATH}/noon/{next_it["date"]}/">下一期白报（{next_it["date"]}）→</a>'
+        if next_it
+        else f'<a class="btn" href="{BASE_PATH}/noon/">查看全部白报 →</a>'
+    )
+    return f"""
+    <div class="breadcrumb">
+      <a href="{BASE_PATH}/">首页</a>
+      <span>/</span>
+      <a href="{BASE_PATH}/noon/">☀ 每日白报</a>
+      <span>/</span>
+      <span>{d}{f' · {html.escape(issue_no)}' if issue_no else ''}</span>
+      <span style="margin-left:auto;"><a href="{REPO_URL}/blob/main/noon/{d}.md" target="_blank" rel="noopener">Markdown 原文</a></span>
+    </div>
+    <article class="article">
+      {article_html}
+    </article>
+    <nav class="pager">
+      {left_link}
+      <a class="btn" href="{BASE_PATH}/months/{ym}/">🗂 {ym} 月度索引</a>
+      {right_link}
+    </nav>
+    """
+
+
+def build_twitter_page(noon_issues: list[dict[str, str]]) -> str:
+    cards = []
+    for it in noon_issues:
+        if not it["twitter_handle"] and not it["twitter_name"]:
+            continue
+        d = it["date"]
+        name = html.escape(it["twitter_name"] or it["twitter_handle"])
+        handle = html.escape(it["twitter_handle"])
+        url = html.escape(it["twitter_url"], quote=True) if it["twitter_url"] else ""
+        tag = html.escape(it["twitter_tag"] or "高产活跃推特（X）观察者与创作者")
+        ext_link = (
+            f'<a href="{url}" target="_blank" rel="noopener">前往 X 主页 ↗</a>'
+            if url
+            else '<span style="color:var(--text-faint);">—</span>'
+        )
+        cards.append(
+            f"""
+            <article class="account-card">
+              <div class="account-head">
+                <span class="account-name">{name}</span>
+                <span class="account-handle">{handle}</span>
+              </div>
+              <p class="account-tag">{tag}</p>
+              <div class="account-links">
+                <a href="{BASE_PATH}/noon/{d}/">阅读中文内容总结（{d}）→</a>
+                {ext_link}
+              </div>
+            </article>
+            """
+        )
+    return f"""
+    <section class="hero" style="padding-top:0.5rem;">
+      <div class="hero-eyebrow">ACTIVE X / TWITTER CREATOR RADAR</div>
+      <h1>𝕏 推特活跃博主雷达库</h1>
+      <p>由「☀ 每日白报（午报）」每日联网核实并沉淀的高产活跃 X（Twitter）账号名录——横跨科技工程、金融管道、历史文明、男装审美与人文艺术，每张卡片直达当期中文深度速览与原主页。</p>
+    </section>
+    <section class="account-grid">{"".join(cards)}</section>
+    """
+
+
+def build_month_page(
+    ym: str,
+    evening_items: list[dict[str, str]],
+    noon_items: list[dict[str, str]],
+    all_months: list[str],
+) -> str:
     cn = format_month_cn(ym)
     tabs = "".join(
         f'<a class="month-tab{" active" if m == ym else ""}" href="{BASE_PATH}/months/{m}/">{m}</a>'
         for m in all_months
     )
-    rows = "".join(issue_row_html(it) for it in items)
+    noon_block = ""
+    if noon_items:
+        noon_block = f"""
+        <div class="section-head">
+          <h2>☀ 本月每日白报（午报 · 11:30）</h2>
+          <span class="sub">共 {len(noon_items)} 期</span>
+        </div>
+        <section class="issue-list">{"".join(noon_row_html(it) for it in noon_items)}</section>
+        """
+    evening_block = ""
+    if evening_items:
+        evening_block = f"""
+        <div class="section-head">
+          <h2>☾ 本月晚间日报（20:00）</h2>
+          <span class="sub">共 {len(evening_items)} 期</span>
+        </div>
+        <section class="issue-list">{"".join(issue_row_html(it) for it in evening_items)}</section>
+        """
     return f"""
     <div class="breadcrumb">
       <a href="{BASE_PATH}/">首页</a> <span>/</span> <span>{cn}月度总索引</span>
@@ -1041,10 +1445,11 @@ def build_month_page(ym: str, items: list[dict[str, str]], all_months: list[str]
     <section class="hero" style="padding-top:0.5rem;">
       <div class="hero-eyebrow">MONTHLY INDEX · {ym}</div>
       <h1>{cn} · 月度总索引</h1>
-      <p>本月共收录 <strong>{len(items)}</strong> 期晚间日报，按日期倒序排列。亦可直接查看 GitHub 原生 Markdown 索引：<a href="{REPO_URL}/blob/main/months/{ym}.md" target="_blank" rel="noopener">months/{ym}.md</a></p>
+      <p>本月共收录 <strong>{len(noon_items)}</strong> 期每日白报（午报）与 <strong>{len(evening_items)}</strong> 期晚间日报，按日期倒序排列。亦可查看 GitHub 原生 Markdown 索引：<a href="{REPO_URL}/blob/main/months/{ym}.md" target="_blank" rel="noopener">months/{ym}.md</a></p>
     </section>
     <div class="month-tabs">{tabs}</div>
-    <section class="issue-list">{rows}</section>
+    {noon_block}
+    {evening_block}
     """
 
 
@@ -1077,29 +1482,54 @@ def build_fables_page(issues: list[dict[str, str]]) -> str:
     """
 
 
-def build_prompts_page(issues: list[dict[str, str]]) -> str:
+def build_prompts_page(
+    evening_issues: list[dict[str, str]],
+    noon_issues: list[dict[str, str]],
+) -> str:
+    entries: list[tuple[str, int, dict[str, str]]] = []
+    for it in evening_issues:
+        entries.append((it["date"], 1, it))
+    for it in noon_issues:
+        entries.append((it["date"], 0, it))
+    entries.sort(key=lambda x: (x[0], x[1]), reverse=True)
+
     rows = []
-    for it in issues:
-        d = it["date"]
+    for d, is_evening, it in entries:
+        href = f"{BASE_PATH}/issues/{d}/" if is_evening else f"{BASE_PATH}/noon/{d}/"
+        badge_html = (
+            '<span class="badge">☾ 晚报</span>'
+            if is_evening
+            else '<span class="badge noon">☀ 白报</span>'
+        )
+        row_cls = "issue-row" if is_evening else "issue-row noon-row"
+        tags_html = (
+            f'<li><strong>场景标签</strong>：{html.escape(it["prompt_tags"])}</li>'
+            if it.get("prompt_tags")
+            else ""
+        )
         rows.append(
             f"""
-            <article class="issue-row">
+            <article class="{row_cls}">
               <div class="issue-row-top">
-                <a class="issue-date" href="{BASE_PATH}/issues/{d}/">{html.escape(it['prompt_name'])}</a>
-                <span class="pill">{d}</span>
+                <a class="issue-date" href="{href}">{html.escape(it['prompt_name'])}</a>
+                <div>
+                  {badge_html}
+                  <span class="pill" style="margin-left:0.35rem;">{d}</span>
+                </div>
               </div>
               <ul class="issue-facts">
+                {tags_html}
                 {f'<li><strong>最佳场景</strong>：{html.escape(it["prompt_scene"])}</li>' if it["prompt_scene"] else ''}
-                <li><a href="{BASE_PATH}/issues/{d}/">前往本期一键复制提示词模板 →</a></li>
+                <li><a href="{href}">前往本期一键复制提示词模板 →</a></li>
               </ul>
             </article>
             """
         )
     return f"""
     <section class="hero" style="padding-top:0.5rem;">
-      <div class="hero-eyebrow">HIGH-LEVERAGE PROMPTS</div>
-      <h1>⚡ 科技 / 编程 · 魔力提示词库</h1>
-      <p>聚焦调试、架构评审、代码库考古、单测生成与契约设计的高杠杆工程提示词，全部支持一键复制。</p>
+      <div class="hero-eyebrow">HIGH-LEVERAGE PROMPTS · 白报 + 晚报全收录</div>
+      <h1>⚡ 科技 / 编程 · 高杠杆提示词库</h1>
+      <p>汇聚每日白报「手术刀提示词」与晚间日报「魔力提示词」共 <strong>{len(entries)}</strong> 条——聚焦调试、架构评审、代码库考古、单测防坑与深度决策，全部支持一键复制。</p>
     </section>
     <section class="issue-list">{"".join(rows)}</section>
     """
@@ -1143,18 +1573,36 @@ def build_issue_page(
     """
 
 
-def build_rss(issues: list[dict[str, str]]) -> str:
+def build_rss(
+    evening_issues: list[dict[str, str]],
+    noon_issues: list[dict[str, str]] | None = None,
+) -> str:
     now_rfc = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
-    items_xml = []
-    for it in issues[:20]:
+    records: list[tuple[datetime, str, str, str]] = []
+
+    for it in evening_issues:
         d = it["date"]
-        dt = datetime.strptime(d, "%Y-%m-%d").replace(hour=12, tzinfo=timezone.utc)
-        pub = dt.strftime("%a, %d %b %Y %H:%M:%S +0000")
+        # 20:00 CST = 12:00 UTC
+        dt = datetime.strptime(d, "%Y-%m-%d").replace(hour=12, minute=0, tzinfo=timezone.utc)
         link = f"{SITE_URL}/issues/{d}/"
         desc = it["highlights"] or f"{it['antigravity_title']} / {it['codex_title']}"
+        records.append((dt, f"☾ 信息先知 · {d} 晚间日报", link, desc))
+
+    for it in noon_issues or []:
+        d = it["date"]
+        # 11:30 CST = 03:30 UTC
+        dt = datetime.strptime(d, "%Y-%m-%d").replace(hour=3, minute=30, tzinfo=timezone.utc)
+        link = f"{SITE_URL}/noon/{d}/"
+        desc = it["highlights"] or f"{it['knowledge_title']} / {it['twitter_handle']} / {it['prompt_name']}"
+        records.append((dt, f"☀ 信息先知 · {d} 每日白报（午报）", link, desc))
+
+    records.sort(key=lambda x: x[0], reverse=True)
+    items_xml = []
+    for dt, title, link, desc in records[:30]:
+        pub = dt.strftime("%a, %d %b %Y %H:%M:%S +0000")
         items_xml.append(
             f"""    <item>
-      <title>{html.escape(f'信息先知 · {d} 晚间日报')}</title>
+      <title>{html.escape(title)}</title>
       <link>{link}</link>
       <guid>{link}</guid>
       <pubDate>{pub}</pubDate>
@@ -1164,9 +1612,41 @@ def build_rss(issues: list[dict[str, str]]) -> str:
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>信息先知 · 晚间日报</title>
+    <title>信息先知 · 双刊日报（每日白报 × 晚间日报）</title>
     <link>{SITE_URL}/</link>
-    <description>每日 20:00 自动发布：三模型深度冷知识（Google × OpenAI × Anthropic）、未知领域概念寓言、人物雷达与魔力提示词</description>
+    <description>每日 11:30 发布每日白报（午报），每日 20:00 发布晚间日报：科技/AI 快讯、跨学科冷门新知、推特活跃博主、研究生级概念寓言与高杠杆提示词</description>
+    <language>zh-CN</language>
+    <lastBuildDate>{now_rfc}</lastBuildDate>
+{chr(10).join(items_xml)}
+  </channel>
+</rss>
+"""
+
+
+def build_noon_rss(noon_issues: list[dict[str, str]]) -> str:
+    now_rfc = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+    items_xml = []
+    for it in noon_issues[:20]:
+        d = it["date"]
+        dt = datetime.strptime(d, "%Y-%m-%d").replace(hour=3, minute=30, tzinfo=timezone.utc)
+        pub = dt.strftime("%a, %d %b %Y %H:%M:%S +0000")
+        link = f"{SITE_URL}/noon/{d}/"
+        desc = it["highlights"] or f"{it['knowledge_title']} · {it['twitter_handle']} · {it['prompt_name']}"
+        items_xml.append(
+            f"""    <item>
+      <title>{html.escape(f'☀ 信息先知 · {d} 每日白报（午报）')}</title>
+      <link>{link}</link>
+      <guid>{link}</guid>
+      <pubDate>{pub}</pubDate>
+      <description>{html.escape(desc)}</description>
+    </item>"""
+        )
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>信息先知 · 每日白报（午报）</title>
+    <link>{SITE_URL}/noon/</link>
+    <description>每日 11:30（北京时间）自动发布：今日科技/AI 快讯、跨学科冷门新知、活跃推特（X）博主中文速览与手术刀级神级提示词</description>
     <language>zh-CN</language>
     <lastBuildDate>{now_rfc}</lastBuildDate>
 {chr(10).join(items_xml)}
@@ -1188,23 +1668,60 @@ def main() -> None:
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
 
     issues = load_issues()
+    noon_issues = load_noon_issues()
+
     by_month: dict[str, list[dict[str, str]]] = defaultdict(list)
     for it in issues:
         by_month[it["month"]].append(it)
-    months_sorted = sorted(by_month.keys(), reverse=True)
+
+    noon_by_month: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for it in noon_issues:
+        noon_by_month[it["month"]].append(it)
+
+    months_sorted = sorted(set(by_month.keys()) | set(noon_by_month.keys()), reverse=True)
     latest_month = months_sorted[0] if months_sorted else ""
 
-    # Homepage
+    # Homepage (Dual-Edition)
     write_page(
         "index.html",
         render_shell(
-            "✦ 信息先知 · 晚间日报",
-            build_home(issues, by_month),
+            "✦ 信息先知 · 双刊日报（每日白报 × 晚间日报）",
+            build_home(issues, by_month, noon_issues, noon_by_month),
             latest_month=latest_month,
             active_nav="home",
             wide=True,
         ),
     )
+
+    # Noon Whitepaper Channel Homepage
+    write_page(
+        "noon/index.html",
+        render_shell(
+            "☀ 信息先知 · 每日白报（午报）",
+            build_noon_home(noon_issues),
+            latest_month=latest_month,
+            active_nav="noon",
+            wide=True,
+            noon_edition=True,
+        ),
+    )
+
+    # Individual Noon Whitepaper Pages
+    for idx, it in enumerate(noon_issues):
+        prev_it = noon_issues[idx + 1] if idx + 1 < len(noon_issues) else None
+        next_it = noon_issues[idx - 1] if idx - 1 >= 0 else None
+        write_page(
+            f"noon/{it['date']}/index.html",
+            render_shell(
+                f"{it['date']} 每日白报（午报）· 信息先知",
+                build_noon_issue_page(it, prev_it, next_it),
+                latest_month=latest_month,
+                active_nav="noon",
+                wide=False,
+                katex=True,
+                noon_edition=True,
+            ),
+        )
 
     # Monthly index pages
     for ym in months_sorted:
@@ -1212,7 +1729,7 @@ def main() -> None:
             f"months/{ym}/index.html",
             render_shell(
                 f"{format_month_cn(ym)}月度总索引 · 信息先知",
-                build_month_page(ym, by_month[ym], months_sorted),
+                build_month_page(ym, by_month.get(ym, []), noon_by_month.get(ym, []), months_sorted),
                 latest_month=latest_month,
                 active_nav="months",
                 wide=True,
@@ -1231,17 +1748,28 @@ def main() -> None:
         ),
     )
     write_page(
+        "twitter/index.html",
+        render_shell(
+            "𝕏 推特活跃博主雷达库 · 信息先知",
+            build_twitter_page(noon_issues),
+            latest_month=latest_month,
+            active_nav="twitter",
+            wide=True,
+            noon_edition=True,
+        ),
+    )
+    write_page(
         "prompts/index.html",
         render_shell(
-            "魔力提示词库 · 信息先知",
-            build_prompts_page(issues),
+            "高杠杆提示词库 · 信息先知",
+            build_prompts_page(issues, noon_issues),
             latest_month=latest_month,
             active_nav="prompts",
             wide=True,
         ),
     )
 
-    # Individual issue pages (issues are newest-first, so prev chronologically is idx+1, next is idx-1)
+    # Individual Evening Issue Pages (newest-first, so prev chronologically is idx+1, next is idx-1)
     for idx, it in enumerate(issues):
         prev_it = issues[idx + 1] if idx + 1 < len(issues) else None
         next_it = issues[idx - 1] if idx - 1 >= 0 else None
@@ -1257,9 +1785,12 @@ def main() -> None:
             ),
         )
 
-    # RSS Feed
-    write_page("feed.xml", build_rss(issues))
-    print(f"Built site into {OUT} with {len(issues)} issues and {len(months_sorted)} monthly indexes.")
+    # RSS Feeds (Combined + Noon-dedicated)
+    write_page("feed.xml", build_rss(issues, noon_issues))
+    write_page("noon/feed.xml", build_noon_rss(noon_issues))
+    print(
+        f"Built site into {OUT} with {len(issues)} evening issue(s), {len(noon_issues)} noon issue(s), and {len(months_sorted)} monthly index(es)."
+    )
 
 
 if __name__ == "__main__":

@@ -1,29 +1,39 @@
-# ✦ 信息先知 · 晚间日报
+# ✦ 信息先知 · 双刊日报（每日白报 × 晚间日报）
 
-> 每天 **20:00（北京时间）** 自动发布：三模型深度冷知识（Google Antigravity × OpenAI Codex × Anthropic Claude Opus）· 未知领域研究生级概念寓言 · 全球有趣人物雷达 · 科技/编程魔力提示词。
+> **一午一晚、双刊联动**：每天 **11:30** 发布「☀ 每日白报（午报）」（科技/AI 快讯 · 冷门高密度新知 · 推特活跃博主雷达 · 手术刀提示词）；每天 **20:00** 发布「☾ 晚间日报」（三模型深度冷知识 · 研究生级概念寓言 · 全球有趣人物 · 魔力提示词）。
 
-🌐 **在线杂志网页版**：**[https://xiaobaiworld.github.io/info-oracle/](https://xiaobaiworld.github.io/info-oracle/)** ｜ 📡 **RSS 订阅**：[https://xiaobaiworld.github.io/info-oracle/feed.xml](https://xiaobaiworld.github.io/info-oracle/feed.xml)
+🌐 **在线双刊主站**：**[https://xiaobaiworld.github.io/info-oracle/](https://xiaobaiworld.github.io/info-oracle/)** ｜ ☀ **每日白报频道**：[https://xiaobaiworld.github.io/info-oracle/noon/](https://xiaobaiworld.github.io/info-oracle/noon/) ｜ 📡 **总 RSS**：[https://xiaobaiworld.github.io/info-oracle/feed.xml](https://xiaobaiworld.github.io/info-oracle/feed.xml) ｜ 📡 **白报 RSS**：[https://xiaobaiworld.github.io/info-oracle/noon/feed.xml](https://xiaobaiworld.github.io/info-oracle/noon/feed.xml)
 
 ---
 
-## 最新一期
+## ☀ 最新一期 · 每日白报（午报 11:30）
+
+- **日期**：**2026-12-19**（第 9 期）
+- **本期看点**：FTC封堵AI反向挖人收购 · Anthropic一亿美元悬赏AI生物猜想 · Mistral 5开源权重 · 佩尔茨曼效应 · @GergelyOrosz · 反客为主澄清协议
+- **直达链接**：[在线阅读白报全文](https://xiaobaiworld.github.io/info-oracle/noon/2026-12-19/) ｜ [Markdown 原文](noon/2026-12-19.md) ｜ [全部白报](https://xiaobaiworld.github.io/info-oracle/noon/)
+
+---
+
+## ☾ 最新一期 · 晚间日报（20:00）
 
 - **日期**：**2026-12-18**（第 11 期）
 - **本期看点**：拉远6万公里轨道绕过太空固件Bug · 中世纪禁息令催生跨境汇票与外汇市场 · 《三坊偏心尺》 · Thibault Mathian深圳15天AI造硬件 · 红队逻辑渗透审讯
-- **直达链接**：[在线阅读全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-18/) ｜ [Markdown 原文](issues/2026-12-18.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
+- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-18/) ｜ [Markdown 原文](issues/2026-12-18.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
 
 ---
 
 ## 按月归档索引（每月一个独立索引文件）
 
-| 月份 | 收录期数 | 网页版月度索引 | Markdown 月度索引文件 |
-| :--- | :---: | :--- | :--- |
-| **2026 年 12 月（2026-12）** | 10 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
+| 月份 | 每日白报（午报） | 晚间日报 | 网页版月度索引 | Markdown 月度索引文件 |
+| :--- | :---: | :---: | :--- | :--- |
+| **2026 年 12 月（2026-12）** | 9 期 | 10 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
 
 ---
 
 ## 专题直达
 
+- ☀ [每日白报（午报）频道](https://xiaobaiworld.github.io/info-oracle/noon/)
+- 𝕏 [推特（X）活跃博主雷达库](https://xiaobaiworld.github.io/info-oracle/twitter/)
 - 📖 [研究生级概念寓言库](https://xiaobaiworld.github.io/info-oracle/fables/)
-- ⚡ [科技 / 编程魔力提示词库](https://xiaobaiworld.github.io/info-oracle/prompts/)
-- 📡 [RSS 订阅源](https://xiaobaiworld.github.io/info-oracle/feed.xml)
+- ⚡ [高杠杆提示词库（白报 + 晚报）](https://xiaobaiworld.github.io/info-oracle/prompts/)
+- 📡 [总 RSS 订阅源](https://xiaobaiworld.github.io/info-oracle/feed.xml) ｜ [每日白报专属 RSS](https://xiaobaiworld.github.io/info-oracle/noon/feed.xml)
