@@ -8,9 +8,9 @@
 
 ## 最新一期
 
-- **日期**：**2026-12-17**（第 10 期）
-- **本期看点**：贝尔实验室TASI卖掉电话沉默 · 19世纪商业电报语义压缩与汉明距离 · 《乱风渡海秤》 · Julien Bayle核衰变真随机艺术 · 防跑偏Agent任务书
-- **直达链接**：[在线阅读全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-17/) ｜ [Markdown 原文](issues/2026-12-17.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
+- **日期**：**2026-12-18**（第 11 期）
+- **本期看点**：拉远6万公里轨道绕过太空固件Bug · 中世纪禁息令催生跨境汇票与外汇市场 · 《三坊偏心尺》 · Thibault Mathian深圳15天AI造硬件 · 红队逻辑渗透审讯
+- **直达链接**：[在线阅读全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-18/) ｜ [Markdown 原文](issues/2026-12-18.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
 
 ---
 
@@ -18,7 +18,7 @@
 
 | 月份 | 收录期数 | 网页版月度索引 | Markdown 月度索引文件 |
 | :--- | :---: | :--- | :--- |
-| **2026 年 12 月（2026-12）** | 9 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
+| **2026 年 12 月（2026-12）** | 10 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
 
 ---
 
