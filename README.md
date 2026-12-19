@@ -16,9 +16,9 @@
 
 ## ☾ 最新一期 · 晚间日报（20:00）
 
-- **日期**：**2026-12-18**（第 11 期）
-- **本期看点**：拉远6万公里轨道绕过太空固件Bug · 中世纪禁息令催生跨境汇票与外汇市场 · 《三坊偏心尺》 · Thibault Mathian深圳15天AI造硬件 · 红队逻辑渗透审讯
-- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-18/) ｜ [Markdown 原文](issues/2026-12-18.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
+- **日期**：**2026-12-19**（第 12 期）
+- **本期看点**：不停站脱钩的英国滑行车厢 · 陶瓷外壳里的芯片软错误凶手 · 冷战苏联意外发明离岸美元市场 · 《琥珀海的折扇舟》 · Myles Marino复原1979年IBM失落幻灯片 · 恶意调度器并发竞态推演
+- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-19/) ｜ [Markdown 原文](issues/2026-12-19.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
 
 ---
 
@@ -26,7 +26,7 @@
 
 | 月份 | 每日白报（午报） | 晚间日报 | 网页版月度索引 | Markdown 月度索引文件 |
 | :--- | :---: | :---: | :--- | :--- |
-| **2026 年 12 月（2026-12）** | 9 期 | 10 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
+| **2026 年 12 月（2026-12）** | 9 期 | 11 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
 
 ---
 
