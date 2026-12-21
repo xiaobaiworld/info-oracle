@@ -22,3 +22,20 @@
   - 若未来午报与晚报需要完全不同的域名、构建框架或权限边界，可将 `noon/` 独立拆仓迁移。
 - **影响范围**：
   - `scripts/sync_indexes.py`、`scripts/build.py`、`README.md`、`months/YYYY-MM.md`、`noon/*.md`、`docs/`、`tests/test_site_build.py`。
+
+---
+
+## ADR-002：采用 FxTwitter API v2 拉取推特博主近期 5 篇高价值图文博文并本地化托管配图
+
+- **日期**：2026-12-21
+- **状态**：已接受（已实测验证）
+- **决策背景与目标**：
+  - 用户要求在每日白报「03｜推特雷达」中，不仅介绍推荐博主的画像与主题，还必须**一并展示该博主最近约 5 篇高价值真实博文（包含配图）**。
+- **已验证事实（2026-12-21 实测）**：
+  - `https://api.fxtwitter.com/2/profile/{handle}/media` 免 Key、免 Cookie、支持游标分页，实测 7/7 位活跃博主均返回 `HTTP 200` 完整 JSON（含原文、日期、互动数据与 `pbs.twimg.com` 高清图片直链）。
+  - 同日实测 `syndication.twitter.com`（429 限流）、Nitter/XCancel（410/451）与 FxTwitter `/2/search`（503）均不可稳定依赖。
+- **最终方案**：
+  - 新增纯标准库脚本 `scripts/fetch_x_posts.py`：先通过 `--check-only` 验证候选博主在 FxTwitter `/media` 上拥有至少 5 条近期高价值图文博文，再用 `--download` 自动筛选非碎片回复的高价值 Top 5 并将配图落盘至 `assets/noon/YYYY-MM-DD/`。
+  - `scripts/build.py` 自动将 `assets/` 同步到 `docs/assets/`，确保 GitHub Pages 展示不因外链防盗链或过期裂图；`tests/test_site_build.py` 新增本地图片完整性零断图校验。
+- **重开条件**：
+  - 若未来 FxTwitter `/2/profile/{handle}/media` 变更接口或开始限流，可切换至官方 X API 或第三方按量 API，下游 Markdown 格式与 `assets/` 托管层无需改动。

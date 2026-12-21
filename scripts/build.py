@@ -612,12 +612,16 @@ a:hover { text-decoration: underline; }
 
 .article img {
   max-width: 100%;
+  max-height: 560px;
+  width: auto;
   height: auto;
+  object-fit: contain;
   display: block;
-  margin: 1.2rem auto;
+  margin: 1.15rem auto;
   border-radius: 10px;
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
+  background: var(--surface-soft);
 }
 
 .article hr {
@@ -1666,6 +1670,11 @@ def main() -> None:
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
+
+    # Copy local static assets (e.g. downloaded tweet images under assets/noon/YYYY-MM-DD/)
+    assets_src = ROOT / "assets"
+    if assets_src.exists():
+        shutil.copytree(assets_src, OUT / "assets", dirs_exist_ok=True)
 
     issues = load_issues()
     noon_issues = load_noon_issues()

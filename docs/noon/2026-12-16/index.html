@@ -597,12 +597,16 @@ a:hover { text-decoration: underline; }
 
 .article img {
   max-width: 100%;
+  max-height: 560px;
+  width: auto;
   height: auto;
+  object-fit: contain;
   display: block;
-  margin: 1.2rem auto;
+  margin: 1.15rem auto;
   border-radius: 10px;
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
+  background: var(--surface-soft);
 }
 
 .article hr {

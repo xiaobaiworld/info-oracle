@@ -12,6 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build  # noqa: E402
+import fetch_x_posts  # noqa: E402
 import sync_indexes  # noqa: E402
 
 
@@ -89,6 +90,55 @@ class TestDualEditionSiteBuild(unittest.TestCase):
         self.assertEqual(meta["date"], "2026-12-19")
         self.assertEqual(meta["empty"], "")
         self.assertEqual(body, "# Hi\n")
+
+    def test_no_broken_local_images(self) -> None:
+        docs = ROOT / "docs"
+        base = build.BASE_PATH
+        src_re = re.compile(r'src="([^"]+)"')
+        broken: list[str] = []
+        local_img_count = 0
+        for html_file in docs.rglob("*.html"):
+            text = html_file.read_text(encoding="utf-8")
+            for src in src_re.findall(text):
+                if not src.startswith(base + "/assets/"):
+                    continue
+                local_img_count += 1
+                rel = src[len(base) + 1 :]
+                target = docs / rel
+                if not target.exists() or target.stat().st_size == 0:
+                    broken.append(f"{html_file.relative_to(docs)} -> {src}")
+        self.assertEqual(broken, [], f"Broken local images found:\n" + "\n".join(broken))
+        self.assertGreater(local_img_count, 0, "Expected at least one embedded local tweet image")
+
+    def test_fxtwitter_post_selection_filters_replies(self) -> None:
+        sample = [
+            {
+                "id": "1",
+                "url": "https://x.com/alice/status/1",
+                "created_at": "Sun Dec 20 10:00:00 +0000 2026",
+                "text": "@bob haha nice",
+                "likes": 5,
+                "reposts": 0,
+                "views": 100,
+                "replying_to": {"screen_name": "bob"},
+                "media": {"photos": [{"url": "https://pbs.twimg.com/media/A.jpg?name=orig"}]},
+            },
+            {
+                "id": "2",
+                "url": "https://x.com/alice/status/2",
+                "created_at": "Sat Dec 19 10:00:00 +0000 2026",
+                "text": "A deep breakdown of how modern databases handle MVCC snapshots and vacuuming.",
+                "likes": 320,
+                "reposts": 42,
+                "views": 40000,
+                "replying_to": None,
+                "media": {"photos": [{"url": "https://pbs.twimg.com/media/B.jpg?name=orig"}]},
+            },
+        ]
+        selected = fetch_x_posts.select_valuable_posts(sample, "alice", limit=5)
+        self.assertEqual(len(selected), 1)
+        self.assertEqual(selected[0]["id"], "2")
+        self.assertEqual(selected[0]["selected_images"], ["https://pbs.twimg.com/media/B.jpg?name=large"])
 
 
 if __name__ == "__main__":
