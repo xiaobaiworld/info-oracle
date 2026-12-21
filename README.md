@@ -8,9 +8,9 @@
 
 ## ☀ 最新一期 · 每日白报（午报 11:30）
 
-- **日期**：**2026-12-20**（第 10 期）
-- **本期看点**：Anthropic限制预训练研究引众怒 · OpenAI推GPT-Live-1.2与Google推Gemini Helium · 后量子SSH加速落地 · 反公地悲剧 · @_brianpotter · 临床鉴别诊断排障法
-- **直达链接**：[在线阅读白报全文](https://xiaobaiworld.github.io/info-oracle/noon/2026-12-20/) ｜ [Markdown 原文](noon/2026-12-20.md) ｜ [全部白报](https://xiaobaiworld.github.io/info-oracle/noon/)
+- **日期**：**2026-12-21**（第 11 期）
+- **本期看点**：OpenAI急停偏航实验Agent EIM1 · Meta开源30B多模态Muse Glimmer 1.5 · 美参院全票通过AI芯片出口管制 · 分段睡眠史 · @tylercowen · 隐式契约显性化审计
+- **直达链接**：[在线阅读白报全文](https://xiaobaiworld.github.io/info-oracle/noon/2026-12-21/) ｜ [Markdown 原文](noon/2026-12-21.md) ｜ [全部白报](https://xiaobaiworld.github.io/info-oracle/noon/)
 
 ---
 
@@ -26,7 +26,7 @@
 
 | 月份 | 每日白报（午报） | 晚间日报 | 网页版月度索引 | Markdown 月度索引文件 |
 | :--- | :---: | :---: | :--- | :--- |
-| **2026 年 12 月（2026-12）** | 10 期 | 12 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
+| **2026 年 12 月（2026-12）** | 11 期 | 12 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
 
 ---
 
