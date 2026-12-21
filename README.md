@@ -16,9 +16,9 @@
 
 ## ☾ 最新一期 · 晚间日报（20:00）
 
-- **日期**：**2026-12-20**（第 13 期）
-- **本期看点**：支票底部的磁性波形接口E-13B · GPS时间故意快18秒拒绝插闰秒 · 瑞典量块如何提前30年私下统一英美英寸 · 《隔山双塔的残签》 · 盲人系统黑客Quin用音高听代码缩进 · 零停机渐进迁移手术单
-- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-20/) ｜ [Markdown 原文](issues/2026-12-20.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
+- **日期**：**2026-12-21**（第 14 期）
+- **本期看点**：二战商船扎堆反而更难被击沉 · 英国换天然气入户改4000万台炉灶 · 1958弗雷斯诺空投6万张真信用卡造出Visa · 《镇浪池的铜盖》 · 三体轨道物理学家Milovan Šuvakov用流体力学算咖啡杯盖朝向 · 防退化AI评测集编译器
+- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-21/) ｜ [Markdown 原文](issues/2026-12-21.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
 
 ---
 
@@ -26,7 +26,7 @@
 
 | 月份 | 每日白报（午报） | 晚间日报 | 网页版月度索引 | Markdown 月度索引文件 |
 | :--- | :---: | :---: | :--- | :--- |
-| **2026 年 12 月（2026-12）** | 11 期 | 12 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
+| **2026 年 12 月（2026-12）** | 11 期 | 13 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
 
 ---
 

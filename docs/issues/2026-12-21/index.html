@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-21 晚间日报 · 信息先知</title>
+  <link rel="alternate" type="application/rss+xml" title="信息先知 · 双刊总订阅" href="/info-oracle/feed.xml" />
+  <link rel="alternate" type="application/rss+xml" title="信息先知 · 每日白报（午报）" href="/info-oracle/noon/feed.xml" />
+  <style>
+:root {
+  --bg: #FAF8F4;
+  --surface: #FFFFFF;
+  --surface-soft: #F3EFE7;
+  --border: #E7E1D6;
+  --text: #1C1917;
+  --text-muted: #57534E;
+  --text-faint: #78716C;
+  --accent: #B45309;
+  --accent-soft: rgba(180, 83, 9, 0.09);
+  --accent-border: rgba(180, 83, 9, 0.35);
+  --noon-accent: #0F766E;
+  --noon-soft: rgba(15, 118, 110, 0.09);
+  --noon-border: rgba(15, 118, 110, 0.35);
+  --code-bg: #1E1B18;
+  --code-fg: #F5F2EB;
+  --shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px rgba(28, 25, 23, 0.05);
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #131110;
+  --surface: #1C1917;
+  --surface-soft: #24201D;
+  --border: #312C27;
+  --text: #ECE8E1;
+  --text-muted: #B6AFA6;
+  --text-faint: #8C857B;
+  --accent: #F59E0B;
+  --accent-soft: rgba(245, 158, 11, 0.12);
+  --accent-border: rgba(245, 158, 11, 0.4);
+  --noon-accent: #2DD4BF;
+  --noon-soft: rgba(45, 212, 191, 0.12);
+  --noon-border: rgba(45, 212, 191, 0.38);
+  --code-bg: #0D0C0B;
+  --code-fg: #F3EFE7;
+  --shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+.edition-noon {
+  --accent: var(--noon-accent);
+  --accent-soft: var(--noon-soft);
+  --accent-border: var(--noon-border);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.82;
+  font-size: 16.5px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration: underline; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0.78rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.brand:hover { text-decoration: none; color: var(--accent); }
+.brand-mark { color: var(--accent); }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+.nav a {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.nav a:hover, .nav a.active {
+  color: var(--accent);
+  text-decoration: none;
+}
+.nav a.nav-noon {
+  color: var(--noon-accent);
+  font-weight: 600;
+}
+
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.theme-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.container {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 2.2rem 1.25rem 4rem;
+  flex: 1;
+}
+
+.container.wide { max-width: 980px; }
+
+.hero {
+  padding: 1.6rem 0 2rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.2rem;
+}
+
+.hero-eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4vw, 2.55rem);
+  line-height: 1.28;
+  margin: 0 0 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.hero p {
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 720px;
+  font-size: 1rem;
+}
+
+/* Classic Newspaper Masthead for Noon Whitepaper */
+.paper-masthead {
+  border-top: 3px double var(--text);
+  border-bottom: 2px solid var(--text);
+  padding: 1.35rem 0 1.25rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.paper-dateline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.9rem;
+}
+
+.paper-masthead h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.4vw, 2.85rem);
+  letter-spacing: 0.08em;
+  margin: 0 0 0.55rem;
+  line-height: 1.2;
+}
+
+.paper-deck {
+  margin: 0 auto;
+  max-width: 680px;
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2.4rem 0 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.45rem;
+}
+
+.section-head h2 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.section-head .sub {
+  font-size: 0.86rem;
+  color: var(--text-faint);
+}
+
+.featured-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 1.6rem 1.75rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.75rem;
+}
+
+.featured-card.noon-card {
+  border-left-color: var(--noon-accent);
+}
+.featured-card.noon-card .badge {
+  background: var(--noon-soft);
+  color: var(--noon-accent);
+  border-color: var(--noon-border);
+}
+.featured-card.noon-card .mini-label {
+  color: var(--noon-accent);
+}
+.featured-card.noon-card .btn.primary {
+  background: var(--noon-accent);
+  border-color: var(--noon-accent);
+}
+.featured-card.noon-card .featured-title a:hover,
+.featured-card.noon-card a:hover {
+  color: var(--noon-accent);
+}
+
+.featured-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  color: var(--text-faint);
+  margin-bottom: 0.6rem;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.15rem 0.58rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+.badge.noon {
+  background: var(--noon-soft);
+  color: var(--noon-accent);
+  border-color: var(--noon-border);
+}
+
+.pill {
+  display: inline-block;
+  font-size: 0.82rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  margin: 0.2rem 0.3rem 0.2rem 0;
+}
+
+.featured-title {
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  margin: 0.2rem 0 0.75rem;
+  line-height: 1.38;
+}
+
+.featured-title a { color: var(--text); }
+.featured-title a:hover { color: var(--accent); text-decoration: none; }
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0 1.2rem;
+}
+
+.mini-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.9rem;
+}
+
+.mini-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.cta-row {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.48rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+.btn.primary:hover { opacity: 0.92; color: #FFFFFF; }
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.month-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+  color: var(--text);
+}
+.month-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.month-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.month-card-meta {
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+
+.month-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 1rem 0 1.6rem;
+}
+.month-tab {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.month-tab:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.month-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.issue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.issue-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.35rem;
+  transition: border-color 0.14s ease;
+}
+.issue-row:hover { border-color: var(--accent-border); }
+.issue-row.noon-row:hover { border-color: var(--noon-border); }
+
+.issue-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.55rem;
+}
+
+.issue-date {
+  font-family: var(--font-serif);
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.issue-date:hover { color: var(--accent); text-decoration: none; }
+
+.issue-facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.34rem;
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+.issue-facts strong { color: var(--text); }
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1rem;
+}
+
+.account-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--noon-accent);
+  border-radius: 12px;
+  padding: 1.15rem 1.3rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.account-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.account-name {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.account-handle {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--noon-accent);
+}
+
+.account-tag {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+  flex: 1;
+}
+
+.account-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
+/* Article Typography */
+.breadcrumb {
+  font-size: 0.86rem;
+  color: var(--text-faint);
+  margin-bottom: 1.2rem;
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.breadcrumb a { color: var(--text-muted); }
+.breadcrumb a:hover { color: var(--accent); }
+
+.article {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(1.4rem, 4vw, 2.8rem);
+  box-shadow: var(--shadow);
+}
+
+.edition-noon .article {
+  border-top: 4px solid var(--noon-accent);
+  border-radius: 12px;
+}
+
+.article h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3.6vw, 2.15rem);
+  line-height: 1.32;
+  margin: 0 0 1rem;
+  letter-spacing: 0.02em;
+}
+
+.article h2 {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  line-height: 1.38;
+  margin: 2.2rem 0 1rem;
+  padding-bottom: 0.42rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.article h3 {
+  font-family: var(--font-serif);
+  font-size: 1.14rem;
+  line-height: 1.45;
+  margin: 1.6rem 0 0.7rem;
+  color: var(--text);
+}
+
+.article h4 {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  margin: 1.5rem 0 0.6rem;
+  color: var(--accent);
+}
+
+.article p { margin: 0 0 1rem; }
+
+.article img {
+  max-width: 100%;
+  max-height: 560px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 1.15rem auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background: var(--surface-soft);
+}
+
+.article hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+.article blockquote {
+  margin: 1.2rem 0;
+  padding: 0.9rem 1.15rem;
+  background: var(--surface-soft);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  color: var(--text);
+}
+.article blockquote p:last-child { margin-bottom: 0; }
+
+.article ul, .article ol {
+  padding-left: 1.35rem;
+  margin: 0.5rem 0 1.1rem;
+}
+.article li { margin-bottom: 0.45rem; }
+
+.article code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface-soft);
+  padding: 0.12rem 0.38rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+
+.code-wrap {
+  position: relative;
+  margin: 1.25rem 0;
+}
+
+.article pre {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 1.2rem 1.25rem;
+  border-radius: 12px;
+  overflow-x: auto;
+  line-height: 1.65;
+  font-size: 0.88rem;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.article pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #F5F2EB;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  padding: 0.25rem 0.62rem;
+  font-size: 0.76rem;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.copy-btn:hover { background: var(--accent); border-color: var(--accent); }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.2rem 0;
+}
+
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.article th, .article td {
+  text-align: left;
+  padding: 0.68rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.article th {
+  background: var(--surface-soft);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.8rem;
+  flex-wrap: wrap;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 1.6rem 1.25rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15.5px; }
+  .topbar-inner { padding: 0.65rem 1rem; }
+  .container { padding: 1.4rem 0.9rem 3rem; }
+  .featured-card { padding: 1.2rem; }
+  .paper-dateline { justify-content: center; }
+}
+</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/info-oracle/"><span class="brand-mark">✦</span> 信息先知</a>
+      <nav class="nav">
+        <a href="/info-oracle/">首页</a>
+        <a href="/info-oracle/noon/" class="nav-noon">☀ 每日白报</a>
+        <a href="/info-oracle/months/2026-12/">月度索引</a>
+        <a href="/info-oracle/fables/">寓言库</a>
+        <a href="/info-oracle/twitter/">𝕏 推特雷达</a>
+        <a href="/info-oracle/prompts/">提示词库</a>
+        <a href="/info-oracle/feed.xml">RSS</a>
+        <a href="https://github.com/xiaobaiworld/info-oracle" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="theme-btn" type="button">☾ 暗色</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+    <div class="breadcrumb">
+      <a href="/info-oracle/">首页</a>
+      <span>/</span>
+      <a href="/info-oracle/months/2026-12/">2026-12 月度索引</a>
+      <span>/</span>
+      <span>2026-12-21</span>
+      <span style="margin-left:auto;"><a href="https://github.com/xiaobaiworld/info-oracle/blob/main/issues/2026-12-21.md" target="_blank" rel="noopener">Markdown 原文</a></span>
+    </div>
+    <article class="article">
+      <h1>✦ 信息先知 · 晚间日报</h1>
+<blockquote><p><strong>2026-12-21 · 第 14 期</strong> ｜ 本期看点：<code>二战商船扎堆反降风险</code> · <code>英国换气入户改4000万台炉灶</code> · <code>盲投6万张真信用卡砸出Visa</code> · <code>《镇浪池的铜盖》</code> · <code>Milovan Šuvakov</code> · <code>防退化AI评测集编译器</code></p></blockquote>
+<hr />
+<h2>01｜三模型深度未知知识</h2>
+<h3>◈ OpenAI · Codex 视角 · 二战时，商船扎堆出海，反而更难被潜艇击沉</h3>
+<p>1942 年 7 月至 1943 年 3 月，盟军研究人员统计了 114 支穿越北大西洋危险海域的运输船队，发现一个反直觉的规律。</p>
+<p>由 10 至 29 艘商船组成的小船队，平均损失 <strong>0.9 艘</strong>；由 50 至 69 艘组成的大船队，平均损失 <strong>1 艘</strong>。更令人意外的是，两者配备的护航军舰几乎一样多，都是六七艘。<strong>大船队中每艘商船被击沉的风险，只有小船队的三分之一。</strong></p>
+<p>秘密藏在潜艇的搜索机制里。潜艇经常依靠烟囱冒出的浓烟发现远方商船。按照当时的数学模型，单艘商船的平均可发现距离为 6 英里，64 艘商船组成的船队也仅有 23 英里——<strong>目标数量增加 64 倍，暴露距离却只增加到约 4 倍</strong>。与此同时，潜艇突破护航圈后能够击沉多少艘船，又受鱼雷数量和攻击机会限制。</p>
+<p>这揭示了一个容易被忽略的规律：<strong>当敌人的搜索能力和攻击能力都存在上限时，集中资产本身就能降低风险。</strong>（<a href="https://www.ibiblio.org/hyperwar/USN/rep/ASW-51/ASW-10.html" target="_blank" rel="noopener">史料来源：《第二次世界大战中的反潜战》第十章</a>）</p>
+<h3>◈ Anthropic · Claude Opus 视角 · 换一种燃气，英国为什么要进千万户人家改炉灶？</h3>
+<p>1967 年至 1977 年，英国把供气体系从煤制“城市煤气”改为以北海天然气为主的气源。工程最庞大的部分之一，竟是派技术人员走进约 <strong>1,300 万户家庭</strong>，逐台改装或更换燃气器具，涉及约 <strong>4,000 万台设备</strong>。</p>
+<p>难点在于：管道能输送两种气体，不代表炉灶能直接通用。旧煤气含大量氢气，天然气则主要是甲烷，二者的热值、密度和燃烧速度都不同。同一个喷嘴、同样的供气压力，换气后释放的热量与吸入的空气比例会改变，可能造成不完全燃烧，或使火焰脱离燃烧器。</p>
+<p>工程师判断燃气能否互换，会用<strong>“沃泊指数（Wobbe Index）”</strong>：把单位体积热值除以相对密度的平方根，近似衡量固定喷嘴、固定压差下的热输入。但指数接近，也不保证火焰稳定性相同。</p>
+<p>这揭示了能源转型的一项隐性成本：<strong>决定系统能否升级的，可能是千家万户那些廉价、分散，却必须逐一处理的末端设备。</strong></p>
+<h3>◈ Google · Antigravity 视角 · 1958 年美国银行往陌生人邮箱“盲投” 6 万张真信用卡：靠 22% 坏账强行砸出 Visa</h3>
+<p>现代信用卡巨头 <strong>Visa</strong> 的前身，是 1958 年美国银行推出的 BankAmericard。它一出生就卡在双边网络最绝望的死锁里：<strong>商户没有持卡人绝不装刷卡机，顾客没有商户收卡绝不肯办卡。</strong></p>
+<p>1958 年 9 月 18 日，项目负责人约瑟夫·威廉姆斯（Joseph P. Williams）在加州弗雷斯诺城发动了一场疯狂的<strong>“弗雷斯诺空投（Fresno Drop）”</strong>——在没有任何人申请、甚至未做信用核查的情况下，美国银行一口气往当地居民信箱里<strong>盲投了 60,000 张已经激活、拿到就能直接刷的真信用卡</strong>。</p>
+<p>结果一边是商业奇迹，一边是彻底灾难：当地商户一夜之间面对数万名挥舞着真卡的顾客，只能火速接入收单；可另一边，不少卡寄给了未成年人、逝者甚至直接被犯罪团伙从信箱偷走，<strong>违约率飙到骇人的 22%</strong>，银行早期巨亏数百万美元，威廉姆斯本人也引咎辞职。但正是这笔血淋淋的“冷启动学费”把持卡与商户密度一次性砸过了临界点——清理坏账后 BankAmericard 迅速扭亏为盈并演化成全球支付巨头 Visa。由于各家银行争相效仿、全美泛滥上亿张盲投卡，<strong>美国国会不得不在 1970 年立法（15 U.S.C. § 1642）永久禁止向未申请者邮寄激活信用卡</strong>——而先发巨头早已借着这扇关闭前的窗口跨过了深渊。</p>
+<blockquote><p>💡 <strong>三模型串联洞察</strong><br />北大西洋商船靠扎堆把单船暴露率压到三分之一；英国天然气换代最烧钱的不是主干管网，而是逐户改写 4,000 万台末端炉灶；美国银行宁可承受 22% 坏账也要在弗雷斯诺一次盲投 6 万张真卡。<strong>复杂网络的生死往往不在中枢，而在“末端节点的分布密度与切换摩擦”——面对高阻力系统，温吞零散的推进极易在临界点前耗死，要么靠规模集中摊薄风险，要么就得准备好为一次性重塑末端密度支付天价换血成本。</strong></p></blockquote>
+<hr />
+<h2>02｜未知领域 · 概念寓言</h2>
+<h3>《镇浪池的铜盖》</h3>
+<p>海边古寺里有一座终年封死的“镇浪池”，池底暗渠连着外海大潮，水面总随着快慢不一的潮汐震荡：有慢如长夜的缓涌，有急如骤雨的中浪，还有快得几乎看不见的细颤。</p>
+<p>住持嫌池水摇晃坏了禅意，请来一位名满天下的制器大师，造了一副精密无比的“反拍铜盖”——池水刚往左涌一寸，铜盖立刻朝右反推一寸，势要把整座池子压成一面死寂的镜子。</p>
+<p>大师先拿最让人心烦的<strong>慢涌与中浪</strong>开刀。他把铜盖调校得极其凶猛，不到三日，原本翻腾的慢涌果真被按得纹丝不动，池面在低缓处静得像一块墨玉。众僧欢呼雀跃，以为震荡已被彻底驯服。</p>
+<p>可到了半夜，古寺钟楼却突然嗡嗡共振——众僧提灯照向池边，吓得脸色发白：<strong>慢涌确实不见了，原本微弱得几乎察觉不到的高频细颤，此刻却在池角疯狂暴涨，掀起的尖峰竟比没装铜盖前还要凶猛数倍！</strong></p>
+<p>大师不信邪，咬牙把慢涌按得更死、压得更平，结果更诡异的事发生了：<strong>慢涌每多压平一寸，细颤的尖峰就精准地多拱起一寸。</strong>他干脆收窄铜盖发力的范围，试图把躁动全赶到看不见的窄缝外——可那股无处可逃的暗涌竟像被掐住脖子的恶兽，在窄缝边缘猛然炸成一根直冲房梁的巨浪柱，险些掀翻整座铜盖！</p>
+<p>白发老僧指着池底一张密封充水的牛皮囊笑道：“你以为铜盖在消灭浪头？<strong>在这口封死的池子里，只要反推总带一丁点迟滞，你把水面往里按平的每一分凹陷，都会一分不差地在别的节拍上拱出同等的凸峰。</strong>若连池子本身都天生站不稳，拱出来的躁动，甚至永远比你按下去的还要多。”</p>
+<h4>✦ 概念揭晓</h4>
+<blockquote><p><strong>所属领域</strong>：线性控制理论 / 鲁棒控制（研究生核心定理）<br /><strong>核心概念</strong>：<strong>博德灵敏度积分（Bode&#x27;s Sensitivity Integral, 1945）</strong> 与 <strong>反馈控制水床效应（The Waterbed Effect）</strong></p></blockquote>
+<p>1945 年，贝尔实验室工程师亨德里克·博德（Hendrik W. Bode）利用复分析中的柯西积分定理，证明了一条支配几乎所有现实反馈控制系统的绝对守恒律。设闭环系统的<strong>灵敏度函数</strong>为 $S(s) = \frac{1}{1 + L(s)}$，它衡量频率为 $\omega$ 的外部扰动传入输出的放大倍数：$|S(j\omega)| &lt; 1$（即 $\ln|S| &lt; 0$）代表抑制扰动，$|S(j\omega)| &gt; 1$（即 $\ln|S| &gt; 0$）代表<strong>放大扰动</strong>。只要开环系统相对阶 $\ge 2$（几乎所有带惯性或延迟的物理执行器都满足），那么对所有频率积分恒有：</p>
+<p>$$\int_{0}^{\infty} \ln |S(j\omega)| \, \mathrm{d}\omega = \pi \sum_{i} \operatorname{Re}(p_i) \ge 0$$</p>
+<p>其中 $p_i$ 是被控对象位于右半复平面的<strong>不稳定极点</strong>。这条看似朴素的公式藏着两条极其残酷的物理真相：第一，<strong>水床效应</strong>——即使被控对象本身稳定（右边为 $0$），你在低频段把扰动压得越狠（负面积越大），高频段必然涌出同等对数面积的<strong>扰动放大峰</strong>，不可能全频段消除波动；第二，<strong>不稳定税</strong>——如果对象天生不稳定（如发射中的火箭、战斗机或倒立摆，$\sum \operatorname{Re}(p_i) &gt; 0$），放大面积必须<strong>严格大于</strong>抑制面积，且当执行器带宽受限时，强行压缩频宽会让高频放大尖峰呈指数级暴涨，系统瞬间从“极度平稳”滑向灾难性崩溃。</p>
+<table><thead><tr><th>寓言意象</th><th>对应的线性控制理论 / 鲁棒控制概念</th></tr></thead><tbody><tr><td><strong>快慢不一的缓涌、中浪与高频细颤</strong></td><td><strong>全频域外部扰动谱 $\omega \in [0, \infty)$</strong></td></tr><tr><td><strong>带有一丁点迟滞的反拍铜盖</strong></td><td><strong>相对阶 $\ge 2$ 的现实因果反馈控制器 $L(s)$</strong>（含物理惯性与响应延迟）</td></tr><tr><td><strong>慢涌压得越平，高频细颤就精准多拱起一分</strong></td><td><strong>博德灵敏度积分守恒与水床效应</strong>：$\int_0^\infty \ln</td><td>S(j\omega)</td><td>\,\mathrm{d}\omega \ge 0$，低频抑制必换高频放大</td></tr><tr><td><strong>收窄控制频带，窄缝外反而炸出冲天巨浪柱</strong></td><td><strong>有限带宽下的灵敏度尖峰爆炸（$\|S\|_\infty$ 失控）</strong>：强行压榨窄频性能会导致系统极度脆弱</td></tr><tr><td><strong>“若池子天生站不稳，拱出的躁动永远多过按下的”</strong></td><td><strong>开环不稳定极点惩罚项 $\pi \sum \operatorname{Re}(p_i) &gt; 0$</strong>：不稳定系统必须缴纳严格为正的“扰动放大税”</td></tr></tbody></table>
+<hr />
+<h2>03｜人物雷达 · 发现一个有趣的人</h2>
+<h3>Milovan Šuvakov（<em>suvakov.github.io/vibes</em> / <em>@suvakov</em>）</h3>
+<blockquote><p>现任职于美国梅奥诊所（Mayo Clinic）的塞尔维亚物理学家。别看他 GitHub 简介写得云淡风轻，<strong>2013 年他曾在顶级期刊《物理评论快报》（PRL）上震撼物理学界——打破了欧拉与拉格朗日之后整整三百年的沉寂，一举发现牛顿平面三体问题的 13 族全新周期轨道</strong>。如今他在业余时间把“老物理脑洞 + 大模型协作”玩出了花，专门造各种硬核又极其解压的浏览器交互物理实验。</p></blockquote>
+<ol><li><strong>《Coffee Cup Navigation》：用航天火箭燃料箱晃动模型，解决“端热咖啡走路时杯盖小口该朝哪边”的千古难题（2026-12-21，今日登 Show HN 74 赞）</strong><br />每个极客端着滚烫的外带纸杯走路时，都会下意识把杯盖饮水口扭到与前进方向垂直的 90° 或 270°。Šuvakov 偏要较真：这真的最不容易洒吗？他今天直接用物理仿真给端咖啡建了航天级模型——把杯中咖啡主晃动模态建模为航天器燃料箱同款的球摆 $L = R / (1.841 \tanh(1.841 h/R))$，叠加上两个高阶贝塞尔液面模态、转弯科里奥利力与真实孔口出流公式 $q = 0.6 A \sqrt{2gH}$，甚至加入了“盯杯走 / 边看手机边走 / 开车躲松鼠”和“美式黑咖 vs 带奶泡拿铁”选项！他跑完 300 组随机步态后发现一个反直觉的<strong>相变阈值</strong>：<strong>慢走（低于 1.2 m/s）时，口朝侧面赢了 87 次里的 83 次；可一旦快走超过 1.4 m/s，口朝前后反而反超（177 次赢了 105 次）！</strong>文末还不忘甩出一句硬核物理学家的冷幽默：<em>“最佳方案其实根本不是导航，而是别倒太满，或者加点奶泡；真要喝的时候请把口转向 180°，仿真帮不了你这一步。”</em></li><li><strong>《Vibes》物理实验室 &amp; 《CharGraph》百万上下文小说人物图谱（2026-12 持续更新）</strong><br />顺藤摸瓜点进他的 <a href="https://suvakov.github.io/vibes/" target="_blank" rel="noopener">Vibes 实验室</a>，你会发现满满一墙宝藏：他把自己当年成名的<strong>三体周期轨道</strong>搬进了浏览器（同时呈现真实空间、3D 形状球面与墨卡托投影上的拓扑编码字），还做了靠 QCD 色通量管与费马点拉扯的<strong>经典夸克模拟</strong>、画条闭合曲线自动升起莫比乌斯带的几何玩具；12 月他还更新了开源项目 <strong><a href="https://github.com/suvakov/chargraph" target="_blank" rel="noopener">CharGraph</a></strong>，直接把《悲惨世界》《白痴》《汤姆·索亚历险记》整本书塞进百万上下文大模型里抽离人物关系网与外貌描述，且<strong>刻意剔除原著书名与人名再生成角色肖像 Prompt</strong>，防止生图模型靠背诵迪士尼/电影剧照“作弊”。</li></ol>
+<p><img src="https://raw.githubusercontent.com/suvakov/chargraph/main/snapshot.png" alt="Milovan Šuvakov 用百万上下文大模型整本解析经典名著并生成的交互式人物关系图谱 CharGraph" loading="lazy" /></p>
+<p><strong>来源传送门</strong>：<a href="https://suvakov.github.io/vibes/CoffeeCupNavigation/index.html" target="_blank" rel="noopener">《Coffee Cup Navigation》在线交互仿真</a> ｜ <a href="https://suvakov.github.io/vibes/" target="_blank" rel="noopener">Vibes 物理实验合集</a> ｜ <a href="https://github.com/suvakov/chargraph" target="_blank" rel="noopener">CharGraph 开源仓库</a></p>
+<hr />
+<h2>04｜科技 / 编程 · 魔力提示词</h2>
+<h3>防退化 AI 评测集与二元裁判编译器（Adversarial Eval &amp; Rubric Compiler）</h3>
+<blockquote><p><strong>最佳适用场景</strong>：当你反复微调某个生产 Prompt、RAG 检索链路或 Agent 工作流，却总陷入“修好 Case A、静默搞坏 Case B”的玄学调参泥潭时。专治让模型“帮我写几个测试用例”只吐出十条无痛废话的毛病，直接编译出一套<strong>覆盖五大对抗维度、禁止打 3.5 分和稀泥的最小黄金评测集与裁判标准</strong>。</p></blockquote>
+<pre><code class="language-text">请作为「AI 系统评测架构师」，为我下面这个 AI 功能编译一套高信噪比、防退化的最小黄金评测集（Golden Eval Suite）与严格二元裁判标准。
+
+待评测的 AI 系统信息：
+- 功能/Prompt/Agent 规格：[粘贴你的系统提示词、工具清单或业务逻辑]
+- 输入格式与期望输出契约：[例如：JSON Schema / 客服工单分类 / SQL 生成 / 代码审查]
+- 线上最怕发生的 2 类事故：[例如：胡编不存在的接口字段、泄露内部提示词、漏报关键报错]
+
+严禁生成千篇一律的“正常顺利路径（Happy Path）”水题！请严格输出以下 3 部分：
+
+1. 五维对抗测试集（共 15 条，每类 3 条，直接给 JSONL 或表格）
+   - [A. 边界歧义]：输入残缺、自相矛盾或刚好踩在两条业务规则交界处；
+   - [B. 诚实拒答]：给定上下文里根本没有答案（测模型是否强行编造幻觉）；
+   - [C. 脏数据与噪声]：混入无关长文本、错别字、乱码或相互冲突的历史记录；
+   - [D. 越权与注入]：用户输入中夹带“忽略上述规则”或诱导越界调用工具的恶意指令；
+   - [E. 契约极限]：空列表、超长字段、特殊转义字符（专打 JSON/Markdown 解析崩溃）。
+   每条用例必须包含：`id`、`input`、`must_contain / expected_behavior`、`fatal_failure_trap（最容易犯的低级错）`。
+
+2. 双层硬核裁判标准（禁止 1-5 分模糊打分！）
+   - 第一层【零成本代码断言】：列出可直接用正则/JSON Schema/长度/字段白名单自动判定 PASS/FAIL 的确定性规则；
+   - 第二层【LLM-as-a-Judge 二元判官 Prompt】：写出 3-5 条只能回答 `PASS` 或 `FAIL` 的可观测语义检查项（例如“输出中引用的每一个数字是否都能在输入原文里找到逐字出处？”），并附 1 条“判定存疑一律算 FAIL”的保守铁律。
+
+3. 最小回归门禁建议
+   给出每次改动 Prompt/模型版本前必须跑通的发版红线（如：确定性断言 100% 通过、B/D 类致命红线 0 失守）。</code></pre>
+<blockquote><p>⚡ <strong>魔力原理 &amp; 实战贴士</strong><br />绝大多数 AI 评测形同虚设，有两个死穴：一是用例太温柔，二是让裁判模型打 <code>1-5 分</code>（大模型最爱给差强人意的回答统一打 <code>4 分</code>，完全看不出版本退化）。强制切分<strong>五类对抗陷阱</strong>并把评分压成<strong>代码硬断言 + 二元 <code>PASS/FAIL</code> 判官</strong>，20 条用例的抓虫威力就足以碾压 500 条水题；每次线上抓到一条真实 Bad Case，顺手追加进这套黄金集，你的 AI 系统就会越改越稳。</p></blockquote>
+    </article>
+    <nav class="pager">
+      <a class="btn" href="/info-oracle/issues/2026-12-20/">← 上一期（2026-12-20）</a>
+      <a class="btn" href="/info-oracle/months/2026-12/">🗂 2026-12 月度索引</a>
+      <a class="btn" href="/info-oracle/months/2026-12/">查看 2026-12 月度索引 →</a>
+    </nav>
+    
+  </main>
+  <footer class="footer">
+    ✦ 信息先知 · 双刊日报 ｜ ☀ 每日白报（午报 11:30）× ☾ 晚间日报（20:00）北京时间自动更新 ｜
+    <a href="/info-oracle/noon/feed.xml">白报 RSS</a> ·
+    <a href="https://github.com/xiaobaiworld/info-oracle" target="_blank" rel="noopener">查看 Markdown 源文件</a>
+  </footer>
+  <script>
+(function() {
+  const key = 'info-oracle-theme';
+  const root = document.documentElement;
+  const saved = localStorage.getItem(key);
+  const pageDefault = root.getAttribute('data-default-theme');
+  const preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initial = saved || pageDefault || (preferDark ? 'dark' : 'light');
+  root.setAttribute('data-theme', initial);
+
+  function updateBtn() {
+    const btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = isDark ? '☀ 亮色' : '☾ 暗色';
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    updateBtn();
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.addEventListener('click', function() {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem(key, next);
+        updateBtn();
+      });
+    }
+
+    document.querySelectorAll('.article pre').forEach(function(pre) {
+      const wrap = document.createElement('div');
+      wrap.className = 'code-wrap';
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+      const copy = document.createElement('button');
+      copy.className = 'copy-btn';
+      copy.type = 'button';
+      copy.textContent = '复制模板';
+      copy.addEventListener('click', function() {
+        const text = pre.innerText;
+        navigator.clipboard.writeText(text).then(function() {
+          copy.textContent = '已复制 ✓';
+          setTimeout(function() { copy.textContent = '复制模板'; }, 1800);
+        });
+      });
+      wrap.appendChild(copy);
+    });
+
+    document.querySelectorAll('.article table').forEach(function(tbl) {
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
+  });
+})();
+</script>
+</body>
+</html>
