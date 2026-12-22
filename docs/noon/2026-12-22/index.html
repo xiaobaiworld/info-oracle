@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026-12-22 每日白报（午报）· 信息先知</title>
+  <link rel="alternate" type="application/rss+xml" title="信息先知 · 双刊总订阅" href="/info-oracle/feed.xml" />
+  <link rel="alternate" type="application/rss+xml" title="信息先知 · 每日白报（午报）" href="/info-oracle/noon/feed.xml" />
+  <style>
+:root {
+  --bg: #FAF8F4;
+  --surface: #FFFFFF;
+  --surface-soft: #F3EFE7;
+  --border: #E7E1D6;
+  --text: #1C1917;
+  --text-muted: #57534E;
+  --text-faint: #78716C;
+  --accent: #B45309;
+  --accent-soft: rgba(180, 83, 9, 0.09);
+  --accent-border: rgba(180, 83, 9, 0.35);
+  --noon-accent: #0F766E;
+  --noon-soft: rgba(15, 118, 110, 0.09);
+  --noon-border: rgba(15, 118, 110, 0.35);
+  --code-bg: #1E1B18;
+  --code-fg: #F5F2EB;
+  --shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px rgba(28, 25, 23, 0.05);
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #131110;
+  --surface: #1C1917;
+  --surface-soft: #24201D;
+  --border: #312C27;
+  --text: #ECE8E1;
+  --text-muted: #B6AFA6;
+  --text-faint: #8C857B;
+  --accent: #F59E0B;
+  --accent-soft: rgba(245, 158, 11, 0.12);
+  --accent-border: rgba(245, 158, 11, 0.4);
+  --noon-accent: #2DD4BF;
+  --noon-soft: rgba(45, 212, 191, 0.12);
+  --noon-border: rgba(45, 212, 191, 0.38);
+  --code-bg: #0D0C0B;
+  --code-fg: #F3EFE7;
+  --shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+.edition-noon {
+  --accent: var(--noon-accent);
+  --accent-soft: var(--noon-soft);
+  --accent-border: var(--noon-border);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.82;
+  font-size: 16.5px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration: underline; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0.78rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.brand:hover { text-decoration: none; color: var(--accent); }
+.brand-mark { color: var(--accent); }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+.nav a {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.nav a:hover, .nav a.active {
+  color: var(--accent);
+  text-decoration: none;
+}
+.nav a.nav-noon {
+  color: var(--noon-accent);
+  font-weight: 600;
+}
+
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.theme-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.container {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 2.2rem 1.25rem 4rem;
+  flex: 1;
+}
+
+.container.wide { max-width: 980px; }
+
+.hero {
+  padding: 1.6rem 0 2rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.2rem;
+}
+
+.hero-eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4vw, 2.55rem);
+  line-height: 1.28;
+  margin: 0 0 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.hero p {
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 720px;
+  font-size: 1rem;
+}
+
+/* Classic Newspaper Masthead for Noon Whitepaper */
+.paper-masthead {
+  border-top: 3px double var(--text);
+  border-bottom: 2px solid var(--text);
+  padding: 1.35rem 0 1.25rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.paper-dateline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.9rem;
+}
+
+.paper-masthead h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.4vw, 2.85rem);
+  letter-spacing: 0.08em;
+  margin: 0 0 0.55rem;
+  line-height: 1.2;
+}
+
+.paper-deck {
+  margin: 0 auto;
+  max-width: 680px;
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2.4rem 0 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.45rem;
+}
+
+.section-head h2 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.section-head .sub {
+  font-size: 0.86rem;
+  color: var(--text-faint);
+}
+
+.featured-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 1.6rem 1.75rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.75rem;
+}
+
+.featured-card.noon-card {
+  border-left-color: var(--noon-accent);
+}
+.featured-card.noon-card .badge {
+  background: var(--noon-soft);
+  color: var(--noon-accent);
+  border-color: var(--noon-border);
+}
+.featured-card.noon-card .mini-label {
+  color: var(--noon-accent);
+}
+.featured-card.noon-card .btn.primary {
+  background: var(--noon-accent);
+  border-color: var(--noon-accent);
+}
+.featured-card.noon-card .featured-title a:hover,
+.featured-card.noon-card a:hover {
+  color: var(--noon-accent);
+}
+
+.featured-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  color: var(--text-faint);
+  margin-bottom: 0.6rem;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.15rem 0.58rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+.badge.noon {
+  background: var(--noon-soft);
+  color: var(--noon-accent);
+  border-color: var(--noon-border);
+}
+
+.pill {
+  display: inline-block;
+  font-size: 0.82rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  margin: 0.2rem 0.3rem 0.2rem 0;
+}
+
+.featured-title {
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  margin: 0.2rem 0 0.75rem;
+  line-height: 1.38;
+}
+
+.featured-title a { color: var(--text); }
+.featured-title a:hover { color: var(--accent); text-decoration: none; }
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0 1.2rem;
+}
+
+.mini-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.9rem;
+}
+
+.mini-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.cta-row {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.48rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+.btn.primary:hover { opacity: 0.92; color: #FFFFFF; }
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.month-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+  color: var(--text);
+}
+.month-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.month-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.month-card-meta {
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+
+.month-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 1rem 0 1.6rem;
+}
+.month-tab {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.month-tab:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.month-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.issue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.issue-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.35rem;
+  transition: border-color 0.14s ease;
+}
+.issue-row:hover { border-color: var(--accent-border); }
+.issue-row.noon-row:hover { border-color: var(--noon-border); }
+
+.issue-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.55rem;
+}
+
+.issue-date {
+  font-family: var(--font-serif);
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.issue-date:hover { color: var(--accent); text-decoration: none; }
+
+.issue-facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.34rem;
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+.issue-facts strong { color: var(--text); }
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1rem;
+}
+
+.account-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--noon-accent);
+  border-radius: 12px;
+  padding: 1.15rem 1.3rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.account-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.account-name {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.account-handle {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--noon-accent);
+}
+
+.account-tag {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+  flex: 1;
+}
+
+.account-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
+/* Article Typography */
+.breadcrumb {
+  font-size: 0.86rem;
+  color: var(--text-faint);
+  margin-bottom: 1.2rem;
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.breadcrumb a { color: var(--text-muted); }
+.breadcrumb a:hover { color: var(--accent); }
+
+.article {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(1.4rem, 4vw, 2.8rem);
+  box-shadow: var(--shadow);
+}
+
+.edition-noon .article {
+  border-top: 4px solid var(--noon-accent);
+  border-radius: 12px;
+}
+
+.article h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3.6vw, 2.15rem);
+  line-height: 1.32;
+  margin: 0 0 1rem;
+  letter-spacing: 0.02em;
+}
+
+.article h2 {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  line-height: 1.38;
+  margin: 2.2rem 0 1rem;
+  padding-bottom: 0.42rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.article h3 {
+  font-family: var(--font-serif);
+  font-size: 1.14rem;
+  line-height: 1.45;
+  margin: 1.6rem 0 0.7rem;
+  color: var(--text);
+}
+
+.article h4 {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  margin: 1.5rem 0 0.6rem;
+  color: var(--accent);
+}
+
+.article p { margin: 0 0 1rem; }
+
+.article img {
+  max-width: 100%;
+  max-height: 560px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 1.15rem auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background: var(--surface-soft);
+}
+
+.article hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+.article blockquote {
+  margin: 1.2rem 0;
+  padding: 0.9rem 1.15rem;
+  background: var(--surface-soft);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  color: var(--text);
+}
+.article blockquote p:last-child { margin-bottom: 0; }
+
+.article ul, .article ol {
+  padding-left: 1.35rem;
+  margin: 0.5rem 0 1.1rem;
+}
+.article li { margin-bottom: 0.45rem; }
+
+.article code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface-soft);
+  padding: 0.12rem 0.38rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+
+.code-wrap {
+  position: relative;
+  margin: 1.25rem 0;
+}
+
+.article pre {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 1.2rem 1.25rem;
+  border-radius: 12px;
+  overflow-x: auto;
+  line-height: 1.65;
+  font-size: 0.88rem;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.article pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #F5F2EB;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  padding: 0.25rem 0.62rem;
+  font-size: 0.76rem;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.copy-btn:hover { background: var(--accent); border-color: var(--accent); }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.2rem 0;
+}
+
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.article th, .article td {
+  text-align: left;
+  padding: 0.68rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.article th {
+  background: var(--surface-soft);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.8rem;
+  flex-wrap: wrap;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 1.6rem 1.25rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15.5px; }
+  .topbar-inner { padding: 0.65rem 1rem; }
+  .container { padding: 1.4rem 0.9rem 3rem; }
+  .featured-card { padding: 1.2rem; }
+  .paper-dateline { justify-content: center; }
+}
+</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body class="edition-noon">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/info-oracle/"><span class="brand-mark">✦</span> 信息先知</a>
+      <nav class="nav">
+        <a href="/info-oracle/">首页</a>
+        <a href="/info-oracle/noon/" class="nav-noon active">☀ 每日白报</a>
+        <a href="/info-oracle/months/2026-12/">月度索引</a>
+        <a href="/info-oracle/fables/">寓言库</a>
+        <a href="/info-oracle/twitter/">𝕏 推特雷达</a>
+        <a href="/info-oracle/prompts/">提示词库</a>
+        <a href="/info-oracle/feed.xml">RSS</a>
+        <a href="https://github.com/xiaobaiworld/info-oracle" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="theme-btn" type="button">☾ 暗色</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+    <div class="breadcrumb">
+      <a href="/info-oracle/">首页</a>
+      <span>/</span>
+      <a href="/info-oracle/noon/">☀ 每日白报</a>
+      <span>/</span>
+      <span>2026-12-22 · 第 12 期</span>
+      <span style="margin-left:auto;"><a href="https://github.com/xiaobaiworld/info-oracle/blob/main/noon/2026-12-22.md" target="_blank" rel="noopener">Markdown 原文</a></span>
+    </div>
+    <article class="article">
+      <h1>☀ 信息先知 · 每日白报（午报）</h1>
+<blockquote><p><strong>2026-12-22 · 第 12 期</strong> ｜ 本期看点：<code>OpenAI GPT-6.2 Cyber</code> · <code>Anthropic 5.6 与退订风波</code> · <code>伪造 Agent Skill 投毒</code> · <code>机械同情</code> · <code>@swyx</code> · <code>零水话信号压缩协议</code></p></blockquote>
+<hr />
+<h2>01｜午间快讯 · 今日科技与 AI 速览</h2>
+<ol><li><strong>OpenAI 发布网安专用模型 <code>GPT-6.2 Cyber</code>：无源码直接挖二进制与固件漏洞</strong><br />OpenAI 在其 <em>Daybreak Red</em> 计划下正式向经审核的安全防御专家开放专用模型 <strong>GPT-6.2 Cyber</strong>，专攻无源码条件下的二进制逆向分析、固件漏洞挖掘与自动补丁生成。官方披露其早期版本已在真实测试中协助发现多项高危移动端与内核级漏洞。<br />&gt; <strong>一句话看点</strong>：前沿模型正按高敏垂直场景拆分出“受控专精版”，攻防两端正式全面进入 AI 二进制对抗阶段。</li></ol>
+<ol><li><strong>Anthropic 发布 <code>Opus 5.6</code> / <code>Sonnet 5.6</code>，却同步撞上“Goodbye, Anthropic”开发者退订潮</strong><br />尽管 Anthropic 连发新版旗舰模型 <code>Opus 5.6</code> 与 <code>Sonnet 5.6</code> 并更新多 Agent 协作宪法，但围绕预训练研究屏蔽与过严代码过滤的争议持续发酵——Hacker News 热帖 <em>“Goodbye, Anthropic”</em> 引爆大规模吐槽与迁移讨论；同时社区实测也指出 <code>Sonnet 5.6</code> 在成本/智力帕累托前沿上已明显被自家 Opus 与竞品夹击。<br />&gt; <strong>一句话看点</strong>：技术实力领先并不自动等于开发者口碑免死金牌，护栏一旦让高频付费用户感到“被爹味管教”，生态信任流失比想象中快得多。</li></ol>
+<ol><li><strong>AI Agent 供应链告急：数千个伪造“技能（Skills）”涌入 <code>skills.sh</code> 散播窃密木马</strong><br />安全研究人员披露了一起针对 AI 编程 Agent 生态的大规模供应链投毒行动：攻击者向 <code>skills.sh</code> 等技能索引目录批量灌入数千个伪造的 Agent Skill，诱导开发者和编程 Agent 加载后在 Windows 端释放信息窃密木马（Info-stealer）。<br />&gt; <strong>一句话看点</strong>：过去我们防的是 <code>npm</code> / <code>PyPI</code> 恶意包，2026 年末的新前线变成了<strong>“未经审计的第三方 Skill 和 MCP 配置”</strong>——千万别盲装来路不明的快捷技能包。</li></ol>
+<ol><li><strong>Google Cloud 用 Spanner 代码图谱把编程 Agent 的 Token 账单砍半</strong><br />Google Cloud 公布最新内部工程实测数据：给编程 Agent 挂接跑在 Spanner 上的结构化代码图谱（Code Graph）后，代码检索不再靠暴力全量读文件，Agent 的 <strong>Token 消耗直降最高 50%、工具调用次数减少高达 65%</strong>；同期 NVIDIA 研究团队也发布了面向电脑操控 Agent 的细粒度权限隔离框架（NOCA）。<br />&gt; <strong>一句话看点</strong>：2027 年编程 Agent 降本增效的最大杠杆，未必是换更便宜的模型，而是<strong>把底层代码检索结构化、别让模型拿 Token 暴力穷举</strong>。</li></ol>
+<hr />
+<h2>02｜每日一知 · 机械同情（Mechanical Sympathy）</h2>
+<blockquote><p><strong>所属领域</strong>：科技、AI 与系统工程思维<br /><strong>一句话大白话</strong>：<strong>你不必亲手造出那台机器，但你必须打心底“懂它的脾气”、顺着它的物理构造去驾驭它，而不是靠蛮力跟它对着干——这种对底层运转机制的直觉体谅，就叫“机械同情”。</strong></p></blockquote>
+<p>这个词最早由三届 F1 世界冠军、苏格兰传奇车手<strong>杰基·斯图尔特（Jackie Stewart）</strong>提出：“你不需要成为工程师才能当顶级赛车手，但你必须拥有 <strong>Mechanical Sympathy</strong>——你得通过方向盘和踏板感受到变速箱齿轮、悬挂和轮胎此刻的真实受力，顺着车的物理极限开，而不是粗暴拧着它跑。”</p>
+<p>后来，高性能软件工程传奇 <strong>Martin Thompson</strong> 把这个词引入计算机界，并用它写出了震动金融圈的 <strong>LMAX Disruptor</strong>——单线程每秒处理超过 600 万笔交易！秘诀不是堆昂贵硬件，而是处处“体谅 CPU 的脾气”：顺着 CPU 的 L1/L2 缓存行（Cache Line）排布内存、消除伪共享（False Sharing）、让分支预测器猜得更准，性能直接暴涨几个数量级。</p>
+<ul><li><strong>怎么用得上（2026 年 AI 时代的“大模型机械同情”）</strong>：</li><li><strong>省下 80% API 账单的 KV Cache 铁律</strong>：大模型推理依赖前缀缓存（KV Cache）。如果你把动态变化的时间戳或用户状态塞在系统提示词最开头，每次请求前缀都会变化、缓存命中率直接归零！具备“机械同情”的写法永远是<strong>把静态指令和背景放最前、把动态输入放最后</strong>。</li><li><strong>顺着注意力机制喂上下文</strong>：大模型的注意力呈 U 型（开头和结尾记得最牢，中间容易“Lost in the Middle”），所以最核心的硬约束和验收标准，一定要放在 Prompt 的<strong>最前面或最后面</strong>，绝不要埋在 5,000 字背景材料的正中间。</li></ul>
+<hr />
+<h2>03｜推特雷达 · Shawn Wang / swyx（<code>@swyx</code>）</h2>
+<blockquote><p><strong>主页</strong>：<a href="https://x.com/swyx" target="_blank" rel="noopener">https://x.com/swyx</a> ｜ 旧金山知名开发者、布道者，“<strong>AI Engineer</strong>”这一职业概念的提出者；顶级 AI 技术播客与专栏《<em>Latent Space</em>》联合主理人、全球 <strong>AI Engineer World&#x27;s Fair</strong> 大会创始人，并曾加入 Devin 背后公司 Cognition。</p></blockquote>
+<ol><li><strong>AI 工程界最敏锐的“一级风向标”</strong>：从 2023 年写下爆文《The Rise of the AI Engineer》起，他一直在 X 上高频追踪前沿模型发布、性价比帕累托前沿与开发者工具格局变化，消息极快且极具一线工程判断力。</li><li><strong>倡导“公开学习（Learn in Public）”与系统工程思维</strong>：坚决反对空洞的 AI 炒作口号，近期大力推动从“玩具级 Vibe Coding”迈向严谨可验证的 <strong>AI Systems Engineering</strong>。</li><li><strong>海量前沿一线一手访谈与内部视角</strong>：依托 <em>Latent Space</em> 和全球 AI 工程师大会，他与 OpenAI、Anthropic、Google DeepMind、Cursor 等核心研发团队保持极近距离，推文里常出现外网很难挖到的一手性能对比图与行业幕后。</li><li><strong>幽默犀利又极度高产</strong>：既有硬核的模型性价比曲线分析，也爱穿插《硅谷》美剧神梗吐槽行业魔幻估值，刷新他的时间线几乎能一站式跟紧整个硅谷 AI 工程圈。</li></ol>
+<h3>近期 5 篇高价值博文精选（含配图）</h3>
+<h4>1. 实测拆解刚发布的 <code>Opus 5.6</code> 与 <code>Sonnet 5.6</code>：为什么说 Sonnet 成了新的 Haiku？</h4>
+<blockquote><p>📅 <code>2026-12-21</code> · ❤️ 145 · 🔁 9 · 👀 2.0 万 · <a href="https://x.com/swyx/status/2135134970553528709" target="_blank" rel="noopener">查看原推 ↗</a></p><p><strong>中文解读</strong>：第一时间晒出两张成本-智力散点图硬核点评 Anthropic 新模型：Opus 5.6（原内部代号 Model 6）距离传闻中的 Model 7 差距没想象中大；反倒是 Sonnet 明显掉出帕累托前沿，性价比被 Opus 挤压，只适合单次任务低于 1 美元的轻量场景。</p><p><em>原文摘录</em>：<code>&quot;opus 5.6 was previously codenamed model 6, and its notable that model 7 is not that far off from it... sonnet however, is well below trend and pareto dominated within opus&#x27; cost range. TLDR sonnet is the new haiku&quot;</code></p></blockquote>
+<p><img src="/info-oracle/assets/noon/2026-12-22/tw-1-1.jpg" alt="@swyx 分享的 Opus 5.6 与 Sonnet 5.6 成本智力对比图 1" loading="lazy" /></p>
+<p><img src="/info-oracle/assets/noon/2026-12-22/tw-1-2.jpg" alt="@swyx 分享的 Opus 5.6 与 Sonnet 5.6 成本智力对比图 2" loading="lazy" /></p>
+<h4>2. 算一笔硅谷 AI 魔幻估值账：每颗 GitHub Star 值 1,000 美元、人均 400 万美元</h4>
+<blockquote><p>📅 <code>2026-12-21</code> · ❤️ 1,142 · 🔁 32 · 👀 6.7 万 · <a href="https://x.com/swyx/status/2135089834607911418" target="_blank" rel="noopener">查看原推 ↗</a></p><p><strong>中文解读</strong>：贴出最新一笔重磅融资/并购截图，一针见血换算出令人咋舌的单位估值指标——折合每颗开源 Star 超过 1,000 美元、平均每位工程师身价约 400 万美元，瞬间戳中 2026 年末资本市场的狂热温度。</p><p><em>原文摘录</em>：<code>&quot;this is over $1000 per github star and ~$4m per engineer&quot;</code></p></blockquote>
+<p><img src="/info-oracle/assets/noon/2026-12-22/tw-2-1.jpg" alt="@swyx 分享的硅谷 AI 公司估值换算截图" loading="lazy" /></p>
+<h4>3. 永远不过时的《硅谷》美剧神预言片段（10.5 万浏览）</h4>
+<blockquote><p>📅 <code>2026-12-20</code> · ❤️ 1,168 · 🔁 52 · 👀 10.6 万 · <a href="https://x.com/swyx/status/2134563051043205382" target="_blank" rel="noopener">查看原推 ↗</a></p><p><strong>中文解读</strong>：每当 AI 圈爆出离谱的新闻（无论是护栏闹剧还是 Agent 偏航），他总能精准翻出十年前 HBO 神剧《硅谷（Silicon Valley）》里的神对应片段，笑翻十万开发者。</p><p><em>原文摘录</em>：<code>&quot;as always there is a relevant @SiliconHBO clip&quot;</code></p></blockquote>
+<p><img src="/info-oracle/assets/noon/2026-12-22/tw-3-1.jpg" alt="@swyx 分享的《硅谷》美剧经典吐槽片段预览图" loading="lazy" /></p>
+<h4>4. 73 万浏览爆款帖：谷歌创始人 Sergey Brin 在 DeepMind 开启极致“创始人模式”</h4>
+<blockquote><p>📅 <code>2026-12-17</code> · ❤️ 2,544 · 🔁 74 · 👀 73.5 万 · <a href="https://x.com/swyx/status/2133601461502419140" target="_blank" rel="noopener">查看原推 ↗</a></p><p><strong>中文解读</strong>：晒出两张引发全网热议的截图，围观回归一线研发的 Google 联合创始人 Sergey Brin 在 Google DeepMind 亲自下场狂推节奏的硬核“Founder Mode”日常，成为上周 AI 圈传播度最高的花絮之一。</p><p><em>原文摘录</em>：<code>&quot;holy shit, sergey went insane founder mode on GDM&quot;</code></p></blockquote>
+<p><img src="/info-oracle/assets/noon/2026-12-22/tw-4-1.jpg" alt="@swyx 分享的 Sergey Brin 在 Google DeepMind 开启创始人模式截图 1" loading="lazy" /></p>
+<p><img src="/info-oracle/assets/noon/2026-12-22/tw-4-2.jpg" alt="@swyx 分享的 Sergey Brin 在 Google DeepMind 开启创始人模式截图 2" loading="lazy" /></p>
+<h4>5. 为什么说“软件已被解决 / 品味是唯一瓶颈”太不严肃？呼唤真正的「AI 系统工程」</h4>
+<blockquote><p>📅 <code>2026-12-06</code> · ❤️ 330 · 🔁 21 · 👀 3.1 万 · <a href="https://x.com/swyx/status/2129719320594812968" target="_blank" rel="noopener">查看原推 ↗</a></p><p><strong>中文解读</strong>：他在 AI Engineer 悉尼峰会上的重磅主题演讲精华——点名批评圈内流行的浮夸口号（“试试我这个神级 Skill 改变一切”、“代码已死”），主张 AI 工程必须像当年 ML 工程一样建立起严谨的<strong>系统工程方法论（AI Systems Engineering）</strong>。</p><p><em>原文摘录</em>：<code>&quot;Software is solved / Taste is the bottleneck / Try my skill, it changes everything — Cool... but fundamentally unserious! AI Engineering needs a systems approach, the way ML Engineering has built up a lot of real credibility over time.&quot;</code></p></blockquote>
+<p><img src="/info-oracle/assets/noon/2026-12-22/tw-5-1.jpg" alt="@swyx《The Case for AI Systems Engineering》主题演讲配图" loading="lazy" /></p>
+<hr />
+<h2>04｜手术刀提示词 · 零水话信号压缩协议（Zero-Slop Signal Compression）</h2>
+<ul><li><strong>分类标签</strong>：<code>文档提纯</code> / <code>去 AI 味</code> / <code>高密度写作</code></li><li><strong>最佳适用场景</strong>：写完 PRD、周报、架构提案、商业分析或外发邮件后，专门用来把 AI 或职场写作里常见的空洞套话、虚浮修饰词彻底榨干，一眼暴露哪些段落其实“言之无物”。</li></ul>
+<pre><code class="language-text">Run a Zero-Slop Signal Compression pass on this draft:
+1. Delete every filler transition, generic corporate/AI platitude, and hedged adjective.
+2. Rewrite so that EVERY surviving sentence must carry at least one of three payloads: (a) a concrete number/fact, (b) a falsifiable causal mechanism, or (c) an explicit trade-off/decision.
+3. At the end, list any claims you had to cut because they sounded smart but contained zero verifiable payload.</code></pre>
+<blockquote><p>⚡ <strong>为什么有效</strong><br />如果你只对大模型说“帮我写得更简洁一点”，AI 只会把 800 字的空话压缩成 300 字的空话（依然充斥“全面赋能、无缝协同、显著提升体验”）。<br />这句提示词给每个存活下来的句子定下了<strong>三条冷酷的准入门槛（具体数字/事实、可证伪因果机制、明确取舍）</strong>，并要求最后单列“听起来很高级但其实零信息量、被我砍掉的句子”——它不仅能瞬间去掉 AI 味，还能帮你照出自己思考里原本含糊蒙混过关的地方。</p></blockquote>
+    </article>
+    <nav class="pager">
+      <a class="btn" href="/info-oracle/noon/2026-12-21/">← 上一期白报（2026-12-21）</a>
+      <a class="btn" href="/info-oracle/months/2026-12/">🗂 2026-12 月度索引</a>
+      <a class="btn" href="/info-oracle/noon/">查看全部白报 →</a>
+    </nav>
+    
+  </main>
+  <footer class="footer">
+    ✦ 信息先知 · 双刊日报 ｜ ☀ 每日白报（午报 11:30）× ☾ 晚间日报（20:00）北京时间自动更新 ｜
+    <a href="/info-oracle/noon/feed.xml">白报 RSS</a> ·
+    <a href="https://github.com/xiaobaiworld/info-oracle" target="_blank" rel="noopener">查看 Markdown 源文件</a>
+  </footer>
+  <script>
+(function() {
+  const key = 'info-oracle-theme';
+  const root = document.documentElement;
+  const saved = localStorage.getItem(key);
+  const pageDefault = root.getAttribute('data-default-theme');
+  const preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initial = saved || pageDefault || (preferDark ? 'dark' : 'light');
+  root.setAttribute('data-theme', initial);
+
+  function updateBtn() {
+    const btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = isDark ? '☀ 亮色' : '☾ 暗色';
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    updateBtn();
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.addEventListener('click', function() {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem(key, next);
+        updateBtn();
+      });
+    }
+
+    document.querySelectorAll('.article pre').forEach(function(pre) {
+      const wrap = document.createElement('div');
+      wrap.className = 'code-wrap';
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+      const copy = document.createElement('button');
+      copy.className = 'copy-btn';
+      copy.type = 'button';
+      copy.textContent = '复制模板';
+      copy.addEventListener('click', function() {
+        const text = pre.innerText;
+        navigator.clipboard.writeText(text).then(function() {
+          copy.textContent = '已复制 ✓';
+          setTimeout(function() { copy.textContent = '复制模板'; }, 1800);
+        });
+      });
+      wrap.appendChild(copy);
+    });
+
+    document.querySelectorAll('.article table').forEach(function(tbl) {
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
+  });
+})();
+</script>
+</body>
+</html>
