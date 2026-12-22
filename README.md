@@ -16,9 +16,9 @@
 
 ## ☾ 最新一期 · 晚间日报（20:00）
 
-- **日期**：**2026-12-21**（第 14 期）
-- **本期看点**：二战商船扎堆反而更难被击沉 · 英国换天然气入户改4000万台炉灶 · 1958弗雷斯诺空投6万张真信用卡造出Visa · 《镇浪池的铜盖》 · 三体轨道物理学家Milovan Šuvakov用流体力学算咖啡杯盖朝向 · 防退化AI评测集编译器
-- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-21/) ｜ [Markdown 原文](issues/2026-12-21.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
+- **日期**：**2026-12-22**（第 15 期）
+- **本期看点**：灯塔把几吨玻璃浮在水银上让亮度翻倍 · 喷气发动机故意铺一层等着被刮掉的材料 · 1968经济学家发明登机口竞价退票终结强赶乘客 · 《孤本寺的页数咒》 · Mark零采样零AI纯物理模拟整支巴赫弦乐团 · 论文冷血落刀器
+- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-22/) ｜ [Markdown 原文](issues/2026-12-22.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
 
 ---
 
@@ -26,7 +26,7 @@
 
 | 月份 | 每日白报（午报） | 晚间日报 | 网页版月度索引 | Markdown 月度索引文件 |
 | :--- | :---: | :---: | :--- | :--- |
-| **2026 年 12 月（2026-12）** | 12 期 | 13 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
+| **2026 年 12 月（2026-12）** | 12 期 | 14 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
 
 ---
 
