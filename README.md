@@ -16,9 +16,9 @@
 
 ## ☾ 最新一期 · 晚间日报（20:00）
 
-- **日期**：**2026-12-24**（第 17 期）
-- **本期看点**：英国用700年劈木棍防伪最后烧毁国会 · 白炽灯放弃真空充气反而更省电 · 1878美国肉类大王绕道加拿大造冷藏车逼出副产品革命 · 《御史三针》 · Mack Grenfell用906张老照片3D拼回5.3公里柏林墙 · EXPLAIN ANALYZE慢查询手术刀
-- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-24/) ｜ [Markdown 原文](issues/2026-12-24.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
+- **日期**：**2026-12-25**（第 18 期）
+- **本期看点**：录音机靠人耳听不见的超声波消除失真 · 石英表靠35°15'斜切让温漂相互抵消 · 1923魏玛德国空国库靠拿不走的土地抵押刹住4.2万亿倍通胀 · 《无目匠的七片铜》 · Adam Miribyan用纯字体给英文标读音还造出0.8ms AI沙箱 · 机械门禁复盘编译器
+- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-25/) ｜ [Markdown 原文](issues/2026-12-25.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
 
 ---
 
@@ -26,7 +26,7 @@
 
 | 月份 | 每日白报（午报） | 晚间日报 | 网页版月度索引 | Markdown 月度索引文件 |
 | :--- | :---: | :---: | :--- | :--- |
-| **2026 年 12 月（2026-12）** | 13 期 | 16 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
+| **2026 年 12 月（2026-12）** | 13 期 | 17 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
 
 ---
 
