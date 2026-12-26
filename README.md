@@ -16,9 +16,9 @@
 
 ## ☾ 最新一期 · 晚间日报（20:00）
 
-- **日期**：**2026-12-25**（第 18 期）
-- **本期看点**：录音机靠人耳听不见的超声波消除失真 · 石英表靠35°15'斜切让温漂相互抵消 · 1923魏玛德国空国库靠拿不走的土地抵押刹住4.2万亿倍通胀 · 《无目匠的七片铜》 · Adam Miribyan用纯字体给英文标读音还造出0.8ms AI沙箱 · 机械门禁复盘编译器
-- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-25/) ｜ [Markdown 原文](issues/2026-12-25.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
+- **日期**：**2026-12-26**（第 19 期）
+- **本期看点**：1953彩色电视把颜色藏进黑白频谱梳齿缝隙 · 超音速战机靠削出蜂腰跨越音障 · 1958国际航空三明治大战暴露价格管制漏洞 · 《逢三折足的石阶》 · 马耳他硬件怪才Carl Bugeja连碎两屏造出97微安墨水屏圣诞球 · 长对话无损接力包编译器
+- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-26/) ｜ [Markdown 原文](issues/2026-12-26.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
 
 ---
 
@@ -26,7 +26,7 @@
 
 | 月份 | 每日白报（午报） | 晚间日报 | 网页版月度索引 | Markdown 月度索引文件 |
 | :--- | :---: | :---: | :--- | :--- |
-| **2026 年 12 月（2026-12）** | 13 期 | 17 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
+| **2026 年 12 月（2026-12）** | 13 期 | 18 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
 
 ---
 
