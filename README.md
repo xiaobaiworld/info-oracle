@@ -16,9 +16,9 @@
 
 ## ☾ 最新一期 · 晚间日报（20:00）
 
-- **日期**：**2026-12-26**（第 19 期）
-- **本期看点**：1953彩色电视把颜色藏进黑白频谱梳齿缝隙 · 超音速战机靠削出蜂腰跨越音障 · 1958国际航空三明治大战暴露价格管制漏洞 · 《逢三折足的石阶》 · 马耳他硬件怪才Carl Bugeja连碎两屏造出97微安墨水屏圣诞球 · 长对话无损接力包编译器
-- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-26/) ｜ [Markdown 原文](issues/2026-12-26.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
+- **日期**：**2026-12-27**（第 20 期）
+- **本期看点**：德国甜菜税法改写物种基因 × 电话侧音的故意泄漏 × 皇家海军防锈反噬；地球物理流体力学概念寓言；创意编程与古风重构奇才 Lingdong Huang；依赖故障与优雅降级提示词；高密度词 Coyote Time
+- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-27/) ｜ [Markdown 原文](issues/2026-12-27.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
 
 ---
 
@@ -26,7 +26,7 @@
 
 | 月份 | 每日白报（午报） | 晚间日报 | 网页版月度索引 | Markdown 月度索引文件 |
 | :--- | :---: | :---: | :--- | :--- |
-| **2026 年 12 月（2026-12）** | 13 期 | 18 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
+| **2026 年 12 月（2026-12）** | 13 期 | 19 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
 
 ---
 
