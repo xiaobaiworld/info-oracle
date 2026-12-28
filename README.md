@@ -16,9 +16,9 @@
 
 ## ☾ 最新一期 · 晚间日报（20:00）
 
-- **日期**：**2026-12-27**（第 20 期）
-- **本期看点**：德国甜菜税法改写物种基因 × 电话侧音的故意泄漏 × 皇家海军防锈反噬；地球物理流体力学概念寓言；创意编程与古风重构奇才 Lingdong Huang；依赖故障与优雅降级提示词；高密度词 Coyote Time
-- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-27/) ｜ [Markdown 原文](issues/2026-12-27.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
+- **日期**：**2026-12-28**（第 21 期）
+- **本期看点**：二战自由轮故意切开船体止裂 × 电话线加感线圈反成宽带路障 × 日内瓦三十少女掏空法国国库；历史语言学概念寓言《空印之敕》；在母亲地下室自托管并手推黑斯科尔斯与 CPU 缓存的工程师 David Álvarez Rosa；宽事件可观测性埋点提示词；高密度词 Information Scent
+- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-28/) ｜ [Markdown 原文](issues/2026-12-28.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
 
 ---
 
@@ -26,7 +26,7 @@
 
 | 月份 | 每日白报（午报） | 晚间日报 | 网页版月度索引 | Markdown 月度索引文件 |
 | :--- | :---: | :---: | :--- | :--- |
-| **2026 年 12 月（2026-12）** | 13 期 | 19 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
+| **2026 年 12 月（2026-12）** | 13 期 | 20 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
 
 ---
 
