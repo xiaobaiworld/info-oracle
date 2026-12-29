@@ -16,9 +16,9 @@
 
 ## ☾ 最新一期 · 晚间日报（20:00）
 
-- **日期**：**2026-12-28**（第 21 期）
-- **本期看点**：二战自由轮故意切开船体止裂 × 电话线加感线圈反成宽带路障 × 日内瓦三十少女掏空法国国库；历史语言学概念寓言《空印之敕》；在母亲地下室自托管并手推黑斯科尔斯与 CPU 缓存的工程师 David Álvarez Rosa；宽事件可观测性埋点提示词；高密度词 Information Scent
-- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-28/) ｜ [Markdown 原文](issues/2026-12-28.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
+- **日期**：**2026-12-29**（第 22 期）
+- **本期看点**：格林尼治造假星星校准人差 × 托马斯碱性炼钢把磷废渣卖两次 × 1941 电台封杀曲库捧红摇滚乐；微分几何概念寓言《量地虫的秘诏》；二十年 C++ 开源老兵兼计算史侦探 Nemanja Trifunovic；绞杀者无花果零大爆炸重构蓝图提示词；高密度词 Hysteresis
+- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-29/) ｜ [Markdown 原文](issues/2026-12-29.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
 
 ---
 
@@ -26,7 +26,7 @@
 
 | 月份 | 每日白报（午报） | 晚间日报 | 网页版月度索引 | Markdown 月度索引文件 |
 | :--- | :---: | :---: | :--- | :--- |
-| **2026 年 12 月（2026-12）** | 13 期 | 20 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
+| **2026 年 12 月（2026-12）** | 13 期 | 21 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
 
 ---
 
