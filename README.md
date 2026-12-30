@@ -16,9 +16,9 @@
 
 ## ☾ 最新一期 · 晚间日报（20:00）
 
-- **日期**：**2026-12-29**（第 22 期）
-- **本期看点**：格林尼治造假星星校准人差 × 托马斯碱性炼钢把磷废渣卖两次 × 1941 电台封杀曲库捧红摇滚乐；微分几何概念寓言《量地虫的秘诏》；二十年 C++ 开源老兵兼计算史侦探 Nemanja Trifunovic；绞杀者无花果零大爆炸重构蓝图提示词；高密度词 Hysteresis
-- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-29/) ｜ [Markdown 原文](issues/2026-12-29.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
+- **日期**：**2026-12-30**（第 23 期）
+- **本期看点**：彩色电影为何半世纪靠白银录声音 × 阿波罗登月代码用电线缝进磁环 × 密苏里溶洞14亿磅政府奶酪逼出芝心披萨；断裂力学概念寓言《发丝与巨梁》；把整个 Rust 编译器译成 C 并复活 ARM 硬件 JVM 的波兰奇才 FractalFir；可自救诊断文案提示词；高密度词 Optimistic UI
+- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-30/) ｜ [Markdown 原文](issues/2026-12-30.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
 
 ---
 
@@ -26,7 +26,7 @@
 
 | 月份 | 每日白报（午报） | 晚间日报 | 网页版月度索引 | Markdown 月度索引文件 |
 | :--- | :---: | :---: | :--- | :--- |
-| **2026 年 12 月（2026-12）** | 14 期 | 21 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
+| **2026 年 12 月（2026-12）** | 14 期 | 22 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
 
 ---
 

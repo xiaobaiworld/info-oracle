@@ -5,7 +5,14 @@
     <link>https://xiaobaiworld.github.io/info-oracle/</link>
     <description>每日 11:30 发布每日白报（午报），每日 20:00 发布晚间日报：科技/AI 快讯、跨学科冷门新知、推特活跃博主、研究生级概念寓言与高杠杆提示词</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 30 Dec 2026 03:34:15 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 12:13:21 +0000</lastBuildDate>
+    <item>
+      <title>☾ 信息先知 · 2026-12-30 晚间日报</title>
+      <link>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-30/</link>
+      <guid>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-30/</guid>
+      <pubDate>Wed, 30 Dec 2026 12:00:00 +0000</pubDate>
+      <description>彩色电影为何半世纪靠白银录声音 × 阿波罗登月代码用电线缝进磁环 × 密苏里溶洞14亿磅政府奶酪逼出芝心披萨；断裂力学概念寓言《发丝与巨梁》；把整个 Rust 编译器译成 C 并复活 ARM 硬件 JVM 的波兰奇才 FractalFir；可自救诊断文案提示词；高密度词 Optimistic UI</description>
+    </item>
     <item>
       <title>☀ 信息先知 · 2026-12-30 每日白报（午报）</title>
       <link>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-30/</link>
@@ -208,13 +215,6 @@
       <guid>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-11/</guid>
       <pubDate>Fri, 11 Dec 2026 03:30:00 +0000</pubDate>
       <description>背压 Backpressure · @culturaltutor 人文艺术长串 · 偶然复杂度与承重假设</description>
-    </item>
-    <item>
-      <title>☾ 信息先知 · 2026-12-10 晚间日报</title>
-      <link>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-10/</link>
-      <guid>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-10/</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
-      <description>1907纽约清算所贷款凭证 · 洲际电网下垂控制与转子惯性 · Irrational Analysis · 代码库因果切片考古</description>
     </item>
   </channel>
 </rss>
