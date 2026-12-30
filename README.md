@@ -8,9 +8,9 @@
 
 ## ☀ 最新一期 · 每日白报（午报 11:30）
 
-- **日期**：**2026-12-23**（第 13 期）
-- **本期看点**：Claude 5.6护栏误杀数论与家谱研究 · OpenAI推企业内测模型GPT-Ada · AI引爆全球内存荒RAMageddon · 伯克森悖论 · @levelsio · 二阶效应与眼镜蛇激励审计
-- **直达链接**：[在线阅读白报全文](https://xiaobaiworld.github.io/info-oracle/noon/2026-12-23/) ｜ [Markdown 原文](noon/2026-12-23.md) ｜ [全部白报](https://xiaobaiworld.github.io/info-oracle/noon/)
+- **日期**：**2026-12-30**（第 14 期）
+- **本期看点**：Google测试环境遭入侵Gemini 4代码外泄 · Linux连爆26年glibc提权与ConfusedTCP · 美众院传唤五大AI CEO · Marlin-4B以2.6GB越级击败24B · 实用漂移(Practical Drift) · @simonw · 反需求锁范围手术刀 · 米纳尔1869拿破仑远征图
+- **直达链接**：[在线阅读白报全文](https://xiaobaiworld.github.io/info-oracle/noon/2026-12-30/) ｜ [Markdown 原文](noon/2026-12-30.md) ｜ [全部白报](https://xiaobaiworld.github.io/info-oracle/noon/)
 
 ---
 
@@ -26,7 +26,7 @@
 
 | 月份 | 每日白报（午报） | 晚间日报 | 网页版月度索引 | Markdown 月度索引文件 |
 | :--- | :---: | :---: | :--- | :--- |
-| **2026 年 12 月（2026-12）** | 13 期 | 21 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
+| **2026 年 12 月（2026-12）** | 14 期 | 21 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
 
 ---
 

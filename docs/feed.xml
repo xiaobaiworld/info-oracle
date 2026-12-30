@@ -5,7 +5,14 @@
     <link>https://xiaobaiworld.github.io/info-oracle/</link>
     <description>每日 11:30 发布每日白报（午报），每日 20:00 发布晚间日报：科技/AI 快讯、跨学科冷门新知、推特活跃博主、研究生级概念寓言与高杠杆提示词</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 29 Dec 2026 12:11:51 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 03:34:15 +0000</lastBuildDate>
+    <item>
+      <title>☀ 信息先知 · 2026-12-30 每日白报（午报）</title>
+      <link>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-30/</link>
+      <guid>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-30/</guid>
+      <pubDate>Wed, 30 Dec 2026 03:30:00 +0000</pubDate>
+      <description>Google测试环境遭入侵Gemini 4代码外泄 · Linux连爆26年glibc提权与ConfusedTCP · 美众院传唤五大AI CEO · Marlin-4B以2.6GB越级击败24B · 实用漂移(Practical Drift) · @simonw · 反需求锁范围手术刀 · 米纳尔1869拿破仑远征图</description>
+    </item>
     <item>
       <title>☾ 信息先知 · 2026-12-29 晚间日报</title>
       <link>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-29/</link>
@@ -208,13 +215,6 @@
       <guid>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-10/</guid>
       <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
       <description>1907纽约清算所贷款凭证 · 洲际电网下垂控制与转子惯性 · Irrational Analysis · 代码库因果切片考古</description>
-    </item>
-    <item>
-      <title>☀ 信息先知 · 2026-12-10 每日白报（午报）</title>
-      <link>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-10/</link>
-      <guid>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-10/</guid>
-      <pubDate>Thu, 10 Dec 2026 03:30:00 +0000</pubDate>
-      <description>纸上城镇与陷阱街道 · @steipete（OpenClaw 创始人） · 基于属性的测试与不变量</description>
     </item>
   </channel>
 </rss>
