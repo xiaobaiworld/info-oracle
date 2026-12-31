@@ -16,9 +16,9 @@
 
 ## ☾ 最新一期 · 晚间日报（20:00）
 
-- **日期**：**2026-12-30**（第 23 期）
-- **本期看点**：彩色电影为何半世纪靠白银录声音 × 阿波罗登月代码用电线缝进磁环 × 密苏里溶洞14亿磅政府奶酪逼出芝心披萨；断裂力学概念寓言《发丝与巨梁》；把整个 Rust 编译器译成 C 并复活 ARM 硬件 JVM 的波兰奇才 FractalFir；可自救诊断文案提示词；高密度词 Optimistic UI
-- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-30/) ｜ [Markdown 原文](issues/2026-12-30.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
+- **日期**：**2026-12-31**（第 24 期）
+- **本期看点**：旅行者2号拍海王星须抵消磁带机角动量 × 量子冰箱靠氦-3混合持续制冷 × 荷兰梨形弗鲁特船三重降本称霸海洋；波动光学概念寓言《隔空渗出的灯火》；在 PS2 游戏机上原生跑起 Windows NT 4.0 与 DOOM 的巴西极客 Ricardo Gomes；跨年防爆时间与时区地雷审计提示词；高密度词 Perceived Latency
+- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-31/) ｜ [Markdown 原文](issues/2026-12-31.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
 
 ---
 
@@ -26,7 +26,7 @@
 
 | 月份 | 每日白报（午报） | 晚间日报 | 网页版月度索引 | Markdown 月度索引文件 |
 | :--- | :---: | :---: | :--- | :--- |
-| **2026 年 12 月（2026-12）** | 15 期 | 22 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
+| **2026 年 12 月（2026-12）** | 15 期 | 23 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
 
 ---
 
