@@ -5,7 +5,14 @@
     <link>https://xiaobaiworld.github.io/info-oracle/</link>
     <description>每日 11:30 发布每日白报（午报），每日 20:00 发布晚间日报：科技/AI 快讯、跨学科冷门新知、推特活跃博主、研究生级概念寓言与高杠杆提示词</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 30 Dec 2026 12:13:21 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 03:33:35 +0000</lastBuildDate>
+    <item>
+      <title>☀ 信息先知 · 2026-12-31 每日白报（午报）</title>
+      <link>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-31/</link>
+      <guid>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-31/</guid>
+      <pubDate>Thu, 31 Dec 2026 03:30:00 +0000</pubDate>
+      <description>Ladybird 独立浏览器上线 Windows Alpha · NIST/NSA 加速淘汰 P-256 与 Ed25519 · 白宫 AI 安全协议 12 月 31 日迎首批合规大限 · 互动图解 LLM 原理与 Agent 致幻插件刷屏 HN · 基线漂移综合征 · @poteto(土豆姐) · 技术债复利计息审计器 · 荷尔拜因 1533《大使们》歪像骷髅</description>
+    </item>
     <item>
       <title>☾ 信息先知 · 2026-12-30 晚间日报</title>
       <link>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-30/</link>
@@ -208,13 +215,6 @@
       <guid>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-11/</guid>
       <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
       <description>海底光缆借海水作电线 · 1833波士顿冰王压舱物套利 · Niklas Roy · 减法优先代码评审</description>
-    </item>
-    <item>
-      <title>☀ 信息先知 · 2026-12-11 每日白报（午报）</title>
-      <link>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-11/</link>
-      <guid>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-11/</guid>
-      <pubDate>Fri, 11 Dec 2026 03:30:00 +0000</pubDate>
-      <description>背压 Backpressure · @culturaltutor 人文艺术长串 · 偶然复杂度与承重假设</description>
     </item>
   </channel>
 </rss>
