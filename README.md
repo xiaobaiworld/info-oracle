@@ -8,9 +8,9 @@
 
 ## ☀ 最新一期 · 每日白报（午报 11:30）
 
-- **日期**：**2026-12-31**（第 15 期）
-- **本期看点**：Ladybird 独立浏览器上线 Windows Alpha · NIST/NSA 加速淘汰 P-256 与 Ed25519 · 白宫 AI 安全协议 12 月 31 日迎首批合规大限 · 互动图解 LLM 原理与 Agent 致幻插件刷屏 HN · 基线漂移综合征 · @poteto(土豆姐) · 技术债复利计息审计器 · 荷尔拜因 1533《大使们》歪像骷髅
-- **直达链接**：[在线阅读白报全文](https://xiaobaiworld.github.io/info-oracle/noon/2026-12-31/) ｜ [Markdown 原文](noon/2026-12-31.md) ｜ [全部白报](https://xiaobaiworld.github.io/info-oracle/noon/)
+- **日期**：**2027-01-01**（第 16 期）
+- **本期看点**：Grok 5(1.8T循环Transformer)与4人开源2.66T模型River-1-Base压哨登场 · ChatGPT与Claude桌面端连爆隐私外传风波 · 2027元旦AI透明法案与公版日生效 · 谢林隔离模型(Schelling) · @antirez(Redis之父) · 出站隐私与开关失效审计器 · MIT阿德尔森棋盘阴影错觉
+- **直达链接**：[在线阅读白报全文](https://xiaobaiworld.github.io/info-oracle/noon/2027-01-01/) ｜ [Markdown 原文](noon/2027-01-01.md) ｜ [全部白报](https://xiaobaiworld.github.io/info-oracle/noon/)
 
 ---
 
@@ -26,6 +26,7 @@
 
 | 月份 | 每日白报（午报） | 晚间日报 | 网页版月度索引 | Markdown 月度索引文件 |
 | :--- | :---: | :---: | :--- | :--- |
+| **2027 年 1 月（2027-01）** | 1 期 | 0 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2027-01/) | [months/2027-01.md](months/2027-01.md) |
 | **2026 年 12 月（2026-12）** | 15 期 | 23 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
 
 ---

@@ -5,7 +5,14 @@
     <link>https://xiaobaiworld.github.io/info-oracle/</link>
     <description>每日 11:30 发布每日白报（午报），每日 20:00 发布晚间日报：科技/AI 快讯、跨学科冷门新知、推特活跃博主、研究生级概念寓言与高杠杆提示词</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 31 Dec 2026 12:06:54 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 03:33:55 +0000</lastBuildDate>
+    <item>
+      <title>☀ 信息先知 · 2027-01-01 每日白报（午报）</title>
+      <link>https://xiaobaiworld.github.io/info-oracle/noon/2027-01-01/</link>
+      <guid>https://xiaobaiworld.github.io/info-oracle/noon/2027-01-01/</guid>
+      <pubDate>Fri, 01 Jan 2027 03:30:00 +0000</pubDate>
+      <description>Grok 5(1.8T循环Transformer)与4人开源2.66T模型River-1-Base压哨登场 · ChatGPT与Claude桌面端连爆隐私外传风波 · 2027元旦AI透明法案与公版日生效 · 谢林隔离模型(Schelling) · @antirez(Redis之父) · 出站隐私与开关失效审计器 · MIT阿德尔森棋盘阴影错觉</description>
+    </item>
     <item>
       <title>☾ 信息先知 · 2026-12-31 晚间日报</title>
       <link>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-31/</link>
@@ -208,13 +215,6 @@
       <guid>https://xiaobaiworld.github.io/info-oracle/issues/2026-12-12/</guid>
       <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
       <description>硅片吸杂Gettering · 转基因种子预混5%普通种 · 《千瓷城的扶胎匠》 · Simon Edwardsson · 变异猎杀测试生成器</description>
-    </item>
-    <item>
-      <title>☀ 信息先知 · 2026-12-12 每日白报（午报）</title>
-      <link>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-12/</link>
-      <guid>https://xiaobaiworld.github.io/info-oracle/noon/2026-12-12/</guid>
-      <pubDate>Sat, 12 Dec 2026 03:30:00 +0000</pubDate>
-      <description>柏林-凯颜色词演进规律 · @Noahpinion 宏观与产业政策 · 界面全状态栈体检</description>
     </item>
   </channel>
 </rss>
