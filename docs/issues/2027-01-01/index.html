@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027-01-01 晚间日报 · 信息先知</title>
+  <link rel="alternate" type="application/rss+xml" title="信息先知 · 双刊总订阅" href="/info-oracle/feed.xml" />
+  <link rel="alternate" type="application/rss+xml" title="信息先知 · 每日白报（午报）" href="/info-oracle/noon/feed.xml" />
+  <style>
+:root {
+  --bg: #FAF8F4;
+  --surface: #FFFFFF;
+  --surface-soft: #F3EFE7;
+  --border: #E7E1D6;
+  --text: #1C1917;
+  --text-muted: #57534E;
+  --text-faint: #78716C;
+  --accent: #B45309;
+  --accent-soft: rgba(180, 83, 9, 0.09);
+  --accent-border: rgba(180, 83, 9, 0.35);
+  --noon-accent: #0F766E;
+  --noon-soft: rgba(15, 118, 110, 0.09);
+  --noon-border: rgba(15, 118, 110, 0.35);
+  --code-bg: #1E1B18;
+  --code-fg: #F5F2EB;
+  --shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px rgba(28, 25, 23, 0.05);
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #131110;
+  --surface: #1C1917;
+  --surface-soft: #24201D;
+  --border: #312C27;
+  --text: #ECE8E1;
+  --text-muted: #B6AFA6;
+  --text-faint: #8C857B;
+  --accent: #F59E0B;
+  --accent-soft: rgba(245, 158, 11, 0.12);
+  --accent-border: rgba(245, 158, 11, 0.4);
+  --noon-accent: #2DD4BF;
+  --noon-soft: rgba(45, 212, 191, 0.12);
+  --noon-border: rgba(45, 212, 191, 0.38);
+  --code-bg: #0D0C0B;
+  --code-fg: #F3EFE7;
+  --shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+.edition-noon {
+  --accent: var(--noon-accent);
+  --accent-soft: var(--noon-soft);
+  --accent-border: var(--noon-border);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.82;
+  font-size: 16.5px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration: underline; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0.78rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.brand:hover { text-decoration: none; color: var(--accent); }
+.brand-mark { color: var(--accent); }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+}
+.nav a {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.nav a:hover, .nav a.active {
+  color: var(--accent);
+  text-decoration: none;
+}
+.nav a.nav-noon {
+  color: var(--noon-accent);
+  font-weight: 600;
+}
+
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.theme-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.container {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 2.2rem 1.25rem 4rem;
+  flex: 1;
+}
+
+.container.wide { max-width: 980px; }
+
+.hero {
+  padding: 1.6rem 0 2rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.2rem;
+}
+
+.hero-eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4vw, 2.55rem);
+  line-height: 1.28;
+  margin: 0 0 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.hero p {
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 720px;
+  font-size: 1rem;
+}
+
+/* Classic Newspaper Masthead for Noon Whitepaper */
+.paper-masthead {
+  border-top: 3px double var(--text);
+  border-bottom: 2px solid var(--text);
+  padding: 1.35rem 0 1.25rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.paper-dateline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.9rem;
+}
+
+.paper-masthead h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.4vw, 2.85rem);
+  letter-spacing: 0.08em;
+  margin: 0 0 0.55rem;
+  line-height: 1.2;
+}
+
+.paper-deck {
+  margin: 0 auto;
+  max-width: 680px;
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2.4rem 0 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.45rem;
+}
+
+.section-head h2 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.section-head .sub {
+  font-size: 0.86rem;
+  color: var(--text-faint);
+}
+
+.featured-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  padding: 1.6rem 1.75rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.75rem;
+}
+
+.featured-card.noon-card {
+  border-left-color: var(--noon-accent);
+}
+.featured-card.noon-card .badge {
+  background: var(--noon-soft);
+  color: var(--noon-accent);
+  border-color: var(--noon-border);
+}
+.featured-card.noon-card .mini-label {
+  color: var(--noon-accent);
+}
+.featured-card.noon-card .btn.primary {
+  background: var(--noon-accent);
+  border-color: var(--noon-accent);
+}
+.featured-card.noon-card .featured-title a:hover,
+.featured-card.noon-card a:hover {
+  color: var(--noon-accent);
+}
+
+.featured-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  color: var(--text-faint);
+  margin-bottom: 0.6rem;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.15rem 0.58rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+.badge.noon {
+  background: var(--noon-soft);
+  color: var(--noon-accent);
+  border-color: var(--noon-border);
+}
+
+.pill {
+  display: inline-block;
+  font-size: 0.82rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  margin: 0.2rem 0.3rem 0.2rem 0;
+}
+
+.featured-title {
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  margin: 0.2rem 0 0.75rem;
+  line-height: 1.38;
+}
+
+.featured-title a { color: var(--text); }
+.featured-title a:hover { color: var(--accent); text-decoration: none; }
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0 1.2rem;
+}
+
+.mini-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.78rem 0.95rem;
+  font-size: 0.9rem;
+}
+
+.mini-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.cta-row {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.48rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+.btn.primary:hover { opacity: 0.92; color: #FFFFFF; }
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.month-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+  color: var(--text);
+}
+.month-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+.month-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.month-card-meta {
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+
+.month-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 1rem 0 1.6rem;
+}
+.month-tab {
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.month-tab:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.month-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.issue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.issue-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.15rem 1.35rem;
+  transition: border-color 0.14s ease;
+}
+.issue-row:hover { border-color: var(--accent-border); }
+.issue-row.noon-row:hover { border-color: var(--noon-border); }
+
+.issue-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.55rem;
+}
+
+.issue-date {
+  font-family: var(--font-serif);
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.issue-date:hover { color: var(--accent); text-decoration: none; }
+
+.issue-facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.34rem;
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+.issue-facts strong { color: var(--text); }
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1rem;
+}
+
+.account-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--noon-accent);
+  border-radius: 12px;
+  padding: 1.15rem 1.3rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.account-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.account-name {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.account-handle {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--noon-accent);
+}
+
+.account-tag {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0;
+  flex: 1;
+}
+
+.account-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+}
+
+/* Article Typography */
+.breadcrumb {
+  font-size: 0.86rem;
+  color: var(--text-faint);
+  margin-bottom: 1.2rem;
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.breadcrumb a { color: var(--text-muted); }
+.breadcrumb a:hover { color: var(--accent); }
+
+.article {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(1.4rem, 4vw, 2.8rem);
+  box-shadow: var(--shadow);
+}
+
+.edition-noon .article {
+  border-top: 4px solid var(--noon-accent);
+  border-radius: 12px;
+}
+
+.article h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3.6vw, 2.15rem);
+  line-height: 1.32;
+  margin: 0 0 1rem;
+  letter-spacing: 0.02em;
+}
+
+.article h2 {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  line-height: 1.38;
+  margin: 2.2rem 0 1rem;
+  padding-bottom: 0.42rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.article h3 {
+  font-family: var(--font-serif);
+  font-size: 1.14rem;
+  line-height: 1.45;
+  margin: 1.6rem 0 0.7rem;
+  color: var(--text);
+}
+
+.article h4 {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  margin: 1.5rem 0 0.6rem;
+  color: var(--accent);
+}
+
+.article p { margin: 0 0 1rem; }
+
+.article img {
+  max-width: 100%;
+  max-height: 560px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 1.15rem auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background: var(--surface-soft);
+}
+
+.article hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+.article blockquote {
+  margin: 1.2rem 0;
+  padding: 0.9rem 1.15rem;
+  background: var(--surface-soft);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  color: var(--text);
+}
+.article blockquote p:last-child { margin-bottom: 0; }
+
+.article ul, .article ol {
+  padding-left: 1.35rem;
+  margin: 0.5rem 0 1.1rem;
+}
+.article li { margin-bottom: 0.45rem; }
+
+.article code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface-soft);
+  padding: 0.12rem 0.38rem;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+
+.code-wrap {
+  position: relative;
+  margin: 1.25rem 0;
+}
+
+.article pre {
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 1.2rem 1.25rem;
+  border-radius: 12px;
+  overflow-x: auto;
+  line-height: 1.65;
+  font-size: 0.88rem;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.article pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #F5F2EB;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  padding: 0.25rem 0.62rem;
+  font-size: 0.76rem;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+.copy-btn:hover { background: var(--accent); border-color: var(--accent); }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.2rem 0;
+}
+
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.article th, .article td {
+  text-align: left;
+  padding: 0.68rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.article th {
+  background: var(--surface-soft);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.8rem;
+  flex-wrap: wrap;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 1.6rem 1.25rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15.5px; }
+  .topbar-inner { padding: 0.65rem 1rem; }
+  .container { padding: 1.4rem 0.9rem 3rem; }
+  .featured-card { padding: 1.2rem; }
+  .paper-dateline { justify-content: center; }
+}
+</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/info-oracle/"><span class="brand-mark">✦</span> 信息先知</a>
+      <nav class="nav">
+        <a href="/info-oracle/">首页</a>
+        <a href="/info-oracle/noon/" class="nav-noon">☀ 每日白报</a>
+        <a href="/info-oracle/months/2027-01/">月度索引</a>
+        <a href="/info-oracle/fables/">寓言库</a>
+        <a href="/info-oracle/twitter/">𝕏 推特雷达</a>
+        <a href="/info-oracle/prompts/">提示词库</a>
+        <a href="/info-oracle/feed.xml">RSS</a>
+        <a href="https://github.com/xiaobaiworld/info-oracle" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="theme-btn" type="button">☾ 暗色</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+    <div class="breadcrumb">
+      <a href="/info-oracle/">首页</a>
+      <span>/</span>
+      <a href="/info-oracle/months/2027-01/">2027-01 月度索引</a>
+      <span>/</span>
+      <span>2027-01-01</span>
+      <span style="margin-left:auto;"><a href="https://github.com/xiaobaiworld/info-oracle/blob/main/issues/2027-01-01.md" target="_blank" rel="noopener">Markdown 原文</a></span>
+    </div>
+    <article class="article">
+      <h1>✦ 信息先知 · 晚间日报</h1>
+<blockquote><p><strong>2027-01-01 · 第 25 期（2027 开年首期）</strong> ｜ 本期看点：<code>肖特双摆钟调慢副摆</code> · <code>氩氧脱碳法</code> · <code>三等车厢拆顶经济学</code> · <code>《斜案候玉》</code> · <code>零 CPU FPGA 俄罗斯方块</code> · <code>非法状态消灭器</code> · <code>Affordance</code></p></blockquote>
+<hr />
+<h2>01｜三模型深度未知知识</h2>
+<h3>◈ OpenAI · Codex 视角 · 为了让钟走得更准，英国人故意把它调慢了</h3>
+<p>1925 年，格林尼治天文台采用了一种极其精密的<strong>肖特双摆钟（Shortt-Synchronome）</strong>，每年误差仅有几秒。但它有个奇怪的设计：其中一只钟被故意调成<strong>每天慢 6 秒</strong>。</p>
+<p>传统机械钟存在一个根本矛盾。钟摆负责提供稳定的时间基准，却又必须与齿轮机构接触，既要控制指针前进，又要从机构获得维持摆动的能量。每一次接触产生的摩擦和冲击，都在破坏它自身的计时精度。</p>
+<p>英国工程师肖特索性把这两项工作拆开。主摆被密封在低压铜筒里，几乎完全自由摆动，每 30 秒才接受一次轻微的能量补充；副摆则承担计数和驱动机械机构的工作。</p>
+<p>最巧妙的是，副摆被故意调慢。主摆每 30 秒发出一次校时信号：如果副摆落后，电磁机构就通过弹簧帮它加速一次；如果已经略微超前，就什么也不做，等它自然落后。</p>
+<p>这样，整套系统只需要一种纠偏动作，就能实现双向的误差控制。<strong>工程师通过主动制造一种可预测的误差，消除了设计双向精密调节机构的必要。</strong>（参考：<a href="https://www.royalobservatorygreenwich.org/articles.php?article=1088" target="_blank" rel="noopener">格林尼治天文台技术档案</a> · <a href="https://www.rmg.co.uk/collections/objects/rmgc-object-79649" target="_blank" rel="noopener">英国皇家博物馆馆藏记录</a>）</p>
+<h3>◈ Anthropic · Claude Opus 视角 · 炼不锈钢的秘诀之一，是往炉里吹“什么也不干”的气体</h3>
+<p>不锈钢冶炼有个昂贵的矛盾：必须除掉铁水中多余的碳，却要保住赋予耐腐蚀性的<strong>铬</strong>。直接吹氧，碳会变成一氧化碳逸出，铬也会被氧化进入炉渣；尤其当碳含量已经很低时，继续脱碳就更容易损失铬。</p>
+<p>20 世纪 60 年代发展起来的<strong>“氩氧脱碳法（AOD）”</strong>，往钢液里同时吹入氧气和化学性质极不活泼的<strong>氩气</strong>。氩气的关键作用，是稀释反应产生的一氧化碳，降低它在气泡中的分压。根据化学平衡原理，产物分压降低会推动碳继续与氧反应，让脱碳能在较低温度、较少氧化铬的条件下进行。</p>
+<p>随着碳含量下降，操作人员还会逐步提高氩氧比例。这个工艺让钢厂得以更经济地使用价格较低的高碳铬铁原料，再把碳脱掉。</p>
+<p>反直觉之处在于：<strong>一种几乎不参与化学反应的气体，靠改变反应产物所处的环境，重塑了整个工业工艺的成本。</strong></p>
+<h3>◈ Google · Antigravity 视角 · 1849 年的铁路公司为何故意拆掉三等车厢的车顶？不是为了省钱，而是为了“吓唬有钱人”</h3>
+<p>19 世纪中叶的欧洲铁路上，三等车厢往往没有车顶、没有坐垫，甚至没有挡风玻璃，乘客一路淋雨受冻。人们自然以为铁路公司抠门省料，但法国工程师兼经济学家<strong>朱尔·杜普伊（Jules Dupuit）</strong>在 1849 年一针见血地拆穿了真相：给三等车厢装上木顶和软垫只需区区几个法郎，铁路公司完全付得起。</p>
+<p>它们故意把便宜车厢造得令人难受，<strong>“不是为了折磨穷人，而是为了吓唬有钱人”</strong>——如果三等车厢坐起来和二等一样舒服，原本愿意花大钱买高价票的富裕乘客就会集体“消费降级”。</p>
+<p>一个多世纪后，这套<strong>“受损商品经济学（Damaged Goods）”</strong>在科技业演变成了更荒诞的戏码：1990 年 IBM 推出廉价版 <strong>LaserPrinter E</strong>，<em>PC Magazine</em> 拆机后震惊发现，它和贵得多的标准版用的是<strong>一模一样的打印引擎和硬件</strong>——IBM 甚至额外花钱多加了芯片，只为在固件里强行插入“等待周期”，把打印速度从每分钟 10 页硬生生拖慢到 5 页。</p>
+<p>当同一条产线的边际成本趋近于零时，<strong>花钱给完好产品“搞破坏”制造使用摩擦，反而成了锁住高溢价客群最暴利的商业护城河。</strong></p>
+<blockquote><p>💡 <strong>三模型串联洞察</strong><br />肖特双摆钟故意把副摆调慢、AOD 炼钢炉往里吹入“什么也不干”的氩气、铁路与打印机巨头花钱给好产品拆顶减速——三个横跨精密计时、冶金化学与定价史的案例，藏着同一条系统工程铁律：<strong>高阶设计从不只盯着核心指标做加法，而是敢于刻意引入一种可控的偏差、惰性介质或人为摩擦，借此撬动整个系统的稳态边界。</strong></p></blockquote>
+<hr />
+<h2>02｜未知领域 · 概念寓言</h2>
+<h3>《斜案候玉》</h3>
+<p>京城玉玺库新来了一批贡玉，混进了极难分辨的仿品。仿玉与真玉色泽温润如一，连库中执掌三十年的老玉官，凭肉眼和指腹摩挲，百块里也总要错放一块假货进内库。</p>
+<p>皇帝下了死令：若进库的玉里<strong>每万块错放超过一块</strong>，便要摘他的顶戴。老玉官哀叹自己老眼昏花，既换不了一双神眼，又买不到更亮的琉璃灯，眼看大限将至，却在三日后向内务府讨来了一套极其浪费的规矩。</p>
+<p>他在验玉堂里筑了一道高门槛，把堂屋隔成前厅与内院。凡是过前厅初验的玉石，都不准直接入库，而必须由小厮<strong>当场点燃一根昂贵的鲸油火折</strong>，趁亮把玉推过一道只进不出的单向铜闸，送进内院。</p>
+<p>内院里没有更厉害的师傅，只摆着一张<strong>微微倾斜的冷玉长案</strong>和一只滴漏。每一块被推进来的玉，都必须静静躺在斜案上，等滴漏淌完一炷香的时间，才准打开最后一道库门。</p>
+<p>说来奇怪，真玉质地微涩，能在斜案上多黏住片刻；仿玉表面略滑，在漫长的等待里，往往还没熬到滴漏尽头，便悄悄顺着斜面滚进废料槽。小厮急得跳脚：“大人，这法子不仅烧掉成箱鲸油，连许多真玉也在斜案上熬不住滑进了废槽，咱们一天连十块都交不了差！”</p>
+<p>老玉官却捻须大笑：“别急。老夫的眼睛一点没变好，但前厅挑过一遍，内院又借着这炷香的工夫，逼着它们用同样的底细再熬一遍。<strong>烧掉鲸油，是不让它们退回前厅钻空子；白白浪费时间与真玉，是拿速度与损耗去买精准。</strong> 一次错百分之一，两次毫不相干地熬过，错漏便只剩万分之一了。”</p>
+<h4>概念揭晓：动力学校对（Kinetic Proofreading，霍普菲尔德–尼尼奥机制）</h4>
+<p>这则寓言讲述的是<strong>生物物理与非平衡态生化动力学</strong>中的里程碑机制——<strong>动力学校对（Kinetic Proofreading）</strong>，由 2024 年诺贝尔物理学奖得主约翰·霍普菲尔德（John Hopfield, 1974）与雅克·尼尼奥（Jacques Ninio, 1975）独立提出。</p>
+<p>在热力学平衡状态下，细胞里的酶单靠结合能差异 $\Delta G$ 区分正确底物与错误底物（如核糖体挑选正确 tRNA、DNA 聚合酶复制碱基、T 细胞识别抗原），错误率存在一个不可突破的物理下限 $e^{-\Delta G / k_B T} \approx 10^{-2}$。但真实生命体的翻译与复制错误率低至 $10^{-4}$ 甚至 $10^{-9}$——凭什么打破平衡态极限？</p>
+<p>答案正是<strong>主动烧掉能量（ATP/GTP 水解）打破细致平衡</strong>：细胞把底物推入一个不可逆的中间态，随后刻意设置一段延迟窗口与“丢弃支路”，让结合稍弱的错误分子在反应完成前优先脱落。原本只能检一次的物理亲和力差异因此被<strong>二次方级放大</strong>（从 $10^{-2}$ 压到 $10^{-4}$），代价则是<strong>持续耗能、反应变慢，且连不少正确的分子也会在等待中被误弃</strong>——这揭示了所有高精度生物与信息系统底层逃不开的“速度–精度–能耗”三角权衡。</p>
+<table><thead><tr><th>寓言里的核心隐喻</th><th>对应的专业概念 / 物理机制</th></tr></thead><tbody><tr><td>老玉官肉眼百错其一</td><td>热力学平衡态下的结合能分辨极限 $f_0 = e^{-\Delta G / k_B T}$</td></tr><tr><td>焚烧昂贵鲸油 + 只进不出的单向铜闸</td><td>水解 ATP / GTP 供能驱动<strong>不可逆反应步骤</strong>，打破热力学细致平衡（Detailed Balance）</td></tr><tr><td>微微倾斜的冷玉长案 + 滴漏静候</td><td><strong>延迟等待态与解离逃逸通道（Discard Pathway）</strong>：利用解离速率差异进行二次筛选</td></tr><tr><td>连真玉也会滚入废料槽、出货极慢</td><td><strong>精度–速度–耗散权衡（Speed–Accuracy–Dissipation Trade-off）</strong>：高精度必然以能耗与产率损耗为代价</td></tr><tr><td>同样一双眼，错误率从百分之一降至万分之一</td><td>误差率从 $f_0$ 平方级压缩至 $f_0^2$（多级校对甚至可达 $f_0^n$）</td></tr></tbody></table>
+<hr />
+<h2>03｜人物雷达 · 发现一个有趣的人</h2>
+<h3>✦ Dilshan R Jayakody（<code>@dilshan</code>）</h3>
+<ul><li><strong>一句话名片</strong>：常驻斯里兰卡的嵌入式系统工程师、业余无线电玩家兼天文爱好者（GitHub 仅 146 关注，却默默攒下 <strong>86 个极度硬核的公开项目</strong>）。他的个人哲学带着一种迷人的“反臃肿洁癖”——别人动辄拉几百兆框架、塞一颗现成 MCU 搞定的东西，他偏要一层层剥光抽象，直面纯逻辑门、纯汇编码和纯模拟电路。</li></ul>
+<h4>近期精彩案例与动态</h4>
+<ol><li><strong>零 CPU、零软件、零帧缓存：用纯 Verilog 在 FPGA 上硬连线搓出俄罗斯方块（2026-12-13 发布，12-30 登顶 Hackaday）</strong><br />市面上的 FPGA 游戏项目大多会在芯片里先塞一个 RISC-V 软核跑 C 代码，但 Dilshan 嫌那样“不够纯粹”。在 <strong><a href="https://github.com/dilshan/fpga-tetris" target="_blank" rel="noopener">fpga-tetris</a></strong> 中，他在一块平价 Sipeed Tang Primer 20K（高云 GW2A FPGA）开发板上，<strong>不放任何 CPU、不写一行固件、甚至不开显存帧缓存，也零引入第三方 IP 核</strong>——全靠纯 Verilog 硬件状态机实现碰撞检测、随机出块、计分与字符渲染；画面则是跟着 640×480@60Hz 扫描光束的当前像素坐标实时硬算出来，直接编码成 HDMI TMDS 信号输出，连背景音乐和消行音效也是硬件模块直驱 PT8211 DAC 合成的。</li></ol>
+<p><img src="https://raw.githubusercontent.com/dilshan/fpga-tetris/refs/heads/main/resources/fpgatetris-720p.jpg" alt="Dilshan 用纯 Verilog 在 Tang Primer 20K FPGA 上无 CPU 驱动 HDMI 运行的俄罗斯方块实拍" loading="lazy" /></p>
+<ol><li><strong>给现代 Linux 造了一台“穿越回 1990 年的 Turbo C”：自带 48 项优化的独立 C 编译器 <code>Flash C</code>（2026-10-27 发布，11 月持续更新，★78）</strong><br />如果说 FPGA 俄罗斯方块是硬件极简主义，<strong><a href="https://github.com/dilshan/flash-c" target="_blank" rel="noopener">flash-c</a></strong> 则是软件浪漫主义的巅峰。他从零手写了一套跑在 Linux x86-64 与 AArch64（含树莓派 4）上的 ANSI C89 完整工具链：命令行编译器 <code>fcc</code> <strong>不调用任何外部汇编器、链接器或系统 libc</strong>，直接把 C 源码吐成原生 ELF64 可执行文件；但麻雀虽小五脏俱全，里面竟然实打实做了 <strong>48 项可自由开关的编译器优化</strong>（SSA、常量折叠、全局数据流分析、内联、循环优化、寄存器分配乃至 PGO），再套上一层经典蓝底黄字的 DOS 风格全屏文本 IDE <code>fc</code>（支持多窗口、源码断点调试和按 F1 跳转的超链接文档）。</li></ol>
+<p><img src="https://raw.githubusercontent.com/dilshan/flash-c/refs/heads/main/docs/screenshots/editor.png" alt="Dilshan 为 Linux 打造的复古 DOS 风格全屏 C 语言 IDE Flash C 界面截图" loading="lazy" /></p>
+<ol><li><strong>绝不浪费一颗单片机：用单颗 1970 年代逻辑芯片做“天黑自动闪灯”应急信标（2026-12-06）</strong><br />在大家连闪个 LED 都习惯上 ESP32 的年代，他在 <strong><a href="https://github.com/dilshan/auto-led-beacon" target="_blank" rel="noopener">auto-led-beacon</a></strong> 里坚持零单片机、零代码：只用一颗光敏电阻加单颗经典 CMOS 施密特触发与非门芯片 <code>HEF4093B</code>，同时搞定黄昏感应与恒流频闪，再配齐 18650 充放电保护与 KiCad 开源制板文件，主打一个“插上就能在野外可靠亮十年”。</li></ol>
+<ul><li><strong>来源传送门</strong>：<a href="https://github.com/dilshan" target="_blank" rel="noopener">GitHub 主页  TOK0 </a> ｜ <a href="https://jayakody2000lk.blogspot.com/" target="_blank" rel="noopener">个人技术博客</a> ｜ <a href="https://github.com/dilshan/fpga-tetris" target="_blank" rel="noopener"> TOK1  仓库</a> ｜ <a href="https://github.com/dilshan/flash-c" target="_blank" rel="noopener"> TOK2  仓库</a></li></ul>
+<hr />
+<h2>04｜科技 / 编程 · 魔力提示词</h2>
+<blockquote><p><strong>非法状态消灭器（Make Illegal States Unrepresentable · 类型驱动状态建模器）</strong><br /><strong>最佳适用场景</strong>：当你面对一个堆满 <code>isLoading</code>、<code>isError</code>、<code>isRetrying</code>、<code>data</code>、<code>errorMessage</code> 等布尔与可空字段的旧模块（前端组件、支付订单、任务调度或协议客户端），每次修完一个边缘 Bug 又冒出新组合状态时，用它直接把防御性 <code>if</code> 炼狱重构为编译期铁律。</p></blockquote>
+<pre><code class="language-text">Act as a Type-Driven Domain Modeling Architect (inspired by Yaron Minsky&#x27;s &quot;Make Illegal States Unrepresentable&quot;).
+Audit the following state definitions, data structures, and transition logic:
+[粘贴你的 TypeScript / Rust / Python / Go / Swift 类型定义与核心状态更新代码]
+
+Execute a strict 4-step surgical refactor:
+1. **Combinatorial State Explosion Audit**: Calculate the total mathematical state space currently representable by these fields (e.g., 4 booleans × 2 nullables = 64 combinations), then list the exact **illegal / contradictory states** that currently compile or run silently (e.g., `isLoading: true &amp;&amp; error !== null &amp;&amp; data !== null`).
+2. **Discriminated Union / ADT Redesign**: Collapse the loose fields into a clean, mutually exclusive **Tagged Union / Algebraic Data Type** where every variant carries ONLY the payload legally valid in that phase.
+3. **Exhaustive Transition Table**: Provide a strict state-transition matrix `(CurrentState, Event) -&gt; NextState` with exhaustive pattern matching (`never` / `match` check) so adding a new state or event causes a compile-time error wherever it is unhandled.
+4. **Deleted-Branch Proof**: Show which runtime defensive `if (!data)` / `try-catch` guards can now be safely deleted because the type system mathematically guarantees they can never occur.</code></pre>
+<blockquote><p>⚡ <strong>魔力原理 &amp; 实战贴士</strong><br />绝大多数线上“不可能发生的诡异 Bug”，根源都在于<strong>数据结构允许表达现实中根本不合法的状态</strong>（4 个布尔值就能组合出 16 种状态，而合法业务状态往往只有 4 种）。强制 AI 先算清“非法组合爆炸表”，再收束成互斥的联合类型（Discriminated Union）与穷尽匹配，等于把无数脆弱的运行时 <code>if</code> 防御直接升维成<strong>零成本的编译期护栏</strong>。</p></blockquote>
+<hr />
+<h2>05｜高密度词库 · 每日一词</h2>
+<h3>Affordance（可供性） · 交互设计与认知心理学</h3>
+<ul><li><strong>浓缩意图解包</strong>：<br />由生态心理学家詹姆斯·吉布森提出、经设计大师唐·诺曼引入界面设计的核心概念——指的是<strong>物体或界面元素凭自身外观与物理线索，无需任何一行文字说明书，就能让使用者在 0.1 秒内直觉知道“它能干什么、怎么操作”</strong>（比如凸起带微阴影的按钮暗示“可按”、竖向六点纹理暗示“可拖拽”、凹陷带光标的框暗示“可输入”）。只说 1 个 <code>Affordance</code>，就顶得上 200 字关于“扁平风不要过度、按钮和纯文本要区分、别让用户猜哪能点”的琐碎叮嘱。</li></ul>
+<ul><li><strong>对 AI 下指令示范</strong>：<br />&gt; <code>Audit this dashboard UI strictly for visual affordance and signifiers: make interactive controls unmistakably distinguishable from static data, add tactile hover/active feedback, and ensure draggable or inline-editable elements reveal their capability without tooltip instructions.</code><br />&gt;<br />&gt; <strong>触发的隐藏专业度</strong>：AI 听到 <code>Affordance</code>（及搭档 <code>Signifier</code>）后，会自动放弃千篇一律的“死板极简扁平卡片”，主动补齐微立体层级、光标语义（<code>grab</code>/<code>pointer</code>/<code>text</code>）、拖拽握柄、可编辑虚线边界、禁用态降噪与点击态物理回弹。</li></ul>
+    </article>
+    <nav class="pager">
+      <a class="btn" href="/info-oracle/issues/2026-12-31/">← 上一期（2026-12-31）</a>
+      <a class="btn" href="/info-oracle/months/2027-01/">🗂 2027-01 月度索引</a>
+      <a class="btn" href="/info-oracle/months/2027-01/">查看 2027-01 月度索引 →</a>
+    </nav>
+    
+  </main>
+  <footer class="footer">
+    ✦ 信息先知 · 双刊日报 ｜ ☀ 每日白报（午报 11:30）× ☾ 晚间日报（20:00）北京时间自动更新 ｜
+    <a href="/info-oracle/noon/feed.xml">白报 RSS</a> ·
+    <a href="https://github.com/xiaobaiworld/info-oracle" target="_blank" rel="noopener">查看 Markdown 源文件</a>
+  </footer>
+  <script>
+(function() {
+  const key = 'info-oracle-theme';
+  const root = document.documentElement;
+  const saved = localStorage.getItem(key);
+  const pageDefault = root.getAttribute('data-default-theme');
+  const preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const initial = saved || pageDefault || (preferDark ? 'dark' : 'light');
+  root.setAttribute('data-theme', initial);
+
+  function updateBtn() {
+    const btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = isDark ? '☀ 亮色' : '☾ 暗色';
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    updateBtn();
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.addEventListener('click', function() {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem(key, next);
+        updateBtn();
+      });
+    }
+
+    document.querySelectorAll('.article pre').forEach(function(pre) {
+      const wrap = document.createElement('div');
+      wrap.className = 'code-wrap';
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+      const copy = document.createElement('button');
+      copy.className = 'copy-btn';
+      copy.type = 'button';
+      copy.textContent = '复制模板';
+      copy.addEventListener('click', function() {
+        const text = pre.innerText;
+        navigator.clipboard.writeText(text).then(function() {
+          copy.textContent = '已复制 ✓';
+          setTimeout(function() { copy.textContent = '复制模板'; }, 1800);
+        });
+      });
+      wrap.appendChild(copy);
+    });
+
+    document.querySelectorAll('.article table').forEach(function(tbl) {
+      const wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
+  });
+})();
+</script>
+</body>
+</html>

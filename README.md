@@ -16,9 +16,9 @@
 
 ## ☾ 最新一期 · 晚间日报（20:00）
 
-- **日期**：**2026-12-31**（第 24 期）
-- **本期看点**：旅行者2号拍海王星须抵消磁带机角动量 × 量子冰箱靠氦-3混合持续制冷 × 荷兰梨形弗鲁特船三重降本称霸海洋；波动光学概念寓言《隔空渗出的灯火》；在 PS2 游戏机上原生跑起 Windows NT 4.0 与 DOOM 的巴西极客 Ricardo Gomes；跨年防爆时间与时区地雷审计提示词；高密度词 Perceived Latency
-- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2026-12-31/) ｜ [Markdown 原文](issues/2026-12-31.md) ｜ [本月索引（2026-12）](https://xiaobaiworld.github.io/info-oracle/months/2026-12/)
+- **日期**：**2027-01-01**（第 25 期）
+- **本期看点**：肖特双摆钟故意调慢副摆 × 炼不锈钢靠惰性氩气撬动平衡 × 1849铁路拆掉三等车厢顶“吓唬有钱人”；生物物理概念寓言《斜案候玉》；不用CPU写FPGA俄罗斯方块、手搓DOS风C编译器的斯里兰卡极客 Dilshan R Jayakody；非法状态消灭器类型重构提示词；高密度词 Affordance
+- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2027-01-01/) ｜ [Markdown 原文](issues/2027-01-01.md) ｜ [本月索引（2027-01）](https://xiaobaiworld.github.io/info-oracle/months/2027-01/)
 
 ---
 
@@ -26,7 +26,7 @@
 
 | 月份 | 每日白报（午报） | 晚间日报 | 网页版月度索引 | Markdown 月度索引文件 |
 | :--- | :---: | :---: | :--- | :--- |
-| **2027 年 1 月（2027-01）** | 1 期 | 0 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2027-01/) | [months/2027-01.md](months/2027-01.md) |
+| **2027 年 1 月（2027-01）** | 1 期 | 1 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2027-01/) | [months/2027-01.md](months/2027-01.md) |
 | **2026 年 12 月（2026-12）** | 15 期 | 23 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
 
 ---
