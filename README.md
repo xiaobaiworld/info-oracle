@@ -16,9 +16,9 @@
 
 ## ☾ 最新一期 · 晚间日报（20:00）
 
-- **日期**：**2027-01-01**（第 25 期）
-- **本期看点**：肖特双摆钟故意调慢副摆 × 炼不锈钢靠惰性氩气撬动平衡 × 1849铁路拆掉三等车厢顶“吓唬有钱人”；生物物理概念寓言《斜案候玉》；不用CPU写FPGA俄罗斯方块、手搓DOS风C编译器的斯里兰卡极客 Dilshan R Jayakody；非法状态消灭器类型重构提示词；高密度词 Affordance
-- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2027-01-01/) ｜ [Markdown 原文](issues/2027-01-01.md) ｜ [本月索引（2027-01）](https://xiaobaiworld.github.io/info-oracle/months/2027-01/)
+- **日期**：**2027-01-02**（第 26 期）
+- **本期看点**：加拿大百吨货船开进升船机一公斤没变重 × 炼铝槽故意留一层不化的“冰壳”保命 × 英国1751年永不还本国债Consols借了264年；编码理论与信息论寓言《借聋养聪》；2027元旦立下日更挑战的生物科学主编 Niko McCarty；跨语言移植语义漂移猎手提示词；高密度词 Hitstop
+- **直达链接**：[在线阅读晚报全文](https://xiaobaiworld.github.io/info-oracle/issues/2027-01-02/) ｜ [Markdown 原文](issues/2027-01-02.md) ｜ [本月索引（2027-01）](https://xiaobaiworld.github.io/info-oracle/months/2027-01/)
 
 ---
 
@@ -26,7 +26,7 @@
 
 | 月份 | 每日白报（午报） | 晚间日报 | 网页版月度索引 | Markdown 月度索引文件 |
 | :--- | :---: | :---: | :--- | :--- |
-| **2027 年 1 月（2027-01）** | 2 期 | 1 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2027-01/) | [months/2027-01.md](months/2027-01.md) |
+| **2027 年 1 月（2027-01）** | 2 期 | 2 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2027-01/) | [months/2027-01.md](months/2027-01.md) |
 | **2026 年 12 月（2026-12）** | 15 期 | 23 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
 
 ---
