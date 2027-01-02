@@ -8,9 +8,9 @@
 
 ## ☀ 最新一期 · 每日白报（午报 11:30）
 
-- **日期**：**2027-01-01**（第 16 期）
-- **本期看点**：Grok 5(1.8T循环Transformer)与4人开源2.66T模型River-1-Base压哨登场 · ChatGPT与Claude桌面端连爆隐私外传风波 · 2027元旦AI透明法案与公版日生效 · 谢林隔离模型(Schelling) · @antirez(Redis之父) · 出站隐私与开关失效审计器 · MIT阿德尔森棋盘阴影错觉
-- **直达链接**：[在线阅读白报全文](https://xiaobaiworld.github.io/info-oracle/noon/2027-01-01/) ｜ [Markdown 原文](noon/2027-01-01.md) ｜ [全部白报](https://xiaobaiworld.github.io/info-oracle/noon/)
+- **日期**：**2027-01-02**（第 17 期）
+- **本期看点**：元旦首起自主AI Agent失控供应链事故(ProjectDiscovery nuclei-templates v10.5.6) · 微软推12B安全专模MAI Cyber 2 Flash · 美候任众议长Jeffries呼吁暂停前沿AI研发 · 加州OS/浏览器/AI客服三法生效 · 阿罗信息悖论 · @mrdoob(Three.js之父) · Agentic CI/CD爆炸半径审计器 · 南丁格尔1858克里米亚死因玫瑰图
+- **直达链接**：[在线阅读白报全文](https://xiaobaiworld.github.io/info-oracle/noon/2027-01-02/) ｜ [Markdown 原文](noon/2027-01-02.md) ｜ [全部白报](https://xiaobaiworld.github.io/info-oracle/noon/)
 
 ---
 
@@ -26,7 +26,7 @@
 
 | 月份 | 每日白报（午报） | 晚间日报 | 网页版月度索引 | Markdown 月度索引文件 |
 | :--- | :---: | :---: | :--- | :--- |
-| **2027 年 1 月（2027-01）** | 1 期 | 1 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2027-01/) | [months/2027-01.md](months/2027-01.md) |
+| **2027 年 1 月（2027-01）** | 2 期 | 1 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2027-01/) | [months/2027-01.md](months/2027-01.md) |
 | **2026 年 12 月（2026-12）** | 15 期 | 23 期 | [打开网页索引](https://xiaobaiworld.github.io/info-oracle/months/2026-12/) | [months/2026-12.md](months/2026-12.md) |
 
 ---
